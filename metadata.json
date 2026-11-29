@@ -1,0 +1,6 @@
+{
+  "name": "Agro4Life",
+  "description": "Conocimiento agrícola inteligente para productores de Santa Cruz, Bolivia: análisis IA multimodal, comunidad rural, alertas regionales y guías offline AgroPocket.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

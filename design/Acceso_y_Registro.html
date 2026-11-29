@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro4Life — Acceso y Registro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72649307d25adb3e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#103D2A',
+        'primary-container': '#EAF3EC',
+        'on-primary-container': '#174C35',
+        'secondary': '#39865A',
+        'on-secondary': '#080808',
+        'secondary-container': '#EAF3EC',
+        'on-secondary-container': '#174C35',
+        'sage': '#8FAE96',
+        'mint': '#EAF3EC',
+        'surface': '#FFFFFF',
+        'on-surface': '#252D28',
+        'surface-subtle': '#F7F9F7',
+        'on-surface-subtle': '#252D28',
+        'surface-variant': '#F7F9F7',
+        'on-surface-variant': '#68736C',
+        'outline': '#68736C',
+        'outline-variant': '#E9EEEA',
+        'warning': '#D9A441',
+        'on-warning': '#252D28',
+        'warning-container': '#FDF6E7',
+        'on-warning-container': '#5C410C',
+        'danger': '#C75B50',
+        'on-danger': '#111111',
+        'danger-container': '#FBECEB',
+        'on-danger-container': '#691F19',
+        'info': '#5D8FA8',
+        'on-info': '#222222',
+        'info-container': '#EBF3F7',
+        'on-info-container': '#1E4153',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="h-[68px] bg-surface border-b border-outline-variant px-gutter-lg lg:px-gutter-2xl flex items-center justify-between">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface">Agro4Life</span>
+      </a>
+      <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-0.5">
+        <button type="button" onclick="setLanguage(&#39;es&#39;)" id="lang-btn-es" class="px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary">ES</button>
+        <button type="button" onclick="setLanguage(&#39;en&#39;)" id="lang-btn-en" class="px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant">EN</button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center p-gutter-lg">
+      <div class="w-full max-w-md bg-surface border border-outline-variant border-t-4 border-t-primary rounded-xl p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+        <div class="flex flex-wrap items-center justify-center gap-1.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">Análisis IA</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Comunidad</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Offline 200 MB</span>
+        </div>
+        <!-- Auth Mode Tabs -->
+        <div class="grid grid-cols-3 gap-1 p-1 rounded-md bg-surface-subtle border border-outline-variant" role="tablist">
+          <button type="button" onclick="showTab(&#39;login&#39;)" id="tab-login" class="py-2 rounded-xs font-label text-label-md bg-surface text-on-surface border border-outline-variant" data-i18n="tab_login">Ingresar</button>
+          <button type="button" onclick="showTab(&#39;register&#39;)" id="tab-register" class="py-2 rounded-xs font-label text-label-md text-on-surface-variant" data-i18n="tab_reg">Registrarse</button>
+          <button type="button" onclick="showTab(&#39;forgot&#39;)" id="tab-forgot" class="py-2 rounded-xs font-label text-label-md text-on-surface-variant" data-i18n="tab_forgot">Recuperar</button>
+        </div>
+
+        <!-- Login Panel -->
+        <form id="panel-login" action="../dashboard/Dashboard.html" class="flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface" data-i18n="login_t">Bienvenido a Agro4Life</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="login_s">Accede a tu panel técnico y guías offline.</p>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface" data-i18n="lbl_email">Correo electrónico</span>
+            <input type="email" required placeholder="carlos.mendoza@agro4life.bo" class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface" data-i18n="lbl_pass">Contraseña</span>
+            <input type="password" required value="••••••••" class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-2 font-label text-label-sm text-on-surface-variant">
+              <input type="checkbox" checked class="w-4 h-4 rounded-xs text-primary focus:ring-primary">
+              <span data-i18n="remember">Recordar sesión</span>
+            </label>
+            <button type="button" onclick="showTab(&#39;forgot&#39;)" class="font-label text-label-sm text-primary hover:underline" data-i18n="forgot_link">¿Olvidaste tu contraseña?</button>
+          </div>
+          <button type="submit" class="w-full min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors" data-i18n="btn_signin">Iniciar sesión</button>
+        </form>
+
+        <!-- Register Panel -->
+        <form id="panel-register" action="../dashboard/Dashboard.html" class="hidden flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface" data-i18n="reg_t">Crear cuenta</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="reg_s">Tu municipio y cultivo nos ayudan a darte recomendaciones precisas.</p>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface" data-i18n="lbl_name">Nombre completo</span>
+            <input type="text" required placeholder="Carlos Mendoza" class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface" data-i18n="lbl_email">Correo electrónico</span>
+            <input type="email" required placeholder="carlos@agro4life.bo" class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md">
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-i18n="lbl_muni">Municipio</span>
+              <select class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md">
+                <option>Montero</option><option>Warnes</option><option>San Julián</option><option>Cuatro Cañadas</option><option>Okinawa</option><option>Yapacaní</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-on-surface" data-i18n="lbl_crop">Cultivo principal</span>
+              <select class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md">
+                <option>Soya</option><option data-i18n="opt_corn">Maíz</option><option data-i18n="opt_rice">Arroz</option><option data-i18n="opt_cattle">Ganadería</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="w-full min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-i18n="btn_create">Crear cuenta</button>
+        </form>
+
+        <!-- Forgot Password Panel -->
+        <form id="panel-forgot" onsubmit="event.preventDefault(); document.getElementById(&#39;forgot-ok&#39;).classList.remove(&#39;hidden&#39;);" class="hidden flex flex-col gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface" data-i18n="rec_t">Recuperar contraseña</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="rec_s">Ingresa tu correo para recibir instrucciones de recuperación.</p>
+          </div>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface" data-i18n="lbl_email">Correo electrónico</span>
+            <input type="email" required placeholder="carlos@agro4life.bo" class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md">
+          </label>
+          <button type="submit" class="w-full min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-i18n="btn_rec">Enviar enlace</button>
+          <div id="forgot-ok" class="hidden p-gutter-md rounded-md bg-primary-container text-on-primary-container font-body text-body-md" data-i18n="rec_ok">
+            Si existe una cuenta asociada a ese correo, enviaremos las instrucciones en los próximos minutos.
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const i18n = {
+      es: {
+        tab_login: "Ingresar", tab_reg: "Registrarse", tab_forgot: "Recuperar",
+        login_t: "Bienvenido a Agro4Life", login_s: "Accede a tu panel técnico y guías offline.",
+        lbl_email: "Correo electrónico", lbl_pass: "Contraseña", remember: "Recordar sesión", forgot_link: "¿Olvidaste tu contraseña?", btn_signin: "Iniciar sesión",
+        reg_t: "Crear cuenta", reg_s: "Tu municipio y cultivo nos ayudan a darte recomendaciones precisas.", lbl_name: "Nombre completo", lbl_muni: "Municipio", lbl_crop: "Cultivo principal",
+        opt_corn: "Maíz", opt_rice: "Arroz", opt_cattle: "Ganadería", btn_create: "Crear cuenta",
+        rec_t: "Recuperar contraseña", rec_s: "Ingresa tu correo para recibir instrucciones de recuperación.", btn_rec: "Enviar enlace",
+        rec_ok: "Si existe una cuenta asociada a ese correo, enviaremos las instrucciones en los próximos minutos."
+      },
+      en: {
+        tab_login: "Sign in", tab_reg: "Register", tab_forgot: "Recover",
+        login_t: "Welcome to Agro4Life", login_s: "Access your technical dashboard and offline guides.",
+        lbl_email: "Email", lbl_pass: "Password", remember: "Remember session", forgot_link: "Forgot password?", btn_signin: "Sign in",
+        reg_t: "Create account", reg_s: "Your municipality and crop help us tailor recommendations.", lbl_name: "Full name", lbl_muni: "Municipality", lbl_crop: "Main crop",
+        opt_corn: "Corn", opt_rice: "Rice", opt_cattle: "Livestock", btn_create: "Create account",
+        rec_t: "Password recovery", rec_s: "Enter your email to receive recovery instructions.", btn_rec: "Send link",
+        rec_ok: "If an account exists for that email, we will send instructions within a few minutes."
+      }
+    };
+    function setLanguage(lang) {
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('agro4life_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
+      document.getElementById('lang-btn-es').className = lang === 'es' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+      document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+    }
+    function showTab(name) {
+      ['login', 'register', 'forgot'].forEach(t => {
+        document.getElementById('panel-' + t).classList.toggle('hidden', t !== name);
+        document.getElementById('tab-' + t).className = t === name ? 'py-2 rounded-xs font-label text-label-md bg-surface text-on-surface border border-outline-variant' : 'py-2 rounded-xs font-label text-label-md text-on-surface-variant';
+      });
+    }
+    try { const s = localStorage.getItem('agro4life_lang'); if (s === 'en' || s === 'es') setLanguage(s); } catch (e) {}
+  </script>
+
+
+</body></html>

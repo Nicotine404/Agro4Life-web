@@ -1,0 +1,712 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro4Life — Inicio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72649307d25adb3e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#103D2A',
+        'primary-container': '#EAF3EC',
+        'on-primary-container': '#174C35',
+        'secondary': '#39865A',
+        'on-secondary': '#080808',
+        'secondary-container': '#EAF3EC',
+        'on-secondary-container': '#174C35',
+        'sage': '#8FAE96',
+        'mint': '#EAF3EC',
+        'surface': '#FFFFFF',
+        'on-surface': '#252D28',
+        'surface-subtle': '#F7F9F7',
+        'on-surface-subtle': '#252D28',
+        'surface-variant': '#F7F9F7',
+        'on-surface-variant': '#68736C',
+        'outline': '#68736C',
+        'outline-variant': '#E9EEEA',
+        'warning': '#D9A441',
+        'on-warning': '#252D28',
+        'warning-container': '#FDF6E7',
+        'on-warning-container': '#5C410C',
+        'danger': '#C75B50',
+        'on-danger': '#111111',
+        'danger-container': '#FBECEB',
+        'on-danger-container': '#691F19',
+        'info': '#5D8FA8',
+        'on-info': '#222222',
+        'info-container': '#EBF3F7',
+        'on-info-container': '#1E4153',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-on-surface/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-50 min-h-screen w-[256px] bg-surface border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <div class="flex items-center justify-between gap-gutter-sm px-2">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+            </span>
+            <div class="sidebar-label">
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface block leading-none">Agro4Life</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Santa Cruz, BO</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileMenu(false)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm text-on-surface-variant hover:bg-surface-subtle" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Upload CTA -->
+        <a href="../ai-analysis/AiAnalysis.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg sidebar-label" data-i18n="nav_upload">Subir documento</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Navegación principal" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md transition-[background-color,color,transform] duration-state-change hover:translate-x-0.5">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span class="sidebar-label" data-i18n="nav_home">Inicio</span>
+          </a>
+          <a href="../ai-analysis/AiAnalysis.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">document_scanner</span>
+            <span class="sidebar-label" data-i18n="nav_analysis">Análisis IA</span>
+          </a>
+          <a href="../community/CommunityForum.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span class="sidebar-label" data-i18n="nav_community">Comunidad</span>
+          </a>
+          <a href="../agropocket/AgroPocket.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">offline_pin</span>
+            <span class="sidebar-label" data-i18n="nav_agropocket">AgroPocket</span>
+          </a>
+          <a href="../alerts/CommunityAlerts.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span class="sidebar-label" data-i18n="nav_alerts">Alertas</span>
+          </a>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="sidebar-label" data-i18n="nav_profile">Perfil</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-lg border-t border-outline-variant hidden lg:flex items-center justify-between">
+        <button type="button" onclick="toggleSidebarCollapse()" class="w-full flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-surface-subtle font-label text-label-md transition-colors duration-state-change" aria-label="Contraer barra lateral">
+          <span class="material-symbols-outlined text-[20px]" id="collapse-icon">dock_to_right</span>
+          <span class="sidebar-label" data-i18n="collapse_sidebar">Contraer menú</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-30 h-[68px] bg-surface border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 max-w-xl">
+          <button type="button" onclick="toggleMobileMenu(true)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm border border-outline-variant text-on-surface" aria-label="Abrir menú">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" data-i18n-placeholder="search_placeholder" placeholder="Buscar guías, análisis o publicaciones..." class="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-md bg-surface-subtle border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <!-- Connectivity Status Toggle -->
+          <button type="button" id="connectivity-pill" onclick="toggleConnectivity()" class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm border border-outline-variant hover:opacity-90 transition-opacity" title="Simular estado de conexión">
+            <span id="connectivity-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">wifi</span>
+            <span id="connectivity-text" data-i18n="status_connected">Conectado</span>
+          </button>
+
+          <!-- Language Switcher -->
+          <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-0.5" role="group" aria-label="Selector de idioma">
+            <button type="button" onclick="setLanguage(&#39;es&#39;)" id="lang-btn-es" class="px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary transition-colors">ES</button>
+            <button type="button" onclick="setLanguage(&#39;en&#39;)" id="lang-btn-en" class="px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors">EN</button>
+          </div>
+
+          <!-- Notifications -->
+          <div class="relative">
+            <button type="button" onclick="toggleDropdown(&#39;notif-menu&#39;)" class="relative w-[44px] h-[44px] flex items-center justify-center rounded-sm border border-outline-variant bg-surface text-on-surface hover:bg-surface-subtle" aria-label="Notificaciones">
+              <span class="material-symbols-outlined text-[20px]">notifications</span>
+              <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger"></span>
+            </button>
+            <div id="notif-menu" class="hidden absolute right-0 mt-2 w-80 bg-surface border border-outline-variant rounded-lg shadow-lg p-gutter-lg z-50">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-outline-variant mb-gutter-sm">
+                <span class="font-headline text-label-lg text-on-surface" data-i18n="notif_title">Notificaciones</span>
+                <span class="font-label text-label-sm text-primary" data-i18n="notif_new">3 nuevas</span>
+              </div>
+              <ul class="flex flex-col gap-gutter-sm text-body-md">
+                <li class="p-2 rounded-sm bg-surface-subtle">
+                  <p class="font-label text-label-md text-on-surface" data-i18n="notif_1">Alerta de roya asiática en Cuatro Cañadas</p>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-i18n="notif_1_time">Hace 25 min</span>
+                </li>
+                <li class="p-2 rounded-sm bg-surface-subtle">
+                  <p class="font-label text-label-md text-on-surface" data-i18n="notif_2">Ing. Elena Rojas validó tu consulta sobre maíz</p>
+                  <span class="font-label text-label-sm text-on-surface-variant" data-i18n="notif_2_time">Hace 2 h</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- User Menu -->
+          <div class="relative">
+            <button type="button" onclick="toggleDropdown(&#39;user-menu&#39;)" class="flex items-center gap-2 min-h-[44px] pl-1 pr-2 rounded-sm hover:bg-surface-subtle transition-colors shrink-0 whitespace-nowrap" aria-label="Menú de usuario">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDm25O_cgkpGyVgHO_QjnO1Yhq4rLmzYqTWW8Z9BtzwKOcw56R3mFHA21IZnTqr13w-w66qJAbZ6zq9-xnHlGzwETOh4ipImdl3xaSfqVyw87NIeRWwf8gxF_36ECnXyb6JuYjSGlEaLSZ2aL2LEL-X5m0z4hd5NaYPhp0WjmkbAlEmO4fMj3VKQXkIMSWola0kgc29dv0ZJUpLODNLqtcpvlhCx4fTQvYVGzIhL0TRWeSWG7giyeEb" alt="Carlos Mendoza" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="040c641c72d7f70a===../../images/avatar_carlos.jpg">
+              <span class="hidden md:inline font-label text-label-md text-on-surface">Carlos Mendoza</span>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant hidden md:inline-block" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="user-menu" class="hidden absolute right-0 mt-2 w-56 bg-surface border border-outline-variant rounded-lg shadow-lg p-1.5 z-50">
+              <a href="../profile/ProfileSettings.html" class="flex items-center gap-2.5 px-3 py-2 rounded-sm text-body-md text-on-surface hover:bg-surface-subtle">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">person</span>
+                <span data-i18n="user_profile">Mi perfil</span>
+              </a>
+              <a href="../profile/ProfileSettings.html#settings" class="flex items-center gap-2.5 px-3 py-2 rounded-sm text-body-md text-on-surface hover:bg-surface-subtle">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">settings</span>
+                <span data-i18n="user_settings">Configuración</span>
+              </a>
+              <button type="button" onclick="toggleLanguage()" class="w-full flex items-center gap-2.5 px-3 py-2 rounded-sm text-body-md text-on-surface hover:bg-surface-subtle text-left">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">translate</span>
+                <span data-i18n="user_lang">Idioma: Español</span>
+              </button>
+              <div class="my-1 border-t border-outline-variant"></div>
+              <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 px-3 py-2 rounded-sm text-body-md text-danger hover:bg-danger-container">
+                <span class="material-symbols-outlined text-[18px]">logout</span>
+                <span data-i18n="user_logout">Cerrar sesión</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg lg:p-gutter-xl pb-24 lg:pb-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Welcome Banner -->
+        <section class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface" data-i18n="welcome_title">Buenos días, Carlos.</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant mt-1 max-w-prose" data-i18n="welcome_sub">Consulta información técnica, analiza documentos y mantente conectado con tu comunidad agrícola.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-sm text-on-surface-variant">
+              <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">location_on</span>
+              <span>Montero, Santa Cruz • <span data-i18n="demo_data">Datos de ejemplo</span></span>
+            </span>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section aria-labelledby="quick-actions-heading" class="flex flex-col gap-gutter-md">
+          <h2 id="quick-actions-heading" class="font-headline text-headline-sm text-on-surface" data-i18n="quick_actions_title">Acciones rápidas</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <a href="../ai-analysis/AiAnalysis.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant hover:border-info hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md transition-all duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-md bg-info-container text-on-info-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">document_scanner</span>
+                </span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="qa_analysis">Nuevo análisis IA</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="qa_analysis_desc">Analiza PDF, videos o audios de campo.</p>
+              </div>
+            </a>
+
+            <a href="../community/CommunityForum.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant hover:border-warning hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md transition-all duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit_square</span>
+                </span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="qa_post">Crear publicación</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="qa_post_desc">Comparte experiencias con otros productores.</p>
+              </div>
+            </a>
+
+            <a href="../agropocket/AgroPocket.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline-variant hover:border-secondary hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md transition-all duration-state-change">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">download_for_offline</span>
+                </span>
+                <span class="material-symbols-outlined text-on-surface-variant text-[20px]" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="qa_offline">Guardar ficha offline</h3>
+                <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="qa_offline_desc">Accede a guías sin señal en el chaco.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Agricultural Overview Metrics -->
+        <section aria-labelledby="overview-heading" class="flex flex-col gap-gutter-md">
+          <h2 id="overview-heading" class="font-headline text-headline-sm text-on-surface" data-i18n="overview_title">Resumen agrícola</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+            <a href="../ai-analysis/AiAnalysis.html" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant border-l-4 border-l-info hover:border-info hover:shadow-sm transition-all rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-i18n="metric_analyses">Últimos análisis</span>
+                <span class="w-8 h-8 rounded-sm bg-info-container text-on-info-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+                </span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">12</p>
+              <span class="font-label text-label-sm text-on-info-container" data-i18n="metric_analyses_sub">3 completados esta semana</span>
+            </a>
+
+            <a href="../agropocket/AgroPocket.html" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant border-l-4 border-l-secondary hover:border-secondary hover:shadow-sm transition-all rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-i18n="metric_guides">Fichas técnicas guardadas</span>
+                <span class="w-8 h-8 rounded-sm bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">offline_pin</span>
+                </span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">18</p>
+              <span class="font-label text-label-sm text-primary" data-i18n="metric_guides_sub">Listas en AgroPocket (42 MB)</span>
+            </a>
+
+            <a href="../community/CommunityForum.html" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant border-l-4 border-l-warning hover:border-warning hover:shadow-sm transition-all rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-i18n="metric_posts">Publicaciones comunitarias</span>
+                <span class="w-8 h-8 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+                </span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">7</p>
+              <span class="font-label text-label-sm text-on-warning-container" data-i18n="metric_posts_sub">14 respuestas útiles recibidas</span>
+            </a>
+
+            <a href="../alerts/CommunityAlerts.html" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline-variant border-l-4 border-l-danger hover:border-danger hover:shadow-sm transition-all rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-variant" data-i18n="metric_alerts">Alertas activas</span>
+                <span class="w-8 h-8 rounded-sm bg-danger-container text-on-danger-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+                </span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">3</p>
+              <span class="font-label text-label-sm text-on-danger-container" data-i18n="metric_alerts_sub">1 crítica en Cuatro Cañadas</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Main Grid: Activity + Highlights + Alerts -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-xl items-start">
+          <!-- Recent Activity (2 cols on xl) -->
+          <section class="xl:col-span-2 flex flex-col gap-gutter-lg">
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-i18n="activity_title">Actividad reciente</h2>
+                <a href="../ai-analysis/AiAnalysis.html" class="font-label text-label-md text-primary hover:underline" data-i18n="view_all">Ver todo</a>
+              </div>
+              <div class="divide-y divide-outline-variant">
+                <div class="py-gutter-md first:pt-0 flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <span class="w-9 h-9 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+                    </span>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <p class="font-label text-label-lg text-on-surface" data-i18n="act_1_title">Análisis de informe: Control de roya en soya (Campaña Verano)</p>
+                        <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">IA</span>
+                      </div>
+                      <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-i18n="act_1_desc">PDF procesado • 4 hallazgos técnicos y ficha rápida generada</p>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant shrink-0 tabular-nums" data-i18n="act_1_time">Hoy, 08:15</span>
+                </div>
+
+                <div class="py-gutter-md flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+                    </span>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <p class="font-label text-label-lg text-on-surface" data-i18n="act_2_title">Recomendación validada: Fertilización nitrogenada en maíz</p>
+                        <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-i18n="tag_validated">Validado</span>
+                      </div>
+                      <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-i18n="act_2_desc">Revisado por Ing. Elena Rojas • Disponible en AgroPocket</p>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant shrink-0 tabular-nums" data-i18n="act_2_time">28 nov 2026</span>
+                </div>
+
+                <div class="py-gutter-md flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <span class="w-9 h-9 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+                    </span>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <p class="font-label text-label-lg text-on-surface" data-i18n="act_3_title">Nueva discusión en Comunidad: Rotación caña de azúcar y soya</p>
+                        <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-i18n="tag_forum">Foro</span>
+                      </div>
+                      <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-i18n="act_3_desc">Iniciado por Mateo Ribera (Warnes) • 11 respuestas</p>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant shrink-0 tabular-nums" data-i18n="act_3_time">27 nov 2026</span>
+                </div>
+
+                <div class="py-gutter-md last:pb-0 flex items-start justify-between gap-gutter-md">
+                  <div class="flex items-start gap-gutter-md">
+                    <span class="w-9 h-9 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+                    </span>
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <p class="font-label text-label-lg text-on-surface" data-i18n="act_4_title">Guía actualizada: Sanidad preventiva en ganado bovino</p>
+                        <span class="px-2 py-0.5 rounded-full bg-surface-subtle border border-outline-variant text-on-surface-variant font-label text-label-sm" data-i18n="tag_guide">Guía</span>
+                      </div>
+                      <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-i18n="act_4_desc">Calendario sanitario 2026 para hatos de Yapacaní y Montero</p>
+                    </div>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-variant shrink-0 tabular-nums" data-i18n="act_4_time">26 nov 2026</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Community Highlights -->
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-on-surface" data-i18n="comm_highlights_title">Destacados de la comunidad</h2>
+                <a href="../community/CommunityForum.html" class="font-label text-label-md text-primary hover:underline" data-i18n="go_community">Ir al foro</a>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                <a href="../community/CommunityForum.html" class="p-gutter-lg rounded-md bg-surface-subtle/50 border border-outline-variant hover:border-primary transition-colors flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Soya</span>
+                    <span class="font-label text-label-sm text-on-surface-variant">San Julián</span>
+                  </div>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="post_1_title">¿Qué dosis de inoculante recomiendan para siembra directa tras lluvia?</h3>
+                  <div class="flex items-center justify-between font-label text-label-sm text-on-surface-variant pt-1">
+                    <span>Rosa Justiniano</span>
+                    <span class="tabular-nums" data-i18n="post_1_meta">8 respuestas • Hace 3 h</span>
+                  </div>
+                </a>
+
+                <a href="../community/CommunityForum.html" class="p-gutter-lg rounded-md bg-surface-subtle/50 border border-outline-variant hover:border-info transition-colors flex flex-col justify-between gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-i18n="tag_rice">Arroz</span>
+                    <span class="font-label text-label-sm text-on-surface-variant">Okinawa</span>
+                  </div>
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="post_2_title">Experiencia con nivelación láser en parcelas de arroz bajo riego</h3>
+                  <div class="flex items-center justify-between font-label text-label-sm text-on-surface-variant pt-1">
+                    <span>Kenji Takahashi</span>
+                    <span class="tabular-nums" data-i18n="post_2_meta">14 respuestas • Ayer</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Regional Alerts Column -->
+          <aside class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-i18n="alerts_title">Alertas regionales</h2>
+              <a href="../alerts/CommunityAlerts.html" class="font-label text-label-md text-primary hover:underline" data-i18n="view_map">Ver mapa</a>
+            </div>
+            <div class="flex flex-col gap-gutter-md">
+              <a href="../alerts/CommunityAlerts.html" class="p-gutter-lg rounded-md bg-danger-container/50 border border-danger/30 border-l-4 border-l-danger hover:bg-danger-container/70 transition-colors flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                    <span data-i18n="sev_critical">Crítica</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-variant">Cuatro Cañadas</span>
+                </div>
+                <h3 class="font-headline text-label-lg text-on-surface" data-i18n="alert_1_title">Focos tempranos de roya asiática en soya</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-i18n="alert_1_desc">Reportado por 6 productores en zona este. Revisar tercio inferior.</p>
+              </a>
+
+              <a href="../alerts/CommunityAlerts.html" class="p-gutter-lg rounded-md bg-warning-container/60 border border-warning/30 border-l-4 border-l-warning hover:bg-warning-container/80 transition-colors flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">pest_control</span>
+                    <span data-i18n="sev_caution">Precaución</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-variant">Montero</span>
+                </div>
+                <h3 class="font-headline text-label-lg text-on-surface" data-i18n="alert_2_title">Presencia de gusano cogollero en maíz</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-i18n="alert_2_desc">Incremento en lotes de maíz V4-V6 tras lluvias recientes.</p>
+              </a>
+
+              <a href="../alerts/CommunityAlerts.html" class="p-gutter-lg rounded-md bg-info-container/60 border border-info/30 border-l-4 border-l-info hover:bg-info-container/80 transition-colors flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">rainy</span>
+                    <span data-i18n="sev_info">Informativa</span>
+                  </span>
+                  <span class="font-label text-label-sm text-on-surface-variant">Yapacaní</span>
+                </div>
+                <h3 class="font-headline text-label-lg text-on-surface" data-i18n="alert_3_title">Pronóstico de exceso hídrico en pasturas</h3>
+                <p class="font-body text-body-md text-on-surface-variant" data-i18n="alert_3_desc">Precaución en potreros bajos para ganado bovino de cría.</p>
+              </a>
+            </div>
+            <p class="font-label text-label-sm text-on-surface-variant" data-i18n="alert_disclaimer">Los reportes comunitarios son preliminares y no sustituyen un diagnóstico técnico.</p>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Navegación móvil" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline-variant grid grid-cols-5 h-16">
+    <a href="../dashboard/Dashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+      <span data-i18n="mob_home">Inicio</span>
+    </a>
+    <a href="../ai-analysis/AiAnalysis.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]">document_scanner</span>
+      <span data-i18n="mob_ai">Análisis</span>
+    </a>
+    <a href="../community/CommunityForum.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]">forum</span>
+      <span data-i18n="nav_community">Comunidad</span>
+    </a>
+    <a href="../agropocket/AgroPocket.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]">offline_pin</span>
+      <span>Pocket</span>
+    </a>
+    <a href="../profile/ProfileSettings.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-variant font-label text-label-sm">
+      <span class="material-symbols-outlined text-[20px]">person</span>
+      <span data-i18n="nav_profile">Perfil</span>
+    </a>
+  </nav>
+
+  <script>
+    const i18n = {
+      es: {
+        nav_upload: "Subir documento", nav_home: "Inicio", nav_analysis: "Análisis IA",
+        nav_community: "Comunidad", nav_agropocket: "AgroPocket", nav_alerts: "Alertas",
+        nav_profile: "Mi Perfil", collapse_sidebar: "Contraer menú", search_placeholder: "Buscar guías, análisis o publicaciones...",
+        status_connected: "Conectado", status_offline: "Sin conexión", notif_title: "Notificaciones", notif_new: "3 nuevas",
+        notif_1: "Alerta de roya asiática en Cuatro Cañadas", notif_1_time: "Hace 25 min",
+        notif_2: "Ing. Elena Rojas validó tu consulta sobre maíz", notif_2_time: "Hace 2 h",
+        user_profile: "Mi perfil", user_settings: "Configuración", user_lang: "Idioma: Español", user_logout: "Cerrar sesión",
+        welcome_title: "Buenos días, Carlos.",
+        welcome_sub: "Consulta información técnica, analiza documentos y mantente conectado con tu comunidad agrícola.",
+        demo_data: "Datos de ejemplo", quick_actions_title: "Acciones rápidas",
+        qa_analysis: "Nuevo análisis IA", qa_analysis_desc: "Analiza PDF, videos o audios de campo.",
+        qa_post: "Crear publicación", qa_post_desc: "Comparte experiencias con otros productores.",
+        qa_offline: "Guardar ficha offline", qa_offline_desc: "Accede a guías sin señal en el chaco.",
+        overview_title: "Resumen agrícola", metric_analyses: "Últimos análisis", metric_analyses_sub: "3 completados esta semana",
+        metric_guides: "Fichas técnicas guardadas", metric_guides_sub: "Listas en AgroPocket (42 MB)",
+        metric_posts: "Publicaciones comunitarias", metric_posts_sub: "14 respuestas útiles recibidas",
+        metric_alerts: "Alertas activas", metric_alerts_sub: "1 crítica en Cuatro Cañadas",
+        activity_title: "Actividad reciente", view_all: "Ver todo",
+        act_1_title: "Análisis de informe: Control de roya en soya (Campaña Verano)", act_1_desc: "PDF procesado • 4 hallazgos técnicos y ficha rápida generada", act_1_time: "Hoy, 08:15",
+        tag_validated: "Validado", tag_forum: "Foro", tag_guide: "Guía",
+        act_2_title: "Recomendación validada: Fertilización nitrogenada en maíz", act_2_desc: "Revisado por Ing. Elena Rojas • Disponible en AgroPocket", act_2_time: "28 nov 2026",
+        act_3_title: "Nueva discusión en Comunidad: Rotación caña de azúcar y soya", act_3_desc: "Iniciado por Mateo Ribera (Warnes) • 11 respuestas", act_3_time: "27 nov 2026",
+        act_4_title: "Guía actualizada: Sanidad preventiva en ganado bovino", act_4_desc: "Calendario sanitario 2026 para hatos de Yapacaní y Montero", act_4_time: "26 nov 2026",
+        comm_highlights_title: "Destacados de la comunidad", go_community: "Ir al foro",
+        post_1_title: "¿Qué dosis de inoculante recomiendan para siembra directa tras lluvia?", post_1_meta: "8 respuestas • Hace 3 h",
+        tag_rice: "Arroz", post_2_title: "Experiencia con nivelación láser en parcelas de arroz bajo riego", post_2_meta: "14 respuestas • Ayer",
+        alerts_title: "Alertas regionales", view_map: "Ver mapa", sev_critical: "Crítica", sev_caution: "Precaución", sev_info: "Informativa",
+        alert_1_title: "Focos tempranos de roya asiática en soya", alert_1_desc: "Reportado por 6 productores en zona este. Revisar tercio inferior.",
+        alert_2_title: "Presencia de gusano cogollero en maíz", alert_2_desc: "Incremento en lotes de maíz V4-V6 tras lluvias recientes.",
+        alert_3_title: "Pronóstico de exceso hídrico en pasturas", alert_3_desc: "Precaución en potreros bajos para ganado bovino de cría.",
+        alert_disclaimer: "Los reportes comunitarios son preliminares y no sustituyen un diagnóstico técnico.",
+        mob_home: "Inicio", mob_ai: "Análisis", mob_alerts: "Alertas"
+      },
+      en: {
+        nav_upload: "Upload document", nav_home: "Home", nav_analysis: "AI Analysis",
+        nav_community: "Community", nav_agropocket: "AgroPocket", nav_alerts: "Alerts",
+        nav_profile: "My Profile", collapse_sidebar: "Collapse menu", search_placeholder: "Search guides, analyses, or posts...",
+        status_connected: "Connected", status_offline: "Offline", notif_title: "Notifications", notif_new: "3 new",
+        notif_1: "Asian soybean rust alert in Cuatro Cañadas", notif_1_time: "25 min ago",
+        notif_2: "Eng. Elena Rojas reviewed your corn inquiry", notif_2_time: "2 h ago",
+        user_profile: "My profile", user_settings: "Settings", user_lang: "Language: English", user_logout: "Sign out",
+        welcome_title: "Good morning, Carlos.",
+        welcome_sub: "Explore technical information, analyze documents, and stay connected with your agricultural community.",
+        demo_data: "Sample data", quick_actions_title: "Quick actions",
+        qa_analysis: "New AI analysis", qa_analysis_desc: "Analyze field PDFs, videos, or audio.",
+        qa_post: "Create a post", qa_post_desc: "Share field experience with producers.",
+        qa_offline: "Save a guide offline", qa_offline_desc: "Access technical sheets without signal.",
+        overview_title: "Agricultural overview", metric_analyses: "Recent analyses", metric_analyses_sub: "3 completed this week",
+        metric_guides: "Saved technical guides", metric_guides_sub: "Ready in AgroPocket (42 MB)",
+        metric_posts: "Community posts", metric_posts_sub: "14 helpful replies received",
+        metric_alerts: "Active alerts", metric_alerts_sub: "1 critical in Cuatro Cañadas",
+        activity_title: "Recent activity", view_all: "View all",
+        act_1_title: "Report analysis: Soybean rust control (Summer Season)", act_1_desc: "PDF processed • 4 technical findings and action sheet generated", act_1_time: "Today, 08:15",
+        tag_validated: "Validated", tag_forum: "Forum", tag_guide: "Guide",
+        act_2_title: "Expert reviewed: Nitrogen fertilization in corn", act_2_desc: "Reviewed by Eng. Elena Rojas • Available in AgroPocket", act_2_time: "Nov 28, 2026",
+        act_3_title: "New community thread: Sugarcane and soybean rotation", act_3_desc: "Started by Mateo Ribera (Warnes) • 11 replies", act_3_time: "Nov 27, 2026",
+        act_4_title: "Updated guide: Preventive health in beef cattle", act_4_desc: "2026 health calendar for Yapacaní and Montero herds", act_4_time: "Nov 26, 2026",
+        comm_highlights_title: "Community highlights", go_community: "Go to forum",
+        post_1_title: "What inoculant rate do you recommend for no-till after rain?", post_1_meta: "8 replies • 3 h ago",
+        tag_rice: "Rice", post_2_title: "Experience with laser leveling in irrigated rice plots", post_2_meta: "14 replies • Yesterday",
+        alerts_title: "Regional alerts", view_map: "View map", sev_critical: "Critical", sev_caution: "Caution", sev_info: "Informational",
+        alert_1_title: "Early Asian soybean rust outbreaks", alert_1_desc: "Reported by 6 producers in eastern zone. Inspect lower canopy.",
+        alert_2_title: "Fall armyworm presence in corn", alert_2_desc: "Increase in V4-V6 corn plots after recent rains.",
+        alert_3_title: "Excess moisture forecast in pastures", alert_3_desc: "Caution in low-lying paddocks for breeding cattle.",
+        alert_disclaimer: "Community reports are preliminary and do not replace a professional diagnosis.",
+        mob_home: "Home", mob_ai: "Analysis", mob_alerts: "Alerts"
+      }
+    };
+
+    let currentLang = 'es';
+    let isOffline = false;
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('agro4life_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (i18n[lang][key]) el.placeholder = i18n[lang][key];
+      });
+      document.getElementById('lang-btn-es').className = lang === 'es' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary transition-colors' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors';
+      document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary transition-colors' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface transition-colors';
+      updateConnectivityUI();
+    }
+
+    function toggleLanguage() {
+      setLanguage(currentLang === 'es' ? 'en' : 'es');
+    }
+
+    function toggleConnectivity() {
+      isOffline = !isOffline;
+      updateConnectivityUI();
+    }
+
+    function updateConnectivityUI() {
+      const pill = document.getElementById('connectivity-pill');
+      const icon = document.getElementById('connectivity-icon');
+      const text = document.getElementById('connectivity-text');
+      if (isOffline) {
+        pill.className = 'inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm border border-warning/40 hover:opacity-90 transition-opacity';
+        icon.textContent = 'wifi_off';
+        text.textContent = i18n[currentLang].status_offline;
+      } else {
+        pill.className = 'inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm border border-outline-variant hover:opacity-90 transition-opacity';
+        icon.textContent = 'wifi';
+        text.textContent = i18n[currentLang].status_connected;
+      }
+    }
+
+    function toggleSidebarCollapse() {
+      const sidebar = document.getElementById('app-sidebar');
+      const labels = sidebar.querySelectorAll('.sidebar-label');
+      const isCollapsed = sidebar.classList.contains('w-[76px]');
+      if (isCollapsed) {
+        sidebar.classList.remove('w-[76px]');
+        sidebar.classList.add('w-[256px]');
+        labels.forEach(l => l.classList.remove('hidden'));
+      } else {
+        sidebar.classList.remove('w-[256px]');
+        sidebar.classList.add('w-[76px]');
+        labels.forEach(l => l.classList.add('hidden'));
+      }
+    }
+
+    function toggleMobileMenu(open) {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleDropdown(id) {
+      const el = document.getElementById(id);
+      const isHidden = el.classList.contains('hidden');
+      document.getElementById('notif-menu').classList.add('hidden');
+      document.getElementById('user-menu').classList.add('hidden');
+      if (isHidden) el.classList.remove('hidden');
+    }
+
+    try {
+      const saved = localStorage.getItem('agro4life_lang');
+      if (saved === 'en' || saved === 'es') setLanguage(saved);
+    } catch (e) {}
+  </script>
+
+
+</body></html>

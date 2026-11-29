@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro4Life — Mi Perfil y Configuración</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72649307d25adb3e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#103D2A',
+        'primary-container': '#EAF3EC',
+        'on-primary-container': '#174C35',
+        'secondary': '#39865A',
+        'on-secondary': '#080808',
+        'secondary-container': '#EAF3EC',
+        'on-secondary-container': '#174C35',
+        'sage': '#8FAE96',
+        'mint': '#EAF3EC',
+        'surface': '#FFFFFF',
+        'on-surface': '#252D28',
+        'surface-subtle': '#F7F9F7',
+        'on-surface-subtle': '#252D28',
+        'surface-variant': '#F7F9F7',
+        'on-surface-variant': '#68736C',
+        'outline': '#68736C',
+        'outline-variant': '#E9EEEA',
+        'warning': '#D9A441',
+        'on-warning': '#252D28',
+        'warning-container': '#FDF6E7',
+        'on-warning-container': '#5C410C',
+        'danger': '#C75B50',
+        'on-danger': '#111111',
+        'danger-container': '#FBECEB',
+        'on-danger-container': '#691F19',
+        'info': '#5D8FA8',
+        'on-info': '#222222',
+        'info-container': '#EBF3F7',
+        'on-info-container': '#1E4153',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-on-surface/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-50 min-h-screen w-[256px] bg-surface border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm px-2">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+            </span>
+            <div>
+              <span class="font-headline text-headline-sm text-on-surface block leading-none">Agro4Life</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Santa Cruz, BO</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileMenu(false)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm text-on-surface-variant" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <a href="../ai-analysis/AiAnalysis.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-lg" data-i18n="nav_upload">Subir documento</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-i18n="nav_home">Inicio</span>
+          </a>
+          <a href="../ai-analysis/AiAnalysis.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">document_scanner</span>
+            <span data-i18n="nav_analysis">Análisis IA</span>
+          </a>
+          <a href="../community/CommunityForum.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-i18n="nav_community">Comunidad</span>
+          </a>
+          <a href="../agropocket/AgroPocket.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">offline_pin</span>
+            <span>AgroPocket</span>
+          </a>
+          <a href="../alerts/CommunityAlerts.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span data-i18n="nav_alerts">Alertas</span>
+          </a>
+          <a href="../profile/ProfileSettings.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md transition-[background-color,color,transform] duration-state-change hover:translate-x-0.5">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span data-i18n="nav_profile">Perfil</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-[68px] bg-surface border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileMenu(true)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm border border-outline-variant text-on-surface" aria-label="Abrir menú">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface" data-i18n="page_title">Mi Perfil y Configuración</h1>
+        </div>
+        <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-0.5">
+          <button type="button" onclick="setLanguage(&#39;es&#39;)" id="lang-btn-es" class="px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary">ES</button>
+          <button type="button" onclick="setLanguage(&#39;en&#39;)" id="lang-btn-en" class="px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant">EN</button>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg lg:p-gutter-xl grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Profile Identity Card (4 cols) -->
+        <section class="xl:col-span-4 bg-surface border border-outline-variant border-t-4 border-t-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDm25O_cgkpGyVgHO_QjnO1Yhq4rLmzYqTWW8Z9BtzwKOcw56R3mFHA21IZnTqr13w-w66qJAbZ6zq9-xnHlGzwETOh4ipImdl3xaSfqVyw87NIeRWwf8gxF_36ECnXyb6JuYjSGlEaLSZ2aL2LEL-X5m0z4hd5NaYPhp0WjmkbAlEmO4fMj3VKQXkIMSWola0kgc29dv0ZJUpLODNLqtcpvlhCx4fTQvYVGzIhL0TRWeSWG7giyeEb" alt="Carlos Mendoza" class="w-16 h-16 rounded-full object-cover border-2 border-primary/30" data-stitch-original-src="040c641c72d7f70a===../../images/avatar_carlos.jpg">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Carlos Mendoza</h2>
+              <p class="font-label text-label-md text-on-surface-variant" data-i18n="role_desc">Productor agrícola • Montero, Santa Cruz</p>
+            </div>
+          </div>
+
+          <dl class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+            <div class="p-gutter-md rounded-md bg-primary-container/35 border border-primary/20 flex flex-col gap-1">
+              <span class="inline-flex self-start px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-i18n="vis_public">Público</span>
+              <dt class="font-label text-label-sm text-on-surface-variant mt-0.5" data-i18n="stat_contribs">Artículos</dt>
+              <dd class="font-headline text-headline-md text-on-surface tabular-nums">21</dd>
+            </div>
+            <div class="p-gutter-md rounded-md bg-info-container/40 border border-info/25 flex flex-col gap-1">
+              <span class="inline-flex self-start px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-i18n="vis_private">Privado</span>
+              <dt class="font-label text-label-sm text-on-surface-variant mt-0.5" data-i18n="stat_saved">Documentos</dt>
+              <dd class="font-headline text-headline-md text-on-surface tabular-nums">18</dd>
+            </div>
+          </dl>
+
+          <div>
+            <h3 class="font-label text-label-md text-on-surface mb-2" data-i18n="main_crops">Cultivos principales</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Soya</span>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-i18n="crop_corn">Maíz</span>
+              <span class="px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-i18n="crop_cane">Caña de azúcar</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings Groups (8 cols) -->
+        <section id="settings" class="xl:col-span-8 flex flex-col gap-gutter-lg">
+          <!-- Language Setting (Required Prominent Control) -->
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="lang_setting_t">Idioma de la aplicación</h2>
+              <p class="font-body text-body-md text-on-surface-variant mt-0.5" data-i18n="lang_setting_d">Cambia entre español e inglés en toda la plataforma de forma inmediata.</p>
+            </div>
+            <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-1 shrink-0">
+              <button type="button" onclick="setLanguage(&#39;es&#39;)" id="set-lang-es" class="min-h-[40px] px-4 py-1.5 rounded-xs font-label text-label-md bg-primary text-on-primary">Español</button>
+              <button type="button" onclick="setLanguage(&#39;en&#39;)" id="set-lang-en" class="min-h-[40px] px-4 py-1.5 rounded-xs font-label text-label-md text-on-surface-variant">English</button>
+            </div>
+          </div>
+
+          <!-- User Agricultural Data -->
+          <form onsubmit="event.preventDefault(); document.getElementById(&#39;profile-saved-msg&#39;).classList.remove(&#39;hidden&#39;);" class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="pref_title">Datos del usuario</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_muni">Ubicación (Municipio)</span>
+                <select class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option selected>Montero</option><option>Warnes</option><option>San Julián</option><option>Cuatro Cañadas</option><option>Okinawa Uno</option><option>Yapacaní</option><option>Santa Cruz de la Sierra</option><option>Pailón</option><option>San Ignacio</option><option>Camiri</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_act">Actividad principal</span>
+                <select class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option data-i18n="act_1">Agricultura familiar (granos)</option>
+                  <option data-i18n="act_2">Ganadería bovina</option>
+                  <option data-i18n="act_3">Producción mixta</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_crops">Cultivos o ganado que trabajas</span>
+                <input type="text" value="Soya, maíz, caña de azúcar" class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_area">Extensión de la parcela (ha)</span>
+                <input type="text" value="85 ha" class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_zone">Comunidad o zona</span>
+                <input type="text" value="Norte Integrado — Colonia Piraí" class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_system">Sistema de manejo / riego</span>
+                <select class="min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option selected data-i18n="sys_1">Secano con siembra directa</option>
+                  <option data-i18n="sys_2">Riego tecnificado / aspersión</option>
+                  <option data-i18n="sys_3">Pastoreo rotacional</option>
+                </select>
+              </label>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span id="profile-saved-msg" class="hidden font-label text-label-sm text-primary" data-i18n="saved_ok">Datos guardados en el perfil.</span>
+              <button type="submit" class="ml-auto min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors" data-i18n="save_changes">Guardar datos</button>
+            </div>
+          </form>
+
+          <!-- Notifications & Offline Storage -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="notif_pref">Notificaciones</h2>
+              <label class="flex items-center justify-between gap-2 min-h-[40px]">
+                <span class="font-body text-body-md" data-i18n="np_1">Alertas regionales</span>
+                <input type="checkbox" checked class="w-5 h-5 rounded-xs text-primary focus:ring-primary">
+              </label>
+              <label class="flex items-center justify-between gap-2 min-h-[40px]">
+                <span class="font-body text-body-md" data-i18n="np_2">Respuestas en comunidad</span>
+                <input type="checkbox" checked class="w-5 h-5 rounded-xs text-primary focus:ring-primary">
+              </label>
+              <label class="flex items-center justify-between gap-2 min-h-[40px]">
+                <span class="font-body text-body-md" data-i18n="np_3">Nuevas guías técnicas</span>
+                <input type="checkbox" checked class="w-5 h-5 rounded-xs text-primary focus:ring-primary">
+              </label>
+            </div>
+
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-2">
+                <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="off_pref">Almacenamiento offline</h2>
+                <p id="off-desc-text" class="font-body text-body-md text-on-surface-variant" data-i18n="off_desc">42 MB de 200 MB utilizados en AgroPocket para acceso sin conexión.</p>
+                <div class="w-full h-2.5 rounded-full bg-outline-variant overflow-hidden">
+                  <div id="off-bar" class="h-full bg-primary w-[21%] transition-all"></div>
+                </div>
+              </div>
+              <button type="button" onclick="document.getElementById(&#39;off-bar&#39;).style.width=&#39;0%&#39;; document.getElementById(&#39;off-desc-text&#39;).textContent=&#39;0 MB de 200 MB utilizados en AgroPocket.&#39;;" class="min-h-[44px] px-4 py-2 rounded-sm border border-danger/40 bg-danger-container/50 text-on-danger-container hover:bg-danger-container font-label text-label-md self-start transition-colors" data-i18n="clear_cache">Limpiar caché offline</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      es: {
+        nav_upload: "Subir documento", nav_home: "Inicio", nav_analysis: "Análisis IA",
+        nav_community: "Comunidad", nav_alerts: "Alertas", nav_profile: "Mi Perfil",
+        page_title: "Mi Perfil y Configuración", role_desc: "Productor agrícola • Montero, Santa Cruz",
+        stat_contribs: "Artículos", stat_saved: "Documentos", vis_public: "Público", vis_private: "Privado", main_crops: "Cultivos principales",
+        crop_corn: "Maíz", crop_cane: "Caña de azúcar",
+        lang_setting_t: "Idioma de la aplicación", lang_setting_d: "Cambia entre español e inglés en toda la plataforma de forma inmediata.",
+        pref_title: "Datos del usuario", lbl_muni: "Ubicación (Municipio)", lbl_act: "Actividad principal",
+        lbl_crops: "Cultivos o ganado que trabajas", lbl_area: "Extensión de la parcela (ha)", lbl_zone: "Comunidad o zona", lbl_system: "Sistema de manejo / riego",
+        sys_1: "Secano con siembra directa", sys_2: "Riego tecnificado / aspersión", sys_3: "Pastoreo rotacional", saved_ok: "Datos guardados en el perfil.",
+        act_1: "Agricultura familiar (granos)", act_2: "Ganadería bovina", act_3: "Producción mixta", save_changes: "Guardar datos",
+        notif_pref: "Notificaciones", np_1: "Alertas regionales", np_2: "Respuestas en comunidad", np_3: "Nuevas guías técnicas",
+        off_pref: "Almacenamiento offline", off_desc: "42 MB utilizados en AgroPocket para acceso sin conexión.", clear_cache: "Limpiar caché offline"
+      },
+      en: {
+        nav_upload: "Upload document", nav_home: "Home", nav_analysis: "AI Analysis",
+        nav_community: "Community", nav_alerts: "Alerts", nav_profile: "My Profile",
+        page_title: "My Profile & Settings", role_desc: "Agricultural producer • Montero, Santa Cruz",
+        stat_contribs: "Articles", stat_saved: "Documents", vis_public: "Public", vis_private: "Private", main_crops: "Main crops",
+        crop_corn: "Corn", crop_cane: "Sugarcane",
+        lang_setting_t: "App language", lang_setting_d: "Switch between Spanish and English immediately across the entire platform.",
+        pref_title: "User details", lbl_muni: "Location (Municipality)", lbl_act: "Main activity",
+        lbl_crops: "Crops or livestock you work with", lbl_area: "Plot area (ha)", lbl_zone: "Community or zone", lbl_system: "Management / irrigation system",
+        sys_1: "Rainfed no-till", sys_2: "Pressurized / sprinkler irrigation", sys_3: "Rotational grazing", saved_ok: "Profile details saved.",
+        act_1: "Family farming (grains)", act_2: "Beef cattle", act_3: "Mixed production", save_changes: "Save details",
+        notif_pref: "Notifications", np_1: "Regional alerts", np_2: "Community replies", np_3: "New technical guides",
+        off_pref: "Offline storage", off_desc: "42 MB used in AgroPocket for offline field access.", clear_cache: "Clear offline cache"
+      }
+    };
+    let currentLang = 'es';
+    function setLanguage(lang) {
+      currentLang = lang; document.documentElement.lang = lang;
+      try { localStorage.setItem('agro4life_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
+      const active = 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary';
+      const inactive = 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+      document.getElementById('lang-btn-es').className = lang === 'es' ? active : inactive;
+      document.getElementById('lang-btn-en').className = lang === 'en' ? active : inactive;
+      document.getElementById('set-lang-es').className = lang === 'es' ? 'min-h-[40px] px-4 py-1.5 rounded-xs font-label text-label-md bg-primary text-on-primary' : 'min-h-[40px] px-4 py-1.5 rounded-xs font-label text-label-md text-on-surface-variant';
+      document.getElementById('set-lang-en').className = lang === 'en' ? 'min-h-[40px] px-4 py-1.5 rounded-xs font-label text-label-md bg-primary text-on-primary' : 'min-h-[40px] px-4 py-1.5 rounded-xs font-label text-label-md text-on-surface-variant';
+    }
+    function toggleMobileMenu(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    try { const s = localStorage.getItem('agro4life_lang'); if (s === 'en' || s === 'es') setLanguage(s); } catch (e) {}
+  </script>
+
+
+</body></html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro4Life — AgroPocket Offline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72649307d25adb3e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#103D2A',
+        'primary-container': '#EAF3EC',
+        'on-primary-container': '#174C35',
+        'secondary': '#39865A',
+        'on-secondary': '#080808',
+        'secondary-container': '#EAF3EC',
+        'on-secondary-container': '#174C35',
+        'sage': '#8FAE96',
+        'mint': '#EAF3EC',
+        'surface': '#FFFFFF',
+        'on-surface': '#252D28',
+        'surface-subtle': '#F7F9F7',
+        'on-surface-subtle': '#252D28',
+        'surface-variant': '#F7F9F7',
+        'on-surface-variant': '#68736C',
+        'outline': '#68736C',
+        'outline-variant': '#E9EEEA',
+        'warning': '#D9A441',
+        'on-warning': '#252D28',
+        'warning-container': '#FDF6E7',
+        'on-warning-container': '#5C410C',
+        'danger': '#C75B50',
+        'on-danger': '#111111',
+        'danger-container': '#FBECEB',
+        'on-danger-container': '#691F19',
+        'info': '#5D8FA8',
+        'on-info': '#222222',
+        'info-container': '#EBF3F7',
+        'on-info-container': '#1E4153',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-on-surface/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-50 min-h-screen w-[256px] bg-surface border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm px-2">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+            </span>
+            <div>
+              <span class="font-headline text-headline-sm text-on-surface block leading-none">Agro4Life</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Santa Cruz, BO</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileMenu(false)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm text-on-surface-variant" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <a href="../ai-analysis/AiAnalysis.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-lg" data-i18n="nav_upload">Subir documento</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-i18n="nav_home">Inicio</span>
+          </a>
+          <a href="../ai-analysis/AiAnalysis.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">document_scanner</span>
+            <span data-i18n="nav_analysis">Análisis IA</span>
+          </a>
+          <a href="../community/CommunityForum.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-i18n="nav_community">Comunidad</span>
+          </a>
+          <a href="../agropocket/AgroPocket.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md transition-[background-color,color,transform] duration-state-change hover:translate-x-0.5">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">offline_pin</span>
+            <span>AgroPocket</span>
+          </a>
+          <a href="../alerts/CommunityAlerts.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span data-i18n="nav_alerts">Alertas</span>
+          </a>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-i18n="nav_profile">Perfil</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-[68px] bg-surface border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileMenu(true)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm border border-outline-variant text-on-surface" aria-label="Abrir menú">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface" data-i18n="page_title">AgroPocket — Modo Campo Offline</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-0.5">
+            <button type="button" onclick="setLanguage(&#39;es&#39;)" id="lang-btn-es" class="px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary">ES</button>
+            <button type="button" onclick="setLanguage(&#39;en&#39;)" id="lang-btn-en" class="px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+        <!-- Prominent Connectivity Banner & Simulator -->
+        <section class="bg-surface border border-outline-variant border-l-4 border-l-warning rounded-lg p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md">
+            <span id="conn-badge-box" class="w-12 h-12 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span id="conn-icon" class="material-symbols-outlined text-[24px]">wifi_off</span>
+            </span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="conn-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+                  <span id="conn-label" data-i18n="state_offline">Sin conexión</span>
+                </span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-i18n="sim_note">(Simulador de estado de red en campo)</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant mt-2 max-w-prose" data-i18n="offline_explain">Puedes consultar tus fichas descargadas, diagnósticos y consultas guardadas sin internet. El análisis IA nuevo, publicaciones y sincronización en la nube requieren conexión.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="setConnState(&#39;connected&#39;)" class="min-h-[44px] px-3 py-2 rounded-sm border border-outline-variant hover:bg-surface-subtle font-label text-label-md" data-i18n="state_connected">Conectado</button>
+            <button type="button" onclick="setConnState(&#39;offline&#39;)" class="min-h-[44px] px-3 py-2 rounded-sm bg-warning-container text-on-warning-container border border-warning/40 font-label text-label-md" data-i18n="state_offline">Sin conexión</button>
+            <button type="button" onclick="setConnState(&#39;syncing&#39;)" class="min-h-[44px] px-3 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md" data-i18n="btn_sync">Sincronizar</button>
+          </div>
+        </section>
+
+        <!-- Main Grid: Saved Guides + Storage & Sync -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-gutter-xl items-start">
+          <!-- Left 2 cols: Saved Guides, Recent Queries, Saved Diagnostics -->
+          <div class="xl:col-span-2 flex flex-col gap-gutter-xl">
+            <section class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-md text-on-surface" data-i18n="sec_guides">Mis Fichas Guardadas</h2>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">18 <span data-i18n="available">disponibles offline</span></span>
+              </div>
+              <div class="divide-y divide-outline-variant">
+                <div class="py-gutter-md first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-xs bg-primary-container text-on-primary-container font-label text-label-sm">Soya</span>
+                      <h3 class="font-label text-label-lg text-on-surface" data-i18n="og_1">Manejo integrado de plagas en soya</h3>
+                    </div>
+                    <p class="font-label text-label-sm text-on-surface-variant mt-1"><span data-i18n="upd_1">Actualizado: 28 nov 2026</span> • <span class="font-mono text-mono-sm">2.4 MB</span></p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm self-start sm:self-center shrink-0">
+                    <span class="material-symbols-outlined text-[15px]">offline_pin</span>
+                    <span data-i18n="ready">Disponible offline</span>
+                  </span>
+                </div>
+                <div class="py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-xs bg-warning-container text-on-warning-container font-label text-label-sm" data-i18n="cat_cattle">Ganadería</span>
+                      <h3 class="font-label text-label-lg text-on-surface" data-i18n="og_2">Sanidad preventiva en ganado bovino</h3>
+                    </div>
+                    <p class="font-label text-label-sm text-on-surface-variant mt-1"><span data-i18n="upd_2">Actualizado: 24 nov 2026</span> • <span class="font-mono text-mono-sm">3.1 MB</span></p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm self-start sm:self-center shrink-0">
+                    <span class="material-symbols-outlined text-[15px]">offline_pin</span>
+                    <span data-i18n="ready">Disponible offline</span>
+                  </span>
+                </div>
+                <div class="py-gutter-md last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-xs bg-info-container text-on-info-container font-label text-label-sm">IA</span>
+                      <h3 class="font-label text-label-lg text-on-surface" data-i18n="og_3">Ficha de acción rápida: Roya en soya</h3>
+                    </div>
+                    <p class="font-label text-label-sm text-on-surface-variant mt-1">Soya • <span data-i18n="upd_3">Guardado hoy</span> • <span class="font-mono text-mono-sm">0.8 MB</span></p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm self-start sm:self-center shrink-0">
+                    <span class="material-symbols-outlined text-[15px]">sync_problem</span>
+                    <span data-i18n="pending_sync">Pendiente de sincronizar</span>
+                  </span>
+                </div>
+              </div>
+            </section>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <section class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-sm bg-info-container text-on-info-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">forum</span>
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="sec_queries">Consultas Recientes</h2>
+                </div>
+                <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface-variant">
+                  <li class="p-2.5 rounded-sm bg-surface-subtle border border-outline-variant border-l-2 border-l-info" data-i18n="rq_1">Deficiencia de nitrógeno en soya (Montero)</li>
+                  <li class="p-2.5 rounded-sm bg-surface-subtle border border-outline-variant border-l-2 border-l-info" data-i18n="rq_2">Dosis de fertilizante en maíz V4</li>
+                </ul>
+              </section>
+              <section class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fact_check</span>
+                  </span>
+                  <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="sec_diags">Diagnósticos Guardados</h2>
+                </div>
+                <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface-variant">
+                  <li class="p-2.5 rounded-sm bg-surface-subtle border border-outline-variant border-l-2 border-l-warning" data-i18n="sd_1">ANL-2026-084: Roya asiática (preliminar)</li>
+                  <li class="p-2.5 rounded-sm bg-surface-subtle border border-outline-variant border-l-2 border-l-primary" data-i18n="sd_2">ANL-2026-079: Compactación de suelo</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <!-- Right 1 col: Storage & Sync Panel -->
+          <aside class="flex flex-col gap-gutter-lg">
+            <section class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="storage_title">Almacenamiento Local</h2>
+              <div>
+                <div class="flex justify-between font-label text-label-md mb-1.5">
+                  <span class="text-on-surface font-semibold" data-i18n="used">Usado: 42 MB</span>
+                  <span class="text-on-surface-variant" data-i18n="cap">Límite: 200 MB</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-outline-variant overflow-hidden flex">
+                  <div class="h-full bg-primary w-[14%]" title="Fichas técnicas: 28 MB"></div>
+                  <div class="h-full bg-info w-[5%]" title="Imágenes y diagramas: 10 MB"></div>
+                  <div class="h-full bg-warning w-[2%]" title="Consultas y diagnósticos: 4 MB"></div>
+                </div>
+              </div>
+              <ul class="flex flex-col gap-1.5 font-label text-label-sm text-on-surface-variant">
+                <li class="flex items-center justify-between"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span><span data-i18n="st_guides">Fichas técnicas</span></span><span class="tabular-nums font-mono text-mono-sm text-on-surface">28 MB</span></li>
+                <li class="flex items-center justify-between"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-info inline-block"></span><span data-i18n="st_imgs">Imágenes y diagramas</span></span><span class="tabular-nums font-mono text-mono-sm text-on-surface">10 MB</span></li>
+                <li class="flex items-center justify-between"><span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-warning inline-block"></span><span data-i18n="st_other">Consultas y diagnósticos</span></span><span class="tabular-nums font-mono text-mono-sm text-on-surface">4 MB</span></li>
+              </ul>
+            </section>
+
+            <section class="bg-surface border border-outline-variant border-l-4 border-l-info rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-i18n="sync_title">Sincronización</h2>
+              <dl class="flex flex-col gap-2 font-body text-body-md">
+                <div class="flex justify-between"><dt class="text-on-surface-variant" data-i18n="last_sync">Última sincronización</dt><dd class="font-label text-label-md tabular-nums">29 nov, 07:10</dd></div>
+                <div class="flex justify-between"><dt class="text-on-surface-variant" data-i18n="pend_up">Subidas pendientes</dt><dd class="font-label text-label-md text-on-warning-container tabular-nums">1</dd></div>
+                <div class="flex justify-between"><dt class="text-on-surface-variant" data-i18n="avail_upd">Actualizaciones disponibles</dt><dd class="font-label text-label-md text-primary tabular-nums">2</dd></div>
+              </dl>
+              <button type="button" onclick="setConnState(&#39;syncing&#39;)" class="w-full min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors" data-i18n="btn_manual_sync">Sincronizar ahora</button>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      es: {
+        nav_upload: "Subir documento", nav_home: "Inicio", nav_analysis: "Análisis IA",
+        nav_community: "Comunidad", nav_alerts: "Alertas", nav_profile: "Mi Perfil",
+        page_title: "AgroPocket — Modo Campo Offline", state_offline: "Sin conexión", state_connected: "Conectado", state_syncing: "Sincronizando",
+        sim_note: "(Simulador de estado de red en campo)", btn_sync: "Sincronizar",
+        offline_explain: "Puedes consultar tus fichas descargadas, diagnósticos y consultas guardadas sin internet. El análisis IA nuevo, publicaciones y sincronización en la nube requieren conexión.",
+        sec_guides: "Mis Fichas Guardadas", available: "disponibles offline", og_1: "Manejo integrado de plagas en soya", upd_1: "Actualizado: 28 nov 2026",
+        ready: "Disponible offline", og_2: "Sanidad preventiva en ganado bovino", cat_cattle: "Ganadería", upd_2: "Actualizado: 24 nov 2026",
+        og_3: "Ficha de acción rápida: Roya en soya", upd_3: "Guardado hoy", pending_sync: "Pendiente de sincronizar",
+        sec_queries: "Consultas Recientes", rq_1: "Deficiencia de nitrógeno en soya (Montero)", rq_2: "Dosis de fertilizante en maíz V4",
+        sec_diags: "Diagnósticos Guardados", sd_1: "ANL-2026-084: Roya asiática (preliminar)", sd_2: "ANL-2026-079: Compactación de suelo",
+        storage_title: "Almacenamiento Local", used: "Usado: 42 MB", cap: "Límite: 200 MB", st_guides: "Fichas técnicas", st_imgs: "Imágenes y diagramas", st_other: "Consultas y diagnósticos",
+        sync_title: "Sincronización", last_sync: "Última sincronización", pend_up: "Subidas pendientes", avail_upd: "Actualizaciones disponibles", btn_manual_sync: "Sincronizar ahora"
+      },
+      en: {
+        nav_upload: "Upload document", nav_home: "Home", nav_analysis: "AI Analysis",
+        nav_community: "Community", nav_alerts: "Alerts", nav_profile: "My Profile",
+        page_title: "AgroPocket — Offline Field Mode", state_offline: "Offline", state_connected: "Connected", state_syncing: "Syncing",
+        sim_note: "(Field network state simulator)", btn_sync: "Sync",
+        offline_explain: "You can access downloaded guides, diagnostics, and saved queries without internet. New AI analysis, community posts, and cloud sync require connectivity.",
+        sec_guides: "My Saved Guides", available: "available offline", og_1: "Integrated pest management in soybean", upd_1: "Updated: Nov 28, 2026",
+        ready: "Available offline", og_2: "Preventive health in beef cattle", cat_cattle: "Livestock", upd_2: "Updated: Nov 24, 2026",
+        og_3: "Quick action sheet: Soybean rust", upd_3: "Saved today", pending_sync: "Pending synchronization",
+        sec_queries: "Recent Queries", rq_1: "Nitrogen deficiency in soybean (Montero)", rq_2: "Fertilizer rate in V4 corn",
+        sec_diags: "Saved Assessments", sd_1: "ANL-2026-084: Asian rust (preliminary)", sd_2: "ANL-2026-079: Soil compaction",
+        storage_title: "Local Storage", used: "Used: 42 MB", cap: "Limit: 200 MB", st_guides: "Technical guides", st_imgs: "Images and diagrams", st_other: "Queries and assessments",
+        sync_title: "Synchronization", last_sync: "Last sync", pend_up: "Pending uploads", avail_upd: "Available updates", btn_manual_sync: "Sync now"
+      }
+    };
+    let currentLang = 'es';
+    let connState = 'offline';
+    function setLanguage(lang) {
+      currentLang = lang; document.documentElement.lang = lang;
+      try { localStorage.setItem('agro4life_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
+      document.getElementById('lang-btn-es').className = lang === 'es' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+      document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+      setConnState(connState);
+    }
+    function setConnState(state) {
+      connState = state;
+      const box = document.getElementById('conn-badge-box');
+      const icon = document.getElementById('conn-icon');
+      const pill = document.getElementById('conn-pill');
+      const lbl = document.getElementById('conn-label');
+      if (state === 'connected') {
+        box.className = 'w-12 h-12 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center shrink-0';
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md';
+        icon.textContent = 'wifi'; lbl.textContent = i18n[currentLang].state_connected;
+      } else if (state === 'syncing') {
+        box.className = 'w-12 h-12 rounded-md bg-info-container text-on-info-container flex items-center justify-center shrink-0';
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-md';
+        icon.textContent = 'sync'; lbl.textContent = i18n[currentLang].state_syncing;
+      } else {
+        box.className = 'w-12 h-12 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center shrink-0';
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md';
+        icon.textContent = 'wifi_off'; lbl.textContent = i18n[currentLang].state_offline;
+      }
+    }
+    function toggleMobileMenu(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    try { const s = localStorage.getItem('agro4life_lang'); if (s === 'en' || s === 'es') setLanguage(s); } catch (e) {}
+  </script>
+
+
+</body></html>

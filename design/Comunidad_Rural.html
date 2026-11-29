@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro4Life — Comunidad Rural</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72649307d25adb3e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#103D2A',
+        'primary-container': '#EAF3EC',
+        'on-primary-container': '#174C35',
+        'secondary': '#39865A',
+        'on-secondary': '#080808',
+        'secondary-container': '#EAF3EC',
+        'on-secondary-container': '#174C35',
+        'sage': '#8FAE96',
+        'mint': '#EAF3EC',
+        'surface': '#FFFFFF',
+        'on-surface': '#252D28',
+        'surface-subtle': '#F7F9F7',
+        'on-surface-subtle': '#252D28',
+        'surface-variant': '#F7F9F7',
+        'on-surface-variant': '#68736C',
+        'outline': '#68736C',
+        'outline-variant': '#E9EEEA',
+        'warning': '#D9A441',
+        'on-warning': '#252D28',
+        'warning-container': '#FDF6E7',
+        'on-warning-container': '#5C410C',
+        'danger': '#C75B50',
+        'on-danger': '#111111',
+        'danger-container': '#FBECEB',
+        'on-danger-container': '#691F19',
+        'info': '#5D8FA8',
+        'on-info': '#222222',
+        'info-container': '#EBF3F7',
+        'on-info-container': '#1E4153',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-on-surface/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-50 min-h-screen w-[256px] bg-surface border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm px-2">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+            </span>
+            <div>
+              <span class="font-headline text-headline-sm text-on-surface block leading-none">Agro4Life</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Santa Cruz, BO</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileMenu(false)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm text-on-surface-variant" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <a href="../ai-analysis/AiAnalysis.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-lg" data-i18n="nav_upload">Subir documento</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-i18n="nav_home">Inicio</span>
+          </a>
+          <a href="../ai-analysis/AiAnalysis.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">document_scanner</span>
+            <span data-i18n="nav_analysis">Análisis IA</span>
+          </a>
+          <a href="../community/CommunityForum.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md transition-[background-color,color,transform] duration-state-change hover:translate-x-0.5">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">forum</span>
+            <span data-i18n="nav_community">Comunidad</span>
+          </a>
+          <a href="../agropocket/AgroPocket.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">offline_pin</span>
+            <span data-i18n="nav_agropocket">AgroPocket</span>
+          </a>
+          <a href="../alerts/CommunityAlerts.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span data-i18n="nav_alerts">Alertas</span>
+          </a>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-i18n="nav_profile">Perfil</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-[68px] bg-surface border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileMenu(true)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm border border-outline-variant text-on-surface" aria-label="Abrir menú">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface" data-i18n="page_title">Comunidad Rural</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <button type="button" onclick="openPostModal()" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-i18n="btn_create_post">Crear publicación</span>
+          </button>
+          <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-0.5">
+            <button type="button" onclick="setLanguage(&#39;es&#39;)" id="lang-btn-es" class="px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary">ES</button>
+            <button type="button" onclick="setLanguage(&#39;en&#39;)" id="lang-btn-en" class="px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- 3-Column Community Layout -->
+      <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Categories (3 cols) -->
+        <aside class="lg:col-span-3 bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-label-lg text-on-surface" data-i18n="cat_title">Categorías</h2>
+          <div class="flex flex-wrap lg:flex-col gap-1">
+            <button type="button" onclick="filterPosts(&#39;all&#39;)" class="text-left px-3 py-2 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md" data-i18n="cat_all">Todas las discusiones</button>
+            <button type="button" onclick="filterPosts(&#39;soya&#39;)" class="text-left px-3 py-2 rounded-sm hover:bg-surface-subtle text-on-surface-variant font-label text-label-md">Soya</button>
+            <button type="button" onclick="filterPosts(&#39;maiz&#39;)" class="text-left px-3 py-2 rounded-sm hover:bg-surface-subtle text-on-surface-variant font-label text-label-md" data-i18n="cat_corn">Maíz</button>
+            <button type="button" onclick="filterPosts(&#39;cana&#39;)" class="text-left px-3 py-2 rounded-sm hover:bg-surface-subtle text-on-surface-variant font-label text-label-md" data-i18n="cat_cane">Caña de azúcar</button>
+            <button type="button" onclick="filterPosts(&#39;ganaderia&#39;)" class="text-left px-3 py-2 rounded-sm hover:bg-surface-subtle text-on-surface-variant font-label text-label-md" data-i18n="cat_cattle">Ganadería</button>
+            <button type="button" onclick="filterPosts(&#39;arroz&#39;)" class="text-left px-3 py-2 rounded-sm hover:bg-surface-subtle text-on-surface-variant font-label text-label-md" data-i18n="cat_rice">Arroz</button>
+            <button type="button" onclick="filterPosts(&#39;suelos&#39;)" class="text-left px-3 py-2 rounded-sm hover:bg-surface-subtle text-on-surface-variant font-label text-label-md" data-i18n="cat_soils">Suelos y fertilización</button>
+            <button type="button" onclick="filterPosts(&#39;plagas&#39;)" class="text-left px-3 py-2 rounded-sm hover:bg-surface-subtle text-on-surface-variant font-label text-label-md" data-i18n="cat_pests">Plagas y enfermedades</button>
+          </div>
+        </aside>
+
+        <!-- Center: Discussion Feed (6 cols) -->
+        <section class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <article data-cat="soya" class="post-card bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDm25O_cgkpGyVgHO_QjnO1Yhq4rLmzYqTWW8Z9BtzwKOcw56R3mFHA21IZnTqr13w-w66qJAbZ6zq9-xnHlGzwETOh4ipImdl3xaSfqVyw87NIeRWwf8gxF_36ECnXyb6JuYjSGlEaLSZ2aL2LEL-X5m0z4hd5NaYPhp0WjmkbAlEmO4fMj3VKQXkIMSWola0kgc29dv0ZJUpLODNLqtcpvlhCx4fTQvYVGzIhL0TRWeSWG7giyeEb" alt="Carlos Mendoza" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-stitch-original-src="040c641c72d7f70a===../../images/avatar_carlos.jpg">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Carlos Mendoza</p>
+                  <p class="font-label text-label-sm text-on-surface-variant">Montero • <span data-i18n="p1_date">Hoy, 07:40</span></p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Soya</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="p1_title">Resultados de cobertura con brachiaria antes de siembra de soya</h3>
+              <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="p1_body">Compartimos fotos de nuestra parcela en Montero tras 45 días de desecación. Mejoró notablemente la retención de humedad durante el veranillo.</p>
+            </div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCdK_JPEzElCHO-AwZKV1-mZZyHLpNRFOZTbpKoPELwOh3jKOG0wyMoRrqsqq3KPani9msYwGRA_-kxKeEuJY0iZj8BEKtl_4U9AsN7M5_vsaiZX5sctlbpDmMhL_GTMSAdFLF8hgDBw8M3HUQm0h8Bb8jovJZAlqhYqE4JmLyK_vGOjQNVu0SOQteuBs9G17xQjZZDXXUV-iXlYRows1gJIJ60EILdRpgluSZvfE5OwUMdTK1sUsw1mnSUYdfG" alt="Parcela de soya en Montero" class="w-full h-56 object-cover rounded-md border border-outline-variant" data-stitch-original-src="992a5c7e1b5b74ce===../../images/community_soy_field.jpg">
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-md">
+                <button type="button" onclick="upvote(this)" class="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 rounded-sm hover:bg-primary-container/60 hover:text-primary font-label text-label-md text-on-surface-variant transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">thumb_up</span>
+                  <span class="tabular-nums">18</span>
+                </button>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+                  <span class="tabular-nums">6</span>
+                </span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 rounded-sm hover:bg-info-container/60 hover:text-on-info-container font-label text-label-md text-on-surface-variant transition-colors">
+                <span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+                <span data-i18n="save">Guardar</span>
+              </button>
+            </div>
+
+            <!-- Expert Validated Reply -->
+            <div class="p-gutter-md rounded-md bg-primary-container/35 border border-secondary/30 flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCH5PknwV9KeDZKiv97WefGFfRPnCSo-4QTDK8jUPc3LVowTn36FwZQFJFwXbujBNFiDFKN8HPtNFsKpn_2vvXiEUEkyNnKEL3Z1t6_tZQ4l5vJ1Az7ikaZ5qBXvputRNU97ddwBt19rLbSsiGFHAgh--jrmYyPpAsi3u2H6wachXZ6Tfp0p5_sFTDGHvRT-HIjiJHLogbRmmhtSz052-PJmx6tuVlqHs4WIt8avArKTW0bDtN-fQ" alt="Ing. Elena Rojas" class="w-6 h-6 rounded-full object-cover border border-secondary/40" data-stitch-original-src="23f96f44bc4ee51d===../../images/avatar_elena.jpg">
+                  <span class="font-label text-label-md text-on-surface">Ing. Elena Rojas</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                  <span data-i18n="expert_badge">Validado por agrónomo</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface" data-i18n="p1_reply">Excelente manejo de rastrojo. En suelos franco-arenosos de Montero, mantener &gt;4 t/ha de materia seca reduce la temperatura superficial del suelo hasta en 4 °C.</p>
+            </div>
+          </article>
+
+          <article data-cat="maiz" class="post-card bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-10 h-10 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center font-label text-label-md">MR</span>
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Mateo Ribera</p>
+                  <p class="font-label text-label-sm text-on-surface-variant">Warnes • <span data-i18n="p2_date">28 nov 2026</span></p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-i18n="cat_corn">Maíz</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="p2_title">Control biológico de gusano cogollero con Bacillus thuringiensis</h3>
+              <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="p2_body">¿Alguien aplicó Bt en horario nocturno en lotes de maíz híbrido? Busco referencias de eficacia en estadíos L1-L2.</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center gap-gutter-md">
+                <button type="button" onclick="upvote(this)" class="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 rounded-sm hover:bg-primary-container/60 hover:text-primary font-label text-label-md text-on-surface-variant transition-colors">
+                  <span class="material-symbols-outlined text-[18px]">thumb_up</span>
+                  <span class="tabular-nums">12</span>
+                </button>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-md text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+                  <span class="tabular-nums">9</span>
+                </span>
+              </div>
+              <button type="button" class="inline-flex items-center gap-1.5 min-h-[40px] px-2.5 rounded-sm hover:bg-info-container/60 hover:text-on-info-container font-label text-label-md text-on-surface-variant transition-colors">
+                <span class="material-symbols-outlined text-[18px]">bookmark_border</span>
+                <span data-i18n="save">Guardar</span>
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right: Trending & Regional Alerts (3 cols) -->
+        <aside class="lg:col-span-3 flex flex-col gap-gutter-lg">
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-sm bg-info-container text-on-info-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">trending_up</span>
+              </span>
+              <h2 class="font-headline text-label-lg text-on-surface" data-i18n="trending_title">Temas en tendencia</h2>
+            </div>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md">
+              <li class="pb-2 border-b border-outline-variant">
+                <button type="button" onclick="filterPosts(&#39;soya&#39;)" class="text-left font-label text-label-md text-on-surface hover:text-primary hover:underline" data-i18n="tr_1">Calibración de pulverizadoras antes de floración</button>
+                <span class="block font-label text-label-sm text-on-surface-variant mt-0.5">24 respuestas • Soya</span>
+              </li>
+              <li>
+                <button type="button" onclick="filterPosts(&#39;ganaderia&#39;)" class="text-left font-label text-label-md text-on-surface hover:text-primary hover:underline" data-i18n="tr_2">Suplementación mineral en época de lluvias</button>
+                <span class="block font-label text-label-sm text-on-surface-variant mt-0.5" data-i18n="tr_2_sub">16 respuestas • Ganadería</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-danger-container/30 border border-danger/30 border-l-4 border-l-danger rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-on-danger-container" aria-hidden="true">warning</span>
+                <h2 class="font-headline text-label-lg text-on-surface" data-i18n="alerts_box">Alertas cercanas</h2>
+              </div>
+              <a href="../alerts/CommunityAlerts.html" class="font-label text-label-sm text-primary hover:underline" data-i18n="see_all">Ver</a>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-i18n="alerts_box_desc">3 reportes activos en Montero, Cuatro Cañadas y Yapacaní.</p>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Post Modal -->
+  <div id="post-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface border border-outline-variant rounded-xl max-w-lg w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface" data-i18n="modal_post_title">Nueva publicación comunitaria</h2>
+        <button type="button" onclick="closePostModal()" class="w-10 h-10 flex items-center justify-center rounded-sm hover:bg-surface-subtle" aria-label="Cerrar">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); closePostModal();" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface" data-i18n="lbl_title">Título</span>
+          <input type="text" required class="w-full min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface" data-i18n="lbl_desc">Descripción</span>
+          <textarea rows="3" required class="w-full px-3 py-2 rounded-md border border-outline-variant text-body-md"></textarea>
+        </label>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closePostModal()" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant font-label text-label-md" data-i18n="cancel">Cancelar</button>
+          <button type="submit" class="min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg" data-i18n="publish">Publicar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      es: {
+        nav_upload: "Subir documento", nav_home: "Inicio", nav_analysis: "Análisis IA", nav_assistant: "Asistente Agrícola",
+        nav_community: "Comunidad", nav_library: "Biblioteca Técnica", nav_agropocket: "AgroPocket", nav_alerts: "Alertas", nav_profile: "Mi Perfil",
+        page_title: "Comunidad Rural", btn_create_post: "Crear publicación", cat_title: "Categorías", cat_all: "Todas las discusiones",
+        cat_corn: "Maíz", cat_cane: "Caña de azúcar", cat_cattle: "Ganadería", cat_rice: "Arroz", cat_soils: "Suelos y fertilización", cat_pests: "Plagas y enfermedades",
+        p1_date: "Hoy, 07:40", p1_title: "Resultados de cobertura con brachiaria antes de siembra de soya", p1_body: "Compartimos fotos de nuestra parcela en Montero tras 45 días de desecación. Mejoró notablemente la retención de humedad durante el veranillo.",
+        save: "Guardar", expert_badge: "Validado por agrónomo", p1_reply: "Excelente manejo de rastrojo. En suelos franco-arenosos de Montero, mantener >4 t/ha de materia seca reduce la temperatura superficial del suelo hasta en 4 °C.",
+        p2_date: "28 nov 2026", p2_title: "Control biológico de gusano cogollero con Bacillus thuringiensis", p2_body: "¿Alguien aplicó Bt en horario nocturno en lotes de maíz híbrido? Busco referencias de eficacia en estadíos L1-L2.",
+        trending_title: "Temas en tendencia", tr_1: "Calibración de pulverizadoras antes de floración", tr_2: "Suplementación mineral en época de lluvias", tr_2_sub: "16 respuestas • Ganadería",
+        alerts_box: "Alertas cercanas", see_all: "Ver", alerts_box_desc: "3 reportes activos en Montero, Cuatro Cañadas y Yapacaní.",
+        modal_post_title: "Nueva publicación comunitaria", lbl_title: "Título", lbl_desc: "Descripción", cancel: "Cancelar", publish: "Publicar"
+      },
+      en: {
+        nav_upload: "Upload document", nav_home: "Home", nav_analysis: "AI Analysis", nav_assistant: "Agricultural Assistant",
+        nav_community: "Community", nav_library: "Knowledge Library", nav_agropocket: "AgroPocket", nav_alerts: "Alerts", nav_profile: "My Profile",
+        page_title: "Rural Community", btn_create_post: "Create post", cat_title: "Categories", cat_all: "All discussions",
+        cat_corn: "Corn", cat_cane: "Sugarcane", cat_cattle: "Livestock", cat_rice: "Rice", cat_soils: "Soils and fertilization", cat_pests: "Pests and diseases",
+        p1_date: "Today, 07:40", p1_title: "Brachiaria cover crop results before soybean planting", p1_body: "Sharing photos from our Montero plot 45 days after desiccation. Moisture retention improved noticeably during the dry spell.",
+        save: "Save", expert_badge: "Reviewed by agronomist", p1_reply: "Great residue management. In sandy-loam soils around Montero, keeping >4 t/ha of dry matter lowers surface soil temperature by up to 4 °C.",
+        p2_date: "Nov 28, 2026", p2_title: "Biological control of fall armyworm with Bacillus thuringiensis", p2_body: "Has anyone applied Bt at night on hybrid corn plots? Looking for efficacy notes on L1-L2 instars.",
+        trending_title: "Trending topics", tr_1: "Sprayer calibration before flowering", tr_2: "Mineral supplementation during rainy season", tr_2_sub: "16 replies • Livestock",
+        alerts_box: "Nearby alerts", see_all: "View", alerts_box_desc: "3 active reports in Montero, Cuatro Cañadas, and Yapacaní.",
+        modal_post_title: "New community post", lbl_title: "Title", lbl_desc: "Description", cancel: "Cancel", publish: "Publish"
+      }
+    };
+    let currentLang = 'es';
+    function setLanguage(lang) {
+      currentLang = lang; document.documentElement.lang = lang;
+      try { localStorage.setItem('agro4life_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
+      document.getElementById('lang-btn-es').className = lang === 'es' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+      document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+    }
+    function toggleMobileMenu(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    function filterPosts(cat) {
+      document.querySelectorAll('.post-card').forEach(c => {
+        c.classList.toggle('hidden', cat !== 'all' && c.getAttribute('data-cat') !== cat);
+      });
+    }
+    function upvote(btn) {
+      const span = btn.querySelector('span:last-child');
+      span.textContent = parseInt(span.textContent, 10) + 1;
+      btn.classList.add('text-primary');
+    }
+    function openPostModal() { document.getElementById('post-modal').classList.remove('hidden'); }
+    function closePostModal() { document.getElementById('post-modal').classList.add('hidden'); }
+    try { const s = localStorage.getItem('agro4life_lang'); if (s === 'en' || s === 'es') setLanguage(s); } catch (e) {}
+  </script>
+
+
+</body></html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro4Life — Alertas Regionales</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72649307d25adb3e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#103D2A',
+        'primary-container': '#EAF3EC',
+        'on-primary-container': '#174C35',
+        'secondary': '#39865A',
+        'on-secondary': '#080808',
+        'secondary-container': '#EAF3EC',
+        'on-secondary-container': '#174C35',
+        'sage': '#8FAE96',
+        'mint': '#EAF3EC',
+        'surface': '#FFFFFF',
+        'on-surface': '#252D28',
+        'surface-subtle': '#F7F9F7',
+        'on-surface-subtle': '#252D28',
+        'surface-variant': '#F7F9F7',
+        'on-surface-variant': '#68736C',
+        'outline': '#68736C',
+        'outline-variant': '#E9EEEA',
+        'warning': '#D9A441',
+        'on-warning': '#252D28',
+        'warning-container': '#FDF6E7',
+        'on-warning-container': '#5C410C',
+        'danger': '#C75B50',
+        'on-danger': '#111111',
+        'danger-container': '#FBECEB',
+        'on-danger-container': '#691F19',
+        'info': '#5D8FA8',
+        'on-info': '#222222',
+        'info-container': '#EBF3F7',
+        'on-info-container': '#1E4153',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-on-surface/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-50 min-h-screen w-[256px] bg-surface border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm px-2">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+            </span>
+            <div>
+              <span class="font-headline text-headline-sm text-on-surface block leading-none">Agro4Life</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Santa Cruz, BO</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileMenu(false)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm text-on-surface-variant" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <a href="../ai-analysis/AiAnalysis.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-lg" data-i18n="nav_upload">Subir documento</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-i18n="nav_home">Inicio</span>
+          </a>
+          <a href="../ai-analysis/AiAnalysis.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">document_scanner</span>
+            <span data-i18n="nav_analysis">Análisis IA</span>
+          </a>
+          <a href="../community/CommunityForum.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-i18n="nav_community">Comunidad</span>
+          </a>
+          <a href="../agropocket/AgroPocket.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">offline_pin</span>
+            <span>AgroPocket</span>
+          </a>
+          <a href="../alerts/CommunityAlerts.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md transition-[background-color,color,transform] duration-state-change hover:translate-x-0.5">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
+            <span data-i18n="nav_alerts">Alertas</span>
+          </a>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-i18n="nav_profile">Perfil</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-[68px] bg-surface border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" onclick="toggleMobileMenu(true)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm border border-outline-variant text-on-surface" aria-label="Abrir menú">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <h1 class="font-headline text-headline-sm text-on-surface" data-i18n="page_title">Alertas Agrícolas Regionales</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="openReportModal()" class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_alert</span>
+            <span data-i18n="btn_report">Reportar alerta</span>
+          </button>
+          <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-0.5">
+            <button type="button" onclick="setLanguage(&#39;es&#39;)" id="lang-btn-es" class="px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary">ES</button>
+            <button type="button" onclick="setLanguage(&#39;en&#39;)" id="lang-btn-en" class="px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant">EN</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+        <!-- Preliminary Disclaimer -->
+        <div class="p-gutter-md rounded-md bg-warning-container/60 border border-warning/40 flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-on-warning-container shrink-0" aria-hidden="true">info</span>
+          <p class="font-label text-label-sm text-on-warning-container" data-i18n="prelim_notice">Los reportes comunitarios son preliminares y no constituyen por sí solos un diagnóstico confirmado.</p>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Geographic Map of Santa Cruz (7 cols) -->
+          <section class="xl:col-span-7 bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-i18n="map_title">Mapa político de reportes — Santa Cruz, Bolivia</h2>
+                <p class="font-label text-label-sm text-on-surface-variant" data-i18n="map_sub">56 municipios • Capitales y centros agrícolas de referencia</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filtrar por nivel de alerta">
+                <button type="button" onclick="filterMap(&#39;all&#39;)" id="mf-all" class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors">Todos (56)</button>
+                <button type="button" onclick="filterMap(&#39;crit&#39;)" id="mf-crit" class="px-2.5 py-1 rounded-full bg-surface-subtle border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" data-i18n="sev_crit">Crítica</button>
+                <button type="button" onclick="filterMap(&#39;caut&#39;)" id="mf-caut" class="px-2.5 py-1 rounded-full bg-surface-subtle border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" data-i18n="sev_caut">Precaución</button>
+                <button type="button" onclick="filterMap(&#39;info&#39;)" id="mf-info" class="px-2.5 py-1 rounded-full bg-surface-subtle border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" data-i18n="sev_info">Informativa</button>
+                <button type="button" onclick="filterMap(&#39;ok&#39;)" id="mf-ok" class="px-2.5 py-1 rounded-full bg-surface-subtle border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors" data-i18n="sev_ok">Normal</button>
+              </div>
+            </div>
+
+            <!-- Accurate Political SVG Map of Santa Cruz (56 Municipalities) -->
+            <div class="relative w-full rounded-md bg-surface-subtle border border-outline-variant overflow-hidden">
+              <button type="button" id="reset-zoom-btn" onclick="resetZoom()" class="hidden absolute top-3 right-3 z-10 inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-sm bg-surface border border-outline-variant shadow-sm font-label text-label-sm text-on-surface hover:bg-primary-container hover:text-on-primary-container transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_out_map</span>
+                <span data-i18n="reset_zoom">Ver todo</span>
+              </button>
+              <svg id="scz-map" viewBox="0 0 760 660" class="w-full h-auto block" role="img" aria-label="Mapa político de los 56 municipios de Santa Cruz, Bolivia">
+                <g id="scz-boundaries">
+                  <path d="M143.8,133.6L147.9,137.4L146.2,146.9L148.3,156.3L146.7,158.6L148.6,160.2L144.8,163.3L146.5,171.3L150.0,171.9L150.5,175.7L153.6,177.2L152.5,180.4L155.3,187.3L160.5,192.0L159.0,194.8L168.5,200.8L167.4,208.1L170.4,207.9L171.7,211.9L176.6,212.8L177.3,215.5L181.4,214.6L185.9,221.6L189.0,222.3L188.2,229.5L193.0,232.3L193.9,235.3L199.8,236.0L201.3,241.3L199.5,243.3L202.2,247.3L218.7,254.5L238.7,254.6L240.7,256.3L244.2,254.1L255.5,261.0L259.8,231.4L241.3,231.6L223.9,222.1L201.8,222.1L200.3,216.7L197.3,216.2L197.7,212.3L194.1,211.8L196.4,207.5L200.2,206.3L198.1,203.6L200.0,200.1L198.1,196.9L202.0,191.9L200.9,188.7L199.3,189.3L198.7,177.0L196.6,175.1L199.2,169.8L197.0,166.6L190.1,168.8L184.2,165.9L180.7,160.8L181.1,157.8L175.6,152.0L174.8,144.4L171.7,139.8L180.6,132.2L177.0,127.0L178.0,123.9L181.0,120.6L182.7,122.6L186.3,120.9L187.0,117.6L190.0,117.6L190.1,115.2L188.0,114.6L189.3,112.9L185.9,112.7L182.4,106.2L184.8,103.3L181.5,95.8L178.3,95.8L143.8,133.6Z" data-idx="0" data-status="info" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(0)" onclick="zoomMuni(0)"><title>Ascensión de Guarayos (Ascención de Guarayos)</title></path><path d="M251.0,633.3L251.1,618.4L211.2,618.5L208.7,610.4L193.9,608.3L189.2,610.8L196.8,622.5L191.9,628.3L195.5,628.9L195.4,634.8L251.0,633.3Z" data-idx="1" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(1)" onclick="zoomMuni(1)"><title>Boyuibe (Boyuibe)</title></path><path d="M182.1,402.9L187.0,387.4L184.5,387.1L180.3,381.4L183.4,368.8L175.0,361.1L172.3,363.9L169.5,362.8L169.0,369.5L163.4,373.4L162.7,380.0L152.8,389.0L148.6,382.4L145.6,384.6L142.2,382.7L140.0,387.5L131.2,385.4L128.7,393.7L123.6,396.7L129.0,401.5L129.6,399.1L137.3,397.9L139.3,402.3L148.4,409.5L159.1,407.5L162.6,421.8L173.8,421.1L171.3,414.5L179.1,409.1L182.1,402.9Z" data-idx="2" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(2)" onclick="zoomMuni(2)"><title>Buena Vista (Buena Vista)</title></path><path d="M184.3,442.9L182.3,444.2L182.0,451.3L174.0,451.7L171.1,458.2L166.8,461.8L167.5,474.1L174.5,484.4L181.0,483.3L179.8,490.8L176.6,493.0L180.6,495.8L181.1,501.2L195.3,500.1L198.9,490.9L208.0,489.3L217.0,476.3L217.1,472.7L224.8,468.1L224.6,464.7L230.5,459.4L241.1,421.3L211.2,422.2L214.4,434.7L209.3,434.8L209.2,442.2L201.5,439.7L199.5,441.6L194.9,439.9L184.3,442.9Z" data-idx="3" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(3)" onclick="zoomMuni(3)"><title>Cabezas (Cabezas)</title></path><path d="M167.5,607.6L167.0,611.0L177.2,614.2L180.7,614.8L185.1,611.9L187.2,602.1L192.6,603.5L200.7,597.3L199.0,582.8L190.2,582.4L177.6,586.4L175.2,597.6L171.7,598.5L172.5,602.4L167.5,607.6Z" data-idx="4" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(4)" onclick="zoomMuni(4)"><title>Camiri (Camiri)</title></path><path d="M293.9,633.3L315.3,602.4L331.0,562.6L425.7,547.0L477.9,533.0L551.2,537.7L560.6,505.9L570.3,489.4L562.7,477.8L558.4,475.3L552.3,477.8L549.0,475.7L542.3,477.1L536.8,473.1L525.4,473.1L525.3,471.0L518.6,469.6L513.3,470.7L501.7,461.4L241.1,421.3L230.5,459.4L224.6,464.7L224.8,468.1L217.1,472.7L217.0,476.3L208.0,489.3L198.9,490.9L196.6,498.9L193.4,501.5L190.9,514.5L192.9,523.0L190.0,526.9L198.2,540.0L193.8,540.8L198.0,563.6L200.7,597.3L192.6,603.5L187.2,602.1L185.1,611.9L196.1,608.4L208.7,610.4L211.2,618.5L251.1,618.4L251.0,633.3L293.9,633.3Z" data-idx="5" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(5)" onclick="zoomMuni(5)"><title>Charagua (Charagua)</title></path><path d="M208.6,385.7L207.5,377.1L203.9,370.8L189.4,381.2L194.6,382.3L195.5,386.8L197.7,387.6L197.4,385.7L200.6,387.6L204.6,385.0L208.6,385.7Z" data-idx="6" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(6)" onclick="zoomMuni(6)"><title>Colpa Bélgica (Colpa Bélgica)</title></path><path d="M115.5,433.7L114.6,429.5L119.3,427.2L118.1,421.8L120.6,422.1L121.6,417.4L121.0,403.2L124.3,394.8L128.7,393.7L132.1,382.6L131.3,380.1L121.6,375.3L120.1,369.2L112.6,369.3L107.9,371.9L105.6,381.2L100.9,381.2L98.3,378.9L95.8,381.7L91.4,381.0L92.3,386.4L88.2,391.3L88.3,394.2L79.4,396.6L74.4,410.3L76.0,413.9L82.2,412.2L86.6,415.5L91.3,412.2L92.9,413.2L95.7,422.5L100.7,429.6L101.2,431.9L98.1,434.5L100.1,440.2L107.1,438.9L107.5,436.0L111.4,437.3L115.5,433.7Z" data-idx="7" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(7)" onclick="zoomMuni(7)"><title>Comarapa (Comarapa)</title></path><path d="M334.1,268.0L336.0,246.5L344.5,233.1L341.2,225.0L346.3,225.4L348.1,221.4L351.7,185.2L349.8,177.6L352.3,167.2L350.4,147.8L345.2,134.0L343.0,130.4L338.6,129.7L330.2,113.9L298.1,90.2L297.2,49.1L250.0,67.7L252.5,75.1L245.1,85.1L245.2,91.4L242.2,94.5L248.0,108.0L248.4,114.4L253.0,118.0L253.8,126.1L257.0,126.7L257.4,132.8L254.4,136.8L256.7,146.4L254.7,148.3L255.0,156.5L260.0,157.9L263.8,165.6L268.3,165.8L264.5,177.7L264.0,184.9L266.0,188.7L262.2,195.1L266.2,198.4L266.3,202.6L263.5,204.1L259.8,231.4L272.4,234.8L274.8,240.1L273.8,243.4L277.8,247.4L276.4,248.1L279.2,253.1L282.5,255.0L281.7,257.6L284.4,260.0L286.1,267.1L280.2,289.0L285.8,293.6L287.9,293.0L283.2,300.3L273.0,299.8L273.2,314.2L276.8,316.9L281.5,335.8L311.7,335.6L307.7,331.2L301.7,331.0L289.8,322.2L291.1,320.9L294.5,322.6L311.6,292.2L316.5,292.5L324.8,300.4L330.7,293.5L337.6,290.9L338.0,280.2L334.1,268.0Z" data-idx="8" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(8)" onclick="zoomMuni(8)"><title>Concepción (Concepción)</title></path><path d="M244.7,404.9L247.2,397.7L243.6,393.5L244.0,390.3L220.7,390.3L220.7,405.4L234.5,407.0L244.7,404.9Z" data-idx="9" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(9)" onclick="zoomMuni(9)"><title>Cotoca (Cotoca)</title></path><path d="M281.5,335.8L258.5,341.0L255.0,337.5L243.3,347.2L247.5,349.4L248.2,353.7L246.3,372.8L243.2,373.3L243.2,376.1L327.3,362.1L344.9,354.7L341.5,351.7L343.1,347.5L337.1,348.1L333.4,343.6L325.5,339.8L321.8,341.2L323.8,338.6L321.0,337.8L321.3,335.2L281.5,335.8Z" data-idx="10" data-status="crit" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(10)" onclick="zoomMuni(10)"><title>Cuatro Cañadas (Cuatro Cañadas)</title></path><path d="M185.0,634.6L190.6,632.9L196.8,622.5L191.9,617.5L191.7,612.4L188.3,610.9L180.7,614.8L167.9,611.2L166.2,616.9L168.1,635.3L176.3,633.3L185.0,634.6Z" data-idx="11" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(11)" onclick="zoomMuni(11)"><title>Cuevo (Cuevo)</title></path><path d="M640.2,419.4L575.8,417.1L538.6,429.8L560.4,474.3L570.3,489.4L560.6,505.9L609.2,506.3L609.3,497.6L648.0,491.9L623.9,438.3L640.2,419.4Z" data-idx="12" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(12)" onclick="zoomMuni(12)"><title>El Carmen Rivero Tórrez (El Carmen Rivero Tórrez)</title></path><path d="M80.8,227.5L86.2,235.2L89.6,234.0L92.5,239.5L93.5,237.5L97.4,238.7L95.8,242.0L99.9,243.7L102.8,240.4L103.2,242.5L108.1,243.3L110.5,246.1L119.7,245.1L123.1,254.0L131.6,250.4L135.1,251.7L135.9,249.3L138.5,250.5L140.8,248.4L142.9,252.3L155.8,261.1L163.2,261.3L174.0,271.7L179.8,272.7L183.0,278.9L187.8,280.5L187.6,288.9L249.2,289.6L252.6,286.1L255.1,260.1L244.2,254.1L240.7,256.3L238.7,254.6L215.8,253.8L211.6,250.1L202.2,247.3L199.5,243.3L201.3,240.2L199.2,235.6L80.8,227.5Z" data-idx="13" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(13)" onclick="zoomMuni(13)"><title>El Puente (El Puente)</title></path><path d="M195.0,414.2L186.2,413.8L184.9,405.3L182.1,402.9L179.1,409.1L171.3,414.5L176.5,423.0L178.3,431.8L181.7,435.5L182.3,444.2L189.3,438.7L192.1,438.8L197.3,434.0L195.5,430.5L200.7,428.8L202.7,422.5L196.8,421.4L195.0,414.2Z" data-idx="14" data-status="crit" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(14)" onclick="zoomMuni(14)"><title>El Torno (El Torno)</title></path><path d="M195.3,327.5L200.1,336.4L211.0,334.2L211.0,331.3L215.1,329.7L221.0,329.6L220.7,328.0L218.7,328.8L220.1,327.5L218.0,325.4L220.1,325.2L217.2,323.1L219.3,317.0L213.7,312.7L211.5,306.6L207.0,305.5L202.0,316.0L199.4,313.1L197.7,314.5L198.0,321.9L195.3,327.5Z" data-idx="15" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(15)" onclick="zoomMuni(15)"><title>Fernández Alonso (Fernández Alonso)</title></path><path d="M198.7,354.7L204.7,354.5L205.5,357.6L214.4,356.7L219.2,348.9L220.6,342.4L218.9,339.1L223.8,335.0L221.7,331.8L215.5,336.9L210.9,337.2L210.4,343.0L196.7,346.6L198.7,354.7Z" data-idx="16" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(16)" onclick="zoomMuni(16)"><title>Gral. Saavedra (General Saavedra)</title></path><path d="M181.7,585.4L199.2,581.8L193.8,540.8L198.2,540.0L190.0,526.9L192.9,523.0L190.9,514.5L194.2,500.4L191.8,499.2L187.9,501.4L180.3,500.3L178.4,505.0L180.1,508.6L178.8,515.2L169.6,515.0L169.2,512.2L166.4,510.9L163.0,522.5L165.6,531.0L164.8,541.6L167.6,542.7L168.3,541.2L174.7,544.9L177.0,564.9L174.8,567.0L179.4,568.4L181.1,572.8L181.7,585.4Z" data-idx="17" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(17)" onclick="zoomMuni(17)"><title>Gutiérrez (Gutiérrez)</title></path><path d="M227.5,421.8L225.8,417.8L212.0,412.5L203.3,405.2L201.0,408.7L196.8,409.5L195.0,414.2L196.8,421.4L202.7,422.5L200.7,428.8L195.5,430.5L196.7,434.7L184.3,442.9L194.9,439.9L199.5,441.6L201.5,439.7L209.2,442.2L209.3,434.8L214.4,434.7L211.2,422.2L227.5,421.8Z" data-idx="18" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(18)" onclick="zoomMuni(18)"><title>La Guardia (La Guardia)</title></path><path d="M181.7,585.4L181.1,572.8L179.4,568.4L174.8,567.0L177.0,564.9L174.7,544.9L168.3,541.2L167.6,542.7L164.8,541.6L167.5,559.1L165.1,570.9L164.7,604.7L167.5,607.6L172.5,602.4L171.7,598.5L175.2,597.6L177.6,586.4L181.7,585.4Z" data-idx="19" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(19)" onclick="zoomMuni(19)"><title>Lagunillas (Lagunillas)</title></path><path d="M141.7,404.7L137.3,397.9L129.6,399.1L128.8,402.5L138.0,423.9L140.5,437.6L145.7,441.2L145.3,435.4L149.0,435.2L150.2,428.4L153.1,425.3L146.0,411.3L141.1,408.5L141.7,404.7Z" data-idx="20" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(20)" onclick="zoomMuni(20)"><title>Mairana (Mairana)</title></path><path d="M188.2,329.1L196.7,346.6L210.4,343.0L210.9,337.2L215.5,336.9L221.9,329.9L215.1,329.7L211.0,331.3L211.0,334.2L200.1,336.4L195.3,327.5L188.2,329.1Z" data-idx="21" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(21)" onclick="zoomMuni(21)"><title>Mineros (Mineros)</title></path><path d="M203.7,369.6L206.1,368.0L204.6,365.8L209.2,365.9L209.9,363.2L212.3,363.3L214.4,356.7L205.5,357.6L204.7,354.5L198.7,354.7L197.6,365.1L203.7,369.6Z" data-idx="22" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(22)" onclick="zoomMuni(22)"><title>Montero (Montero)</title></path><path d="M123.2,436.5L115.5,433.7L111.4,437.3L107.5,436.0L107.1,438.9L100.5,440.2L101.2,445.4L105.5,449.1L104.3,452.4L106.0,456.3L116.2,463.0L118.0,468.1L119.4,463.9L118.0,459.6L120.4,449.7L123.1,446.9L121.0,440.3L123.2,436.5Z" data-idx="23" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(23)" onclick="zoomMuni(23)"><title>Moro Moro (Moromoro)</title></path><path d="M242.8,378.8L243.2,373.3L246.3,372.8L245.6,365.8L247.7,364.4L247.5,349.4L240.5,344.6L231.9,342.6L231.0,340.2L227.2,340.2L226.5,336.8L222.0,341.4L227.3,345.7L227.1,353.3L230.9,355.4L231.8,360.3L228.8,366.2L230.5,370.3L228.7,384.5L242.8,378.8Z" data-idx="24" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(24)" onclick="zoomMuni(24)"><title>Okinawa Uno (Okinawa Uno)</title></path><path d="M241.1,421.3L370.4,441.3L375.0,402.5L377.7,400.8L373.7,395.7L381.4,390.1L381.4,385.7L378.0,383.0L380.1,379.0L373.5,372.1L374.6,369.9L370.9,369.2L371.0,367.0L360.3,362.1L355.7,363.7L355.2,360.7L351.6,362.6L349.8,360.8L350.6,357.6L344.9,354.7L327.3,362.1L243.2,376.1L242.8,379.6L245.0,381.8L242.7,388.2L243.5,393.2L247.2,397.7L241.1,411.9L243.7,416.7L240.9,418.4L241.1,421.3Z" data-idx="25" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(25)" onclick="zoomMuni(25)"><title>Pailón (Pailón)</title></path><path d="M123.2,436.5L134.2,434.2L137.4,441.8L137.7,450.1L145.7,441.8L140.5,437.6L138.0,423.9L131.3,406.2L124.1,397.6L120.6,404.8L121.6,417.4L120.6,422.1L118.1,421.8L119.3,427.2L114.5,430.2L115.1,433.5L123.2,436.5Z" data-idx="26" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(26)" onclick="zoomMuni(26)"><title>Pampa Grande (Pampa Grande)</title></path><path d="M201.4,406.3L207.6,398.9L208.6,385.7L204.6,385.0L200.6,387.6L197.4,385.7L197.7,387.6L195.5,386.8L194.6,382.3L189.0,381.2L181.3,401.6L184.9,405.3L186.2,413.8L195.0,414.2L196.8,409.5L201.0,408.7L201.4,406.3Z" data-idx="27" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(27)" onclick="zoomMuni(27)"><title>Porongo (Porongo)</title></path><path d="M189.4,381.2L203.9,370.8L197.6,365.1L199.0,355.3L196.9,353.1L196.7,346.6L187.7,349.6L181.6,345.9L173.8,347.1L175.0,361.6L183.6,369.3L181.6,370.5L183.6,371.4L180.3,381.4L184.9,387.2L188.2,386.0L189.4,381.2Z" data-idx="28" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(28)" onclick="zoomMuni(28)"><title>Portachuelo (Portachuelo)</title></path><path d="M154.7,458.4L148.5,456.7L146.3,458.2L149.3,480.2L152.0,484.2L160.3,489.5L166.8,488.1L176.3,493.0L179.8,490.8L181.0,483.3L174.5,484.4L167.5,474.1L166.8,461.8L171.1,458.2L170.9,455.5L166.8,454.8L156.8,459.5L154.7,458.4Z" data-idx="29" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(29)" onclick="zoomMuni(29)"><title>Postrervalle (Postrervalle)</title></path><path d="M132.6,504.6L130.3,493.0L131.9,489.2L136.6,487.6L136.3,479.0L124.9,473.0L116.4,473.5L114.2,477.9L115.8,478.3L115.2,485.9L117.8,488.4L117.6,491.8L123.9,496.9L126.3,503.8L132.6,504.6Z" data-idx="30" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(30)" onclick="zoomMuni(30)"><title>Pucará (Pucará)</title></path><path d="M673.4,418.1L666.9,418.1L660.0,501.5L661.3,505.8L654.8,516.7L657.6,518.0L661.1,510.2L667.2,510.2L668.8,508.2L666.5,505.2L666.5,498.3L662.5,498.5L679.8,440.9L688.6,439.9L678.2,430.2L673.4,418.1Z" data-idx="31" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(31)" onclick="zoomMuni(31)"><title>Puerto Quijarro (Puerto Quijarro)</title></path><path d="M666.9,418.1L641.2,417.9L623.9,438.3L648.0,491.9L609.3,497.6L609.2,506.3L560.6,505.9L551.2,537.7L629.3,579.5L626.2,582.8L625.2,590.4L627.6,592.1L631.6,605.0L628.9,609.1L635.2,604.1L638.8,604.0L640.5,600.0L644.5,599.7L646.6,596.6L651.2,598.4L654.8,592.1L632.1,573.5L657.6,518.0L654.8,516.7L661.3,505.8L660.0,501.5L666.9,418.1Z" data-idx="32" data-status="info" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(32)" onclick="zoomMuni(32)"><title>Puerto Suárez (Puerto Suarez)</title></path><path d="M145.7,441.8L137.7,450.1L139.3,454.9L142.5,458.0L148.5,456.7L154.7,458.4L156.9,455.1L153.6,448.2L146.3,446.8L145.7,441.8Z" data-idx="33" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(33)" onclick="zoomMuni(33)"><title>Quirusillas (Quirusillas)</title></path><path d="M538.6,429.8L515.5,421.6L515.6,388.8L506.7,389.1L502.4,391.1L500.3,399.3L488.8,403.9L480.8,401.3L474.8,409.4L470.4,418.3L466.1,456.1L501.7,461.4L513.3,470.7L518.6,469.6L525.3,471.0L525.4,473.1L536.8,473.1L542.3,477.1L549.0,475.7L552.3,477.8L558.4,475.3L562.5,478.3L538.6,429.8Z" data-idx="34" data-status="info" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(34)" onclick="zoomMuni(34)"><title>Roboré (Roboré)</title></path><path d="M76.0,413.9L74.0,414.9L83.9,428.3L90.4,427.9L98.1,434.5L101.2,431.9L91.9,412.2L86.6,415.5L82.2,412.2L76.0,413.9Z" data-idx="35" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(35)" onclick="zoomMuni(35)"><title>Saipina (Saipina)</title></path><path d="M173.8,421.1L162.2,421.6L159.1,407.5L148.4,409.5L141.7,404.7L141.1,408.5L146.0,411.3L153.1,425.3L150.2,428.4L149.0,435.2L145.3,435.4L145.7,445.4L147.9,448.0L152.8,447.1L156.9,455.1L154.7,458.4L156.8,459.5L166.8,454.8L172.1,455.3L174.0,451.7L182.5,450.3L181.7,435.5L177.7,430.5L176.5,423.0L173.8,421.1Z" data-idx="36" data-status="info" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(36)" onclick="zoomMuni(36)"><title>Samaipata (Samaipata)</title></path><path d="M311.7,335.6L324.5,334.6L330.1,336.2L337.2,333.4L338.9,288.7L326.3,296.8L324.8,300.4L316.5,292.5L311.6,292.2L294.5,322.6L291.1,320.9L289.8,322.2L301.7,331.0L307.7,331.2L311.7,335.6Z" data-idx="37" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(37)" onclick="zoomMuni(37)"><title>San Antonio de Lomerío (San Antonio de Lomerio)</title></path><path d="M153.6,365.7L155.3,370.4L152.6,374.3L153.7,377.8L150.1,377.5L148.5,381.9L152.8,389.0L162.7,380.0L163.4,373.4L169.0,369.5L169.5,362.8L174.0,362.9L175.8,356.7L174.1,344.4L167.7,337.0L164.5,336.7L162.9,332.2L158.7,330.9L150.1,341.7L152.6,342.2L152.0,345.0L155.9,346.0L156.0,348.3L159.0,348.1L159.3,365.2L153.6,365.7Z" data-idx="38" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(38)" onclick="zoomMuni(38)"><title>San Carlos (San Carlos)</title></path><path d="M334.1,268.0L367.7,262.5L375.9,283.8L386.6,288.1L397.9,285.9L404.9,309.1L459.9,287.4L475.7,277.8L517.6,283.6L518.1,269.2L461.5,267.8L456.1,198.7L427.9,165.7L455.5,165.6L453.2,124.3L449.1,123.2L447.6,114.4L442.6,105.9L444.0,102.0L438.9,97.5L435.7,86.0L436.5,79.5L442.0,70.7L438.3,57.3L436.5,56.9L437.5,52.3L431.8,51.9L432.4,49.8L429.9,50.8L424.1,45.1L421.1,46.7L418.3,43.3L417.8,44.8L416.7,42.7L412.2,42.4L407.2,37.5L402.6,36.5L399.2,29.8L391.8,30.6L393.3,25.6L390.4,24.3L387.9,24.4L387.8,27.2L384.7,25.5L383.6,28.8L377.1,26.6L376.2,29.2L373.6,28.8L370.6,25.6L353.2,30.9L348.3,28.7L297.2,49.1L298.1,90.2L330.2,113.9L338.6,129.7L343.0,130.4L345.2,134.0L350.4,147.8L352.3,167.2L349.8,177.6L351.7,185.2L348.1,221.4L346.3,225.4L341.2,225.0L344.5,233.1L336.0,246.5L334.1,268.0Z" data-idx="39" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(39)" onclick="zoomMuni(39)"><title>San Ignacio de Velasco (San Ignacio)</title></path><path d="M259.8,231.4L252.1,280.4L253.1,284.1L250.7,287.9L254.6,294.7L267.3,286.0L274.6,290.4L280.2,289.0L286.1,267.1L284.4,260.0L281.7,257.6L282.5,255.0L279.5,253.5L276.4,248.1L277.8,247.4L273.8,243.4L274.8,240.1L272.4,234.8L259.8,231.4Z" data-idx="40" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(40)" onclick="zoomMuni(40)"><title>San Javier (San Javier)</title></path><path d="M371.2,367.4L380.1,379.0L378.0,383.0L381.6,386.5L379.9,392.2L373.7,395.7L377.7,400.8L375.0,402.5L370.4,441.3L466.1,456.1L470.4,418.3L477.3,405.6L480.8,401.3L488.8,403.9L498.8,400.1L502.4,391.1L508.8,388.4L515.6,388.8L516.0,333.0L437.3,352.7L432.7,351.5L425.0,355.7L418.0,350.3L405.8,347.7L402.9,352.8L397.9,354.9L397.7,358.2L393.2,358.1L389.7,362.1L374.6,364.5L371.2,367.4Z" data-idx="41" data-status="info" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(41)" onclick="zoomMuni(41)"><title>San José de Chiquitos (San José)</title></path><path d="M157.0,331.6L144.8,327.4L146.8,318.0L139.1,308.8L142.2,293.0L137.6,292.4L135.5,272.8L130.7,271.7L129.6,268.8L122.4,268.2L126.5,272.9L125.9,276.3L130.0,279.3L130.2,283.1L127.8,284.5L131.5,290.7L129.4,295.2L134.1,301.1L131.1,309.0L129.7,308.0L133.1,312.7L131.3,315.6L133.1,318.0L131.4,317.9L135.4,325.4L133.3,326.2L135.3,327.5L133.4,329.3L134.9,330.7L134.9,328.6L137.1,328.7L136.1,332.0L138.5,331.5L139.1,335.3L141.9,336.4L139.4,339.3L143.0,342.0L141.2,346.0L147.5,347.6L146.4,352.1L149.3,358.0L152.8,358.6L152.0,364.1L156.1,366.2L159.3,365.2L159.0,348.1L156.0,348.3L155.9,346.0L152.0,345.0L152.6,342.2L150.1,341.7L157.0,331.6Z" data-idx="42" data-status="info" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(42)" onclick="zoomMuni(42)"><title>San Juan de Yapacaní (San Juan)</title></path><path d="M207.0,305.5L211.5,306.6L213.7,312.7L218.7,315.6L217.2,323.1L220.1,325.2L218.0,325.4L220.1,327.5L218.7,328.8L221.5,328.7L222.9,336.3L242.5,346.9L255.0,337.5L258.5,341.0L281.8,335.1L276.8,316.9L273.2,314.2L273.5,307.2L271.0,305.0L269.7,306.3L267.7,300.6L265.8,301.1L262.9,296.2L260.1,296.7L258.1,292.5L252.9,294.3L250.7,288.2L187.6,288.9L198.1,298.8L197.0,301.0L202.5,301.4L207.0,305.5Z" data-idx="43" data-status="crit" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(43)" onclick="zoomMuni(43)"><title>San Julián (San Julián)</title></path><path d="M673.4,418.1L666.2,404.8L669.4,404.9L667.2,396.1L661.1,388.2L664.9,381.3L652.4,371.8L643.3,377.3L638.4,372.3L633.0,371.6L632.8,368.5L629.9,365.9L626.4,366.4L626.1,363.2L621.7,363.2L619.8,358.5L609.8,348.5L609.7,339.6L606.9,337.5L607.7,331.3L603.2,326.8L604.6,320.2L603.1,316.7L606.7,296.8L614.8,289.9L613.3,282.1L614.1,278.9L617.3,277.3L616.1,268.0L610.6,267.8L607.0,273.0L518.1,269.2L515.5,421.6L538.6,429.8L575.8,417.1L640.2,419.4L641.2,417.9L673.4,418.1Z" data-idx="44" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(44)" onclick="zoomMuni(44)"><title>San Matías (San Matías)</title></path><path d="M338.9,288.7L337.2,333.4L330.1,336.2L321.9,334.8L320.9,337.6L323.8,339.0L321.8,341.2L325.5,339.8L333.4,343.6L337.1,348.1L343.1,347.5L341.5,351.7L347.7,357.4L350.6,357.6L349.8,360.8L351.6,362.6L355.2,360.7L355.7,363.7L360.3,362.1L371.2,367.4L374.6,364.5L389.7,362.1L393.2,358.1L397.7,358.2L397.9,354.9L402.9,352.8L405.4,347.8L410.5,346.6L413.5,342.8L416.1,338.7L415.9,326.7L402.5,318.9L401.8,315.1L404.9,309.1L397.9,285.9L386.6,288.1L375.9,283.8L367.7,262.5L334.1,268.0L336.3,271.2L338.9,288.7Z" data-idx="45" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(45)" onclick="zoomMuni(45)"><title>San Miguel de Velasco (San Miguel)</title></path><path d="M187.6,288.9L187.8,280.5L183.0,278.9L179.8,272.7L174.0,271.7L163.2,261.3L155.8,261.1L142.9,252.3L140.8,248.4L138.5,250.5L135.9,249.3L135.1,251.7L131.6,250.4L127.8,253.3L122.5,253.7L126.8,255.5L134.2,252.8L138.9,259.8L142.1,258.8L144.7,261.8L145.6,265.6L148.8,267.4L148.4,270.4L151.0,271.6L149.8,274.2L156.8,277.1L155.3,278.1L159.3,286.9L154.3,286.6L155.8,291.6L161.1,293.2L162.1,291.8L166.2,295.2L168.0,306.0L171.9,305.6L177.0,315.4L185.8,322.3L187.5,328.8L195.3,327.5L198.0,321.9L197.7,314.5L199.4,313.1L202.0,316.0L207.0,305.5L202.5,301.4L197.0,301.0L198.1,298.8L187.6,288.9Z" data-idx="46" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(46)" onclick="zoomMuni(46)"><title>San Pedro (San Pedro)</title></path><path d="M407.6,347.7L418.0,350.3L425.0,355.7L432.7,351.5L437.3,352.7L516.0,333.0L517.6,283.6L475.7,277.8L459.9,287.4L404.9,309.1L401.8,315.1L402.5,318.9L415.9,326.7L416.1,338.7L407.6,347.7Z" data-idx="47" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(47)" onclick="zoomMuni(47)"><title>San Rafael de Velasco (San Rafael)</title></path><path d="M280.2,289.0L274.6,290.4L267.3,286.0L262.0,290.4L259.6,290.0L257.9,293.8L260.1,296.7L262.9,296.2L265.8,301.1L267.7,300.6L269.7,306.3L271.0,305.0L273.0,306.6L273.0,299.8L283.2,300.3L287.9,293.0L285.8,293.6L280.2,289.0Z" data-idx="48" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(48)" onclick="zoomMuni(48)"><title>San Ramón (San Ramón)</title></path><path d="M227.5,421.8L241.1,421.3L240.9,418.4L243.7,417.0L241.1,411.9L244.7,404.9L234.5,407.0L220.7,405.4L220.7,390.3L244.0,390.3L242.7,388.2L245.0,381.8L242.8,378.8L237.9,379.4L217.4,390.8L212.1,391.3L208.7,384.1L207.6,398.9L201.4,406.3L204.9,405.2L212.0,412.5L225.8,417.8L227.5,421.8Z" data-idx="49" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(49)" onclick="zoomMuni(49)"><title>Santa Cruz de la Sierra (Santa Cruz de la Sierra)</title></path><path d="M157.0,331.6L162.9,332.2L164.5,336.7L167.7,337.0L174.1,344.4L173.8,347.1L181.6,345.9L187.7,349.6L195.9,345.6L191.0,333.5L185.9,327.7L185.8,322.3L177.0,315.4L171.9,305.6L168.0,306.0L166.2,295.2L162.1,291.8L161.1,293.2L155.8,291.6L154.3,286.6L159.3,286.9L155.3,278.1L156.8,277.1L149.8,274.2L151.0,271.6L147.3,268.3L148.8,267.4L145.6,265.6L142.1,258.8L138.9,259.8L134.2,252.8L123.4,254.9L119.7,245.1L110.5,246.1L108.1,243.3L103.2,242.5L102.8,240.4L101.7,242.9L97.9,242.7L99.2,245.0L103.1,243.1L103.9,247.1L107.5,248.7L113.0,249.2L115.0,254.8L122.1,260.0L121.9,267.6L129.6,268.8L130.7,271.7L135.5,272.8L137.6,292.4L142.2,293.0L139.1,308.8L146.8,318.0L144.8,327.4L157.0,331.6Z" data-idx="50" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(50)" onclick="zoomMuni(50)"><title>Santa Rosa del Sara (Santa Rosa)</title></path><path d="M122.8,445.3L125.4,449.0L127.8,448.3L126.0,451.8L130.5,452.2L134.1,458.1L136.3,457.2L137.6,443.7L134.2,434.2L123.2,436.5L121.0,440.3L122.8,445.3Z" data-idx="51" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(51)" onclick="zoomMuni(51)"><title>Trigal (Trigal)</title></path><path d="M250.0,67.7L178.4,95.8L182.6,97.4L184.8,103.3L182.4,106.2L185.9,112.7L189.3,112.9L188.0,114.6L190.1,115.2L190.0,117.6L187.0,117.6L186.3,120.9L182.7,122.6L181.0,120.6L178.0,123.9L177.0,127.0L180.6,132.2L171.7,139.8L174.8,144.4L175.6,152.0L181.1,157.8L180.7,160.8L184.2,165.9L190.1,168.8L197.0,166.6L199.2,169.8L196.6,175.1L198.7,177.0L199.3,189.3L200.9,188.7L202.0,191.9L198.1,196.9L200.0,200.1L198.1,203.6L200.2,206.3L193.7,210.7L197.7,212.3L197.6,216.9L200.3,216.7L201.8,222.1L228.3,223.1L231.7,224.9L232.0,227.4L237.7,228.2L241.9,231.7L259.8,231.4L263.5,204.1L266.3,202.6L266.2,198.4L262.2,195.1L266.0,188.7L264.0,184.9L264.5,177.7L268.2,169.8L268.0,165.4L266.4,166.9L263.8,165.6L260.0,157.9L255.0,156.5L254.7,148.3L256.7,146.4L254.4,136.8L257.4,132.8L257.0,126.7L253.8,126.1L253.0,118.0L248.4,114.4L248.0,108.0L242.3,96.4L245.2,91.4L245.1,85.1L252.5,75.1L250.0,67.7Z" data-idx="52" data-status="ok" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(52)" onclick="zoomMuni(52)"><title>Urubichá (Urubicha)</title></path><path d="M118.0,468.1L117.6,473.1L124.9,473.0L125.9,475.1L135.2,477.1L136.6,479.7L136.6,487.6L131.9,489.2L130.3,493.9L132.6,504.6L136.3,508.1L140.9,522.9L148.5,523.2L150.0,509.9L157.7,512.0L164.3,509.8L169.1,512.1L169.6,515.0L178.8,515.2L180.6,495.8L173.3,490.5L166.8,488.1L160.3,489.5L152.0,484.2L149.3,480.2L146.3,458.2L142.5,458.0L138.1,452.0L134.1,458.1L130.5,452.2L126.0,451.8L127.8,448.3L125.4,449.0L122.8,445.3L117.8,460.5L119.4,463.9L118.0,468.1Z" data-idx="53" data-status="info" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(53)" onclick="zoomMuni(53)"><title>Vallegrande (Vallegrande)</title></path><path d="M228.7,384.5L230.5,370.3L228.8,366.2L231.8,360.3L230.9,355.4L227.1,353.3L227.3,345.7L222.0,341.4L226.5,336.8L222.4,335.4L218.9,339.1L220.6,342.4L219.2,348.9L212.9,358.3L213.4,361.6L209.2,365.9L204.6,365.8L206.1,368.0L203.7,369.6L212.1,391.3L217.4,390.8L228.7,384.5Z" data-idx="54" data-status="caut" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(54)" onclick="zoomMuni(54)"><title>Warnes (Warnes)</title></path><path d="M122.8,268.1L122.1,260.0L115.0,254.8L113.0,249.2L103.9,247.1L103.1,243.1L99.2,245.0L98.4,241.8L95.6,241.9L97.4,238.7L93.5,237.5L92.5,239.5L89.6,234.0L86.2,235.2L80.8,227.5L79.0,233.1L81.3,235.7L79.4,235.3L80.8,237.6L78.6,240.6L81.1,240.7L79.8,243.1L82.5,241.9L80.4,244.7L83.1,245.8L80.5,247.8L83.1,247.3L81.9,249.9L83.8,249.5L84.1,251.8L81.0,251.9L84.4,255.0L86.3,253.3L84.8,260.6L82.6,261.0L85.8,263.0L86.2,267.2L83.9,270.4L87.7,270.7L84.9,272.9L87.9,272.8L85.5,276.7L82.5,275.1L83.9,277.9L86.9,277.6L83.4,281.3L85.5,286.2L82.3,286.3L84.3,287.2L82.3,288.1L82.3,291.7L81.6,289.3L79.0,289.6L79.2,296.4L75.7,300.0L78.4,304.1L76.6,302.2L74.1,306.0L76.3,309.9L72.9,308.2L71.4,309.5L72.2,312.6L75.4,311.8L73.5,312.2L76.7,315.2L75.8,318.7L80.0,319.6L77.4,321.1L80.2,320.7L78.2,322.7L80.6,322.4L79.1,325.0L81.6,325.8L79.4,327.2L85.4,329.7L82.7,332.4L83.8,330.8L85.6,332.0L84.1,333.8L89.2,332.7L88.5,335.6L90.0,333.5L92.2,336.9L94.4,335.2L93.2,337.1L95.5,338.4L98.6,337.3L95.8,339.9L100.0,340.2L101.1,344.1L105.4,343.6L106.0,346.2L108.8,344.5L108.5,347.7L111.9,348.6L110.7,352.3L113.7,350.4L113.4,355.4L118.0,355.4L121.8,360.1L120.2,368.7L121.6,375.3L131.9,380.6L133.4,386.7L140.0,387.5L142.2,382.7L147.5,384.0L150.1,377.5L153.7,377.8L152.6,374.3L155.3,370.4L151.7,363.2L152.8,358.6L149.3,358.0L146.4,352.1L147.5,347.6L141.2,346.0L143.0,342.0L139.4,339.3L141.9,336.4L139.1,335.3L138.5,331.5L136.1,332.0L137.1,328.7L134.9,328.6L134.9,330.7L133.4,329.3L135.3,327.5L133.3,326.2L135.4,325.4L131.4,317.9L133.1,318.0L131.3,315.6L133.1,312.7L129.7,308.0L131.1,309.0L134.1,301.1L129.4,295.2L131.5,290.7L127.8,284.5L130.2,283.1L130.0,279.3L125.9,276.3L126.5,272.9L122.8,268.1Z" data-idx="55" data-status="info" fill="#EAF3EC" stroke="#8FAE96" stroke-width="0.9" stroke-linejoin="round" class="scz-muni cursor-pointer transition-colors duration-150 hover:opacity-80" onmouseenter="selectMuni(55)" onclick="zoomMuni(55)"><title>Yapacaní (Yapacaní)</title></path>
+                </g>
+                <g id="scz-markers">
+                  <g class="scz-dot cursor-pointer" data-idx="0" data-status="info" onmouseenter="selectMuni(0)" onclick="zoomMuni(0)"><circle cx="209.5" cy="235.4" r="4.4" fill="#5D8FA8" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Ascensión de Guarayos (Ascención de Guarayos)</title></g><g class="scz-dot cursor-pointer" data-idx="1" data-status="ok" onmouseenter="selectMuni(1)" onclick="zoomMuni(1)"><circle cx="201.6" cy="632.5" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Boyuibe (Boyuibe)</title></g><g class="scz-dot cursor-pointer" data-idx="2" data-status="ok" onmouseenter="selectMuni(2)" onclick="zoomMuni(2)"><circle cx="170.3" cy="372.3" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Buena Vista (Buena Vista)</title></g><g class="scz-dot cursor-pointer" data-idx="3" data-status="caut" onmouseenter="selectMuni(3)" onclick="zoomMuni(3)"><circle cx="198.8" cy="488.2" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Cabezas (Cabezas)</title></g><g class="scz-dot cursor-pointer" data-idx="4" data-status="caut" onmouseenter="selectMuni(4)" onclick="zoomMuni(4)"><circle cx="182.0" cy="598.0" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Camiri (Camiri)</title></g><g class="scz-dot cursor-pointer" data-idx="5" data-status="ok" onmouseenter="selectMuni(5)" onclick="zoomMuni(5)"><circle cx="208.7" cy="576.4" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Charagua (Charagua)</title></g><g class="scz-dot cursor-pointer" data-idx="6" data-status="ok" onmouseenter="selectMuni(6)" onclick="zoomMuni(6)"><circle cx="203.0" cy="371.6" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Colpa Bélgica (Colpa Bélgica)</title></g><g class="scz-dot cursor-pointer" data-idx="7" data-status="caut" onmouseenter="selectMuni(7)" onclick="zoomMuni(7)"><circle cx="97.4" cy="412.3" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Comarapa (Comarapa)</title></g><g class="scz-dot cursor-pointer" data-idx="8" data-status="ok" onmouseenter="selectMuni(8)" onclick="zoomMuni(8)"><circle cx="306.8" cy="256.4" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Concepción (Concepción)</title></g><g class="scz-dot cursor-pointer" data-idx="9" data-status="ok" onmouseenter="selectMuni(9)" onclick="zoomMuni(9)"><circle cx="225.5" cy="398.1" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Cotoca (Cotoca)</title></g><g class="scz-dot cursor-pointer" data-idx="10" data-status="crit" onmouseenter="selectMuni(10)" onclick="zoomMuni(10)"><circle cx="262.9" cy="355.6" r="10" fill="#C75B50" fill-opacity="0.22" class="pointer-events-none"></circle><circle cx="262.9" cy="355.6" r="6" fill="#C75B50" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Cuatro Cañadas (Cuatro Cañadas)</title></g><g class="scz-dot cursor-pointer" data-idx="11" data-status="ok" onmouseenter="selectMuni(11)" onclick="zoomMuni(11)"><circle cx="182.1" cy="634.0" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Cuevo (Cuevo)</title></g><g class="scz-dot cursor-pointer" data-idx="12" data-status="ok" onmouseenter="selectMuni(12)" onclick="zoomMuni(12)"><circle cx="591.5" cy="492.6" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>El Carmen Rivero Tórrez (El Carmen Rivero Tórrez)</title></g><g class="scz-dot cursor-pointer" data-idx="13" data-status="ok" onmouseenter="selectMuni(13)" onclick="zoomMuni(13)"><circle cx="189.1" cy="266.6" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>El Puente (El Puente)</title></g><g class="scz-dot cursor-pointer" data-idx="14" data-status="crit" onmouseenter="selectMuni(14)" onclick="zoomMuni(14)"><circle cx="193.5" cy="418.5" r="10" fill="#C75B50" fill-opacity="0.22" class="pointer-events-none"></circle><circle cx="193.5" cy="418.5" r="6" fill="#C75B50" stroke="#FFFFFF" stroke-width="1.5"></circle><title>El Torno (El Torno)</title></g><g class="scz-dot cursor-pointer" data-idx="15" data-status="ok" onmouseenter="selectMuni(15)" onclick="zoomMuni(15)"><circle cx="205.8" cy="333.2" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Fernández Alonso (Fernández Alonso)</title></g><g class="scz-dot cursor-pointer" data-idx="16" data-status="ok" onmouseenter="selectMuni(16)" onclick="zoomMuni(16)"><circle cx="207.4" cy="351.9" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Gral. Saavedra (General Saavedra)</title></g><g class="scz-dot cursor-pointer" data-idx="17" data-status="ok" onmouseenter="selectMuni(17)" onclick="zoomMuni(17)"><circle cx="179.4" cy="543.6" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Gutiérrez (Gutiérrez)</title></g><g class="scz-dot cursor-pointer" data-idx="18" data-status="ok" onmouseenter="selectMuni(18)" onclick="zoomMuni(18)"><circle cx="197.7" cy="410.2" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>La Guardia (La Guardia)</title></g><g class="scz-dot cursor-pointer" data-idx="19" data-status="ok" onmouseenter="selectMuni(19)" onclick="zoomMuni(19)"><circle cx="168.9" cy="564.0" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Lagunillas (Lagunillas)</title></g><g class="scz-dot cursor-pointer" data-idx="20" data-status="ok" onmouseenter="selectMuni(20)" onclick="zoomMuni(20)"><circle cx="145.4" cy="430.3" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Mairana (Mairana)</title></g><g class="scz-dot cursor-pointer" data-idx="21" data-status="ok" onmouseenter="selectMuni(21)" onclick="zoomMuni(21)"><circle cx="205.8" cy="342.4" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Mineros (Mineros)</title></g><g class="scz-dot cursor-pointer" data-idx="22" data-status="caut" onmouseenter="selectMuni(22)" onclick="zoomMuni(22)"><circle cx="204.4" cy="361.9" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Montero (Montero)</title></g><g class="scz-dot cursor-pointer" data-idx="23" data-status="ok" onmouseenter="selectMuni(23)" onclick="zoomMuni(23)"><circle cx="116.7" cy="451.8" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Moro Moro (Moromoro)</title></g><g class="scz-dot cursor-pointer" data-idx="24" data-status="caut" onmouseenter="selectMuni(24)" onclick="zoomMuni(24)"><circle cx="234.1" cy="351.4" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Okinawa Uno (Okinawa Uno)</title></g><g class="scz-dot cursor-pointer" data-idx="25" data-status="caut" onmouseenter="selectMuni(25)" onclick="zoomMuni(25)"><circle cx="248.7" cy="389.8" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Pailón (Pailón)</title></g><g class="scz-dot cursor-pointer" data-idx="26" data-status="ok" onmouseenter="selectMuni(26)" onclick="zoomMuni(26)"><circle cx="132.2" cy="427.5" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Pampa Grande (Pampa Grande)</title></g><g class="scz-dot cursor-pointer" data-idx="27" data-status="ok" onmouseenter="selectMuni(27)" onclick="zoomMuni(27)"><circle cx="198.8" cy="406.6" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Porongo (Porongo)</title></g><g class="scz-dot cursor-pointer" data-idx="28" data-status="caut" onmouseenter="selectMuni(28)" onclick="zoomMuni(28)"><circle cx="192.4" cy="363.2" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Portachuelo (Portachuelo)</title></g><g class="scz-dot cursor-pointer" data-idx="29" data-status="ok" onmouseenter="selectMuni(29)" onclick="zoomMuni(29)"><circle cx="155.0" cy="467.1" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Postrervalle (Postrervalle)</title></g><g class="scz-dot cursor-pointer" data-idx="30" data-status="ok" onmouseenter="selectMuni(30)" onclick="zoomMuni(30)"><circle cx="126.4" cy="482.4" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Pucará (Pucará)</title></g><g class="scz-dot cursor-pointer" data-idx="31" data-status="ok" onmouseenter="selectMuni(31)" onclick="zoomMuni(31)"><circle cx="666.7" cy="507.2" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Puerto Quijarro (Puerto Quijarro)</title></g><g class="scz-dot cursor-pointer" data-idx="32" data-status="info" onmouseenter="selectMuni(32)" onclick="zoomMuni(32)"><circle cx="659.9" cy="504.2" r="4.4" fill="#5D8FA8" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Puerto Suárez (Puerto Suarez)</title></g><g class="scz-dot cursor-pointer" data-idx="33" data-status="ok" onmouseenter="selectMuni(33)" onclick="zoomMuni(33)"><circle cx="144.5" cy="448.8" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Quirusillas (Quirusillas)</title></g><g class="scz-dot cursor-pointer" data-idx="34" data-status="info" onmouseenter="selectMuni(34)" onclick="zoomMuni(34)"><circle cx="496.8" cy="448.8" r="4.4" fill="#5D8FA8" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Roboré (Roboré)</title></g><g class="scz-dot cursor-pointer" data-idx="35" data-status="ok" onmouseenter="selectMuni(35)" onclick="zoomMuni(35)"><circle cx="93.0" cy="427.9" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Saipina (Saipina)</title></g><g class="scz-dot cursor-pointer" data-idx="36" data-status="info" onmouseenter="selectMuni(36)" onclick="zoomMuni(36)"><circle cx="152.2" cy="435.5" r="4.4" fill="#5D8FA8" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Samaipata (Samaipata)</title></g><g class="scz-dot cursor-pointer" data-idx="37" data-status="ok" onmouseenter="selectMuni(37)" onclick="zoomMuni(37)"><circle cx="321.4" cy="313.3" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Antonio de Lomerío (San Antonio de Lomerio)</title></g><g class="scz-dot cursor-pointer" data-idx="38" data-status="ok" onmouseenter="selectMuni(38)" onclick="zoomMuni(38)"><circle cx="164.0" cy="367.5" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Carlos (San Carlos)</title></g><g class="scz-dot cursor-pointer" data-idx="39" data-status="caut" onmouseenter="selectMuni(39)" onclick="zoomMuni(39)"><circle cx="396.6" cy="276.8" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Ignacio de Velasco (San Ignacio)</title></g><g class="scz-dot cursor-pointer" data-idx="40" data-status="ok" onmouseenter="selectMuni(40)" onclick="zoomMuni(40)"><circle cx="266.6" cy="268.6" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Javier (San Javier)</title></g><g class="scz-dot cursor-pointer" data-idx="41" data-status="info" onmouseenter="selectMuni(41)" onclick="zoomMuni(41)"><circle cx="414.0" cy="406.2" r="4.4" fill="#5D8FA8" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San José de Chiquitos (San José)</title></g><g class="scz-dot cursor-pointer" data-idx="42" data-status="info" onmouseenter="selectMuni(42)" onclick="zoomMuni(42)"><circle cx="154.6" cy="357.7" r="4.4" fill="#5D8FA8" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Juan de Yapacaní (San Juan)</title></g><g class="scz-dot cursor-pointer" data-idx="43" data-status="crit" onmouseenter="selectMuni(43)" onclick="zoomMuni(43)"><circle cx="257.3" cy="324.0" r="10" fill="#C75B50" fill-opacity="0.22" class="pointer-events-none"></circle><circle cx="257.3" cy="324.0" r="6" fill="#C75B50" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Julián (San Julián)</title></g><g class="scz-dot cursor-pointer" data-idx="44" data-status="ok" onmouseenter="selectMuni(44)" onclick="zoomMuni(44)"><circle cx="609.6" cy="276.8" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Matías (San Matías)</title></g><g class="scz-dot cursor-pointer" data-idx="45" data-status="ok" onmouseenter="selectMuni(45)" onclick="zoomMuni(45)"><circle cx="395.1" cy="305.9" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Miguel de Velasco (San Miguel)</title></g><g class="scz-dot cursor-pointer" data-idx="46" data-status="caut" onmouseenter="selectMuni(46)" onclick="zoomMuni(46)"><circle cx="185.1" cy="317.2" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Pedro (San Pedro)</title></g><g class="scz-dot cursor-pointer" data-idx="47" data-status="ok" onmouseenter="selectMuni(47)" onclick="zoomMuni(47)"><circle cx="419.7" cy="313.6" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Rafael de Velasco (San Rafael)</title></g><g class="scz-dot cursor-pointer" data-idx="48" data-status="ok" onmouseenter="selectMuni(48)" onclick="zoomMuni(48)"><circle cx="267.1" cy="298.7" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>San Ramón (San Ramón)</title></g><g class="scz-dot cursor-pointer" data-idx="49" data-status="ok" onmouseenter="selectMuni(49)" onclick="zoomMuni(49)"><circle cx="210.1" cy="400.7" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Santa Cruz de la Sierra (Santa Cruz de la Sierra)</title></g><g class="scz-dot cursor-pointer" data-idx="50" data-status="ok" onmouseenter="selectMuni(50)" onclick="zoomMuni(50)"><circle cx="175.4" cy="341.7" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Santa Rosa del Sara (Santa Rosa)</title></g><g class="scz-dot cursor-pointer" data-idx="51" data-status="ok" onmouseenter="selectMuni(51)" onclick="zoomMuni(51)"><circle cx="128.5" cy="446.7" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Trigal (Trigal)</title></g><g class="scz-dot cursor-pointer" data-idx="52" data-status="ok" onmouseenter="selectMuni(52)" onclick="zoomMuni(52)"><circle cx="218.3" cy="212.7" r="4.4" fill="#39865A" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Urubichá (Urubicha)</title></g><g class="scz-dot cursor-pointer" data-idx="53" data-status="info" onmouseenter="selectMuni(53)" onclick="zoomMuni(53)"><circle cx="132.8" cy="462.5" r="4.4" fill="#5D8FA8" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Vallegrande (Vallegrande)</title></g><g class="scz-dot cursor-pointer" data-idx="54" data-status="caut" onmouseenter="selectMuni(54)" onclick="zoomMuni(54)"><circle cx="211.3" cy="377.4" r="5.2" fill="#D9A441" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Warnes (Warnes)</title></g><g class="scz-dot cursor-pointer" data-idx="55" data-status="info" onmouseenter="selectMuni(55)" onclick="zoomMuni(55)"><circle cx="151.4" cy="367.5" r="4.4" fill="#5D8FA8" stroke="#FFFFFF" stroke-width="1.5"></circle><title>Yapacaní (Yapacaní)</title></g>
+                </g>
+                <g id="scz-labels">
+                  <text id="scz-active-label" x="0" y="0" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="700" fill="#174C35" class="hidden pointer-events-none select-none"></text>
+                  <text x="217.5" y="239.4" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Ascensión de Guarayos</text><text x="190.0" y="602.0" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Camiri</text><text x="216.7" y="580.4" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Charagua</text><text x="89.4" y="407.3" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Comarapa</text><text x="314.8" y="260.4" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Concepción</text><text x="271.9" y="351.6" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1F2923" class="pointer-events-none select-none">Cuatro Cañadas</text><text x="196.4" y="353.9" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Montero</text><text x="651.9" y="497.2" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Puerto Suárez</text><text x="504.8" y="452.8" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Roboré</text><text x="404.6" y="280.8" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">San Ignacio de Velasco</text><text x="422.0" y="410.2" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">San José de Chiquitos</text><text x="266.3" y="320.0" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1F2923" class="pointer-events-none select-none">San Julián</text><text x="601.6" y="280.8" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">San Matías</text><text x="220.1" y="404.7" text-anchor="start" font-family="Inter, sans-serif" font-size="9.5" font-weight="700" fill="#1F2923" class="pointer-events-none select-none">Santa Cruz de la Sierra</text><text x="124.8" y="466.5" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Vallegrande</text><text x="142.4" y="371.5" text-anchor="end" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="#1F2923" class="pointer-events-none select-none">Yapacaní</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Legend & Selected Municipality Detail -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-1">
+              <div class="flex flex-wrap items-center gap-3 font-label text-label-sm text-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-danger inline-block"></span><span data-i18n="sev_crit">Crítica</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-warning inline-block"></span><span data-i18n="sev_caut">Precaución</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-info inline-block"></span><span data-i18n="sev_info">Informativa</span></span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span><span data-i18n="sev_ok">Normal</span></span>
+              </div>
+              <div id="muni-detail" class="px-3.5 py-2.5 rounded-md bg-surface border border-outline-variant flex items-center gap-2.5 text-label-sm shadow-sm">
+                <span id="md-dot" class="w-3 h-3 rounded-full bg-danger shrink-0"></span>
+                <div class="min-w-0">
+                  <span id="md-title" class="font-label text-label-md text-on-surface">Cuatro Cañadas</span>
+                  <span class="text-on-surface-variant"> • </span>
+                  <span id="md-agro" class="font-label text-label-sm text-on-surface-variant">Soya, sorgo y girasol</span>
+                  <span class="text-on-surface-variant"> — </span>
+                  <span id="md-note" class="font-label text-label-sm text-on-surface">Brote temprano de roya asiática</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Synchronized Alert List (5 cols) -->
+          <section class="xl:col-span-5 flex flex-col gap-gutter-md">
+            <article class="bg-surface border border-outline-variant border-l-4 border-l-danger rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]">warning</span>
+                  <span data-i18n="sev_crit">Crítica</span>
+                </span>
+                <span class="font-label text-label-sm text-on-surface-variant">Cuatro Cañadas • 29 nov 2026</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="a1_t">Brote temprano de roya asiática en soya</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-i18n="a1_d">Pústulas observadas en tercio inferior tras lluvias continuas. Categoría: Enfermedad de cultivo.</p>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant font-label text-label-sm">
+                <span class="px-2 py-0.5 rounded-xs bg-surface-subtle text-on-surface-variant" data-i18n="a1_conf">6 confirmaciones comunitarias</span>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container" data-i18n="st_prelim">Preliminar</span>
+              </div>
+            </article>
+
+            <article class="bg-surface border border-outline-variant border-l-4 border-l-warning rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]">pest_control</span>
+                  <span data-i18n="sev_caut">Precaución</span>
+                </span>
+                <span class="font-label text-label-sm text-on-surface-variant">Montero • 28 nov 2026</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="a2_t">Incidencia de gusano cogollero en maíz</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-i18n="a2_d">Daño foliar reportado en lotes jóvenes V4-V6. Categoría: Brote de plaga.</p>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant font-label text-label-sm">
+                <span class="px-2 py-0.5 rounded-xs bg-surface-subtle text-on-surface-variant" data-i18n="a2_conf">4 confirmaciones comunitarias</span>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container" data-i18n="st_prelim">Preliminar</span>
+              </div>
+            </article>
+
+            <article class="bg-surface border border-outline-variant border-l-4 border-l-info rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]">rainy</span>
+                  <span data-i18n="sev_info">Informativa</span>
+                </span>
+                <span class="font-label text-label-sm text-on-surface-variant">Yapacaní • 27 nov 2026</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="a3_t">Exceso hídrico en potreros bajos</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-i18n="a3_d">Anegamiento parcial en pasturas de brachiaria. Categoría: Riesgo climático.</p>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant font-label text-label-sm">
+                <span class="px-2 py-0.5 rounded-xs bg-surface-subtle text-on-surface-variant" data-i18n="a3_conf">3 confirmaciones comunitarias</span>
+                <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container" data-i18n="st_prelim">Preliminar</span>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Report Alert Modal -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface border border-outline-variant rounded-xl max-w-lg w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface" data-i18n="rep_title">Reportar alerta agrícola</h2>
+        <button type="button" onclick="closeReportModal()" class="w-10 h-10 flex items-center justify-center rounded-sm hover:bg-surface-subtle" aria-label="Cerrar">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form id="report-form" onsubmit="submitReport(event)" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface" data-i18n="rep_cat">Categoría</span>
+          <select class="w-full min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md">
+            <option data-i18n="rc_1">Brote de plagas</option>
+            <option data-i18n="rc_2">Enfermedad de cultivo</option>
+            <option data-i18n="rc_3">Salud ganadera</option>
+            <option data-i18n="rc_4">Riesgo climático</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface" data-i18n="rep_muni">Municipio</span>
+          <select class="w-full min-h-[44px] px-3 py-2 rounded-md border border-outline-variant text-body-md">
+            <option>Montero</option><option>Cuatro Cañadas</option><option>San Julián</option><option>Warnes</option><option>Okinawa</option><option>Yapacaní</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface" data-i18n="rep_desc">Descripción observada</span>
+          <textarea rows="3" required class="w-full px-3 py-2 rounded-md border border-outline-variant text-body-md"></textarea>
+        </label>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeReportModal()" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant font-label text-label-md" data-i18n="cancel">Cancelar</button>
+          <button type="submit" class="min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary font-label text-label-lg" data-i18n="submit_rep">Enviar reporte</button>
+        </div>
+      </form>
+      <div id="report-success" class="hidden p-gutter-md rounded-md bg-primary-container text-on-primary-container font-body text-body-md" data-i18n="rep_ok">
+        Reporte preliminar registrado en el prototipo. No constituye un diagnóstico confirmado ni ha sido enviado a autoridades reales.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      es: {
+        nav_upload: "Subir documento", nav_home: "Inicio", nav_analysis: "Análisis IA", nav_assistant: "Asistente Agrícola",
+        nav_community: "Comunidad", nav_library: "Biblioteca Técnica", nav_alerts: "Alertas", nav_profile: "Mi Perfil",
+        page_title: "Alertas Agrícolas Regionales", btn_report: "Reportar alerta",
+        prelim_notice: "Los reportes comunitarios son preliminares y no constituyen por sí solos un diagnóstico confirmado.",
+        map_title: "Mapa político de reportes — Santa Cruz, Bolivia", map_sub: "56 municipios • Capitales y centros agrícolas de referencia", sev_ok: "Normal", reset_zoom: "Ver todo",
+        sev_crit: "Crítica", sev_caut: "Precaución", sev_info: "Informativa",
+        a1_t: "Brote temprano de roya asiática en soya", a1_d: "Pústulas observadas en tercio inferior tras lluvias continuas. Categoría: Enfermedad de cultivo.", a1_conf: "6 confirmaciones comunitarias",
+        a2_t: "Incidencia de gusano cogollero en maíz", a2_d: "Daño foliar reportado en lotes jóvenes V4-V6. Categoría: Brote de plaga.", a2_conf: "4 confirmaciones comunitarias",
+        a3_t: "Exceso hídrico en potreros bajos", a3_d: "Anegamiento parcial en pasturas de brachiaria. Categoría: Riesgo climático.", a3_conf: "3 confirmaciones comunitarias",
+        st_prelim: "Preliminar", rep_title: "Reportar alerta agrícola", rep_cat: "Categoría", rc_1: "Brote de plagas", rc_2: "Enfermedad de cultivo", rc_3: "Salud ganadera", rc_4: "Riesgo climático",
+        rep_muni: "Municipio", rep_desc: "Descripción observada", cancel: "Cancelar", submit_rep: "Enviar reporte",
+        rep_ok: "Reporte preliminar registrado en el prototipo. No constituye un diagnóstico confirmado ni ha sido enviado a autoridades reales."
+      },
+      en: {
+        nav_upload: "Upload document", nav_home: "Home", nav_analysis: "AI Analysis", nav_assistant: "Agricultural Assistant",
+        nav_community: "Community", nav_library: "Knowledge Library", nav_alerts: "Alerts", nav_profile: "My Profile",
+        page_title: "Regional Agricultural Alerts", btn_report: "Report alert",
+        prelim_notice: "Community reports are preliminary and do not, by themselves, constitute a confirmed diagnosis.",
+        map_title: "Political report map — Santa Cruz, Bolivia", map_sub: "56 municipalities • Capitals & key agricultural hubs", sev_ok: "Normal", reset_zoom: "View all",
+        sev_crit: "Critical", sev_caut: "Caution", sev_info: "Informational",
+        a1_t: "Early Asian soybean rust outbreak", a1_d: "Pustules observed in lower canopy after continuous rain. Category: Crop disease.", a1_conf: "6 community confirmations",
+        a2_t: "Fall armyworm incidence in corn", a2_d: "Foliar damage reported in young V4-V6 plots. Category: Pest outbreak.", a2_conf: "4 community confirmations",
+        a3_t: "Excess moisture in low-lying paddocks", a3_d: "Partial waterlogging in brachiaria pastures. Category: Weather risk.", a3_conf: "3 community confirmations",
+        st_prelim: "Preliminary", rep_title: "Report agricultural alert", rep_cat: "Category", rc_1: "Pest outbreak", rc_2: "Crop disease", rc_3: "Livestock health", rc_4: "Weather risk",
+        rep_muni: "Municipality", rep_desc: "Observed description", cancel: "Cancel", submit_rep: "Submit report",
+        rep_ok: "Preliminary report logged in prototype. It does not constitute a confirmed diagnosis or send to real authorities."
+      }
+    };
+
+    const sczMunis = [{"name": "Ascención de Guarayos", "city": "Ascensión de Guarayos", "status": "info", "agro": "Arroz, piña y ganadería", "note_es": "Pronóstico de frentes húmedos", "note_en": "Humid front forecast"}, {"name": "Boyuibe", "city": "Boyuibe", "status": "ok", "agro": "Ganadería caprina y maíz", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Buena Vista", "city": "Buena Vista", "status": "ok", "agro": "Café, cítricos y ganadería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Cabezas", "city": "Cabezas", "status": "caut", "agro": "Soya, sorgo y algodón", "note_es": "Vigilancia de picudo en algodón", "note_en": "Boll weevil watch in cotton"}, {"name": "Camiri", "city": "Camiri", "status": "caut", "agro": "Maíz, maní y ganadería", "note_es": "Estrés hídrico en cultivos de secano", "note_en": "Water stress in rainfed crops"}, {"name": "Charagua", "city": "Charagua", "status": "ok", "agro": "Maíz, frejol y ganadería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Colpa Bélgica", "city": "Colpa Bélgica", "status": "ok", "agro": "Caña de azúcar y lechería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Comarapa", "city": "Comarapa", "status": "caut", "agro": "Papa, tomate y frutilla", "note_es": "Riesgo de tizón tardío en papa", "note_en": "Late blight risk in potato"}, {"name": "Concepción", "city": "Concepción", "status": "ok", "agro": "Ganadería y café chiquitano", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Cotoca", "city": "Cotoca", "status": "ok", "agro": "Ganadería y agricultura periurbana", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Cuatro Cañadas", "city": "Cuatro Cañadas", "status": "crit", "agro": "Soya, sorgo y girasol", "note_es": "Brote temprano de roya asiática", "note_en": "Early Asian soybean rust outbreak"}, {"name": "Cuevo", "city": "Cuevo", "status": "ok", "agro": "Maíz y ganadería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "El Carmen Rivero Tórrez", "city": "El Carmen Rivero Tórrez", "status": "ok", "agro": "Ganadería y sorgo", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "El Puente", "city": "El Puente", "status": "ok", "agro": "Arroz, maíz y forestal", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "El Torno", "city": "El Torno", "status": "crit", "agro": "Cítricos, hortalizas y maíz", "note_es": "Alerta por deslizamiento y exceso hídrico", "note_en": "Landslide & excess rain alert"}, {"name": "Fernández Alonso", "city": "Fernández Alonso", "status": "ok", "agro": "Soya, caña y sorgo", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "General Saavedra", "city": "Gral. Saavedra", "status": "ok", "agro": "Caña de azúcar y maíz", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Gutiérrez", "city": "Gutiérrez", "status": "ok", "agro": "Maíz, cumanda y ganadería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "La Guardia", "city": "La Guardia", "status": "ok", "agro": "Frutales, hortalizas y avicultura", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Lagunillas", "city": "Lagunillas", "status": "ok", "agro": "Maíz y ganadería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Mairana", "city": "Mairana", "status": "ok", "agro": "Hortalizas, tabaco y maíz", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Mineros", "city": "Mineros", "status": "ok", "agro": "Caña de azúcar y soya", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Montero", "city": "Montero", "status": "caut", "agro": "Caña de azúcar, soya y maíz", "note_es": "Gusano cogollero en maíz V4-V6", "note_en": "Fall armyworm in V4-V6 corn"}, {"name": "Moromoro", "city": "Moro Moro", "status": "ok", "agro": "Papa, maíz y trigo", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Okinawa Uno", "city": "Okinawa Uno", "status": "caut", "agro": "Soya, trigo y lechería", "note_es": "Monitoreo preventivo de chinches", "note_en": "Preventive stink bug monitoring"}, {"name": "Pailón", "city": "Pailón", "status": "caut", "agro": "Soya, sorgo y ganadería", "note_es": "Déficit hídrico moderado en lotes", "note_en": "Moderate moisture deficit in plots"}, {"name": "Pampa Grande", "city": "Pampa Grande", "status": "ok", "agro": "Tomate, pimentón y maíz", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Porongo", "city": "Porongo", "status": "ok", "agro": "Cítricos y ganadería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Portachuelo", "city": "Portachuelo", "status": "caut", "agro": "Arroz, caña y ganadería", "note_es": "Vigilancia de piricularia en arroz", "note_en": "Rice blast watch"}, {"name": "Postrervalle", "city": "Postrervalle", "status": "ok", "agro": "Maíz y ganadería de valle", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Pucará", "city": "Pucará", "status": "ok", "agro": "Papa y maíz", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Puerto Quijarro", "city": "Puerto Quijarro", "status": "ok", "agro": "Ganadería y comercio fluvial", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Puerto Suarez", "city": "Puerto Suárez", "status": "info", "agro": "Ganadería del Pantanal", "note_es": "Nivel hídrico estable en bañados", "note_en": "Stable wetland water level"}, {"name": "Quirusillas", "city": "Quirusillas", "status": "ok", "agro": "Hortalizas y frutales", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Roboré", "city": "Roboré", "status": "info", "agro": "Ganadería y frutales", "note_es": "Aviso de baja humedad relativa", "note_en": "Low relative humidity notice"}, {"name": "Saipina", "city": "Saipina", "status": "ok", "agro": "Caña, sandía y hortalizas", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Samaipata", "city": "Samaipata", "status": "info", "agro": "Hortalizas, vid y frutales", "note_es": "Descenso térmico nocturno en valles", "note_en": "Nighttime temperature drop in valleys"}, {"name": "San Antonio de Lomerio", "city": "San Antonio de Lomerío", "status": "ok", "agro": "Agricultura familiar y miel", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "San Carlos", "city": "San Carlos", "status": "ok", "agro": "Cítricos, arroz y ganadería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "San Ignacio", "city": "San Ignacio de Velasco", "status": "caut", "agro": "Ganadería, café y soya", "note_es": "Riesgo de sequía estacional en pasturas", "note_en": "Seasonal pasture drought risk"}, {"name": "San Javier", "city": "San Javier", "status": "ok", "agro": "Ganadería lechera y quesería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "San José", "city": "San José de Chiquitos", "status": "info", "agro": "Ganadería y soya chiquitana", "note_es": "Vientos fuertes previstos", "note_en": "Strong winds forecast"}, {"name": "San Juan", "city": "San Juan de Yapacaní", "status": "info", "agro": "Arroz, soya y cítricos", "note_es": "Lluvias intensas en zona arrocera", "note_en": "Heavy rain in rice zone"}, {"name": "San Julián", "city": "San Julián", "status": "crit", "agro": "Soya, maíz y arroz", "note_es": "Foco de roya asiática en campaña", "note_en": "Asian rust focus in season"}, {"name": "San Matías", "city": "San Matías", "status": "ok", "agro": "Ganadería del Pantanal", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "San Miguel", "city": "San Miguel de Velasco", "status": "ok", "agro": "Ganadería y agricultura familiar", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "San Pedro", "city": "San Pedro", "status": "caut", "agro": "Soya, arroz y maíz", "note_es": "Presencia de petilla en soya", "note_en": "Soybean looper presence"}, {"name": "San Rafael", "city": "San Rafael de Velasco", "status": "ok", "agro": "Ganadería extensiva", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "San Ramón", "city": "San Ramón", "status": "ok", "agro": "Ganadería y maíz", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Santa Cruz de la Sierra", "city": "Santa Cruz de la Sierra", "status": "ok", "agro": "Cinturón hortícola y agroindustria", "note_es": "Sin alertas activas", "note_en": "No active alerts"}, {"name": "Santa Rosa", "city": "Santa Rosa del Sara", "status": "ok", "agro": "Arroz, soya y ganadería", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Trigal", "city": "Trigal", "status": "ok", "agro": "Maíz y frutales", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Urubicha", "city": "Urubichá", "status": "ok", "agro": "Agricultura familiar y cacao", "note_es": "Condición normal", "note_en": "Normal condition"}, {"name": "Vallegrande", "city": "Vallegrande", "status": "info", "agro": "Papa, maíz y frutales de valle", "note_es": "Helada ligera probable en zonas altas", "note_en": "Light frost likely in highlands"}, {"name": "Warnes", "city": "Warnes", "status": "caut", "agro": "Soya, arroz y lechería", "note_es": "Vigilancia por humedad en soya", "note_en": "Moisture watch in soybean"}, {"name": "Yapacaní", "city": "Yapacaní", "status": "info", "agro": "Arroz, ganadería y piscicultura", "note_es": "Exceso hídrico en potreros bajos", "note_en": "Excess water in low paddocks"}];
+    const statusDotClass = { crit: 'bg-danger', caut: 'bg-warning', info: 'bg-info', ok: 'bg-secondary' };
+    let zoomedIdx = null;
+    let currentVB = [0, 0, 760, 660];
+    let vbAnimId = null;
+
+    function animateViewBox(target) {
+      if (vbAnimId) cancelAnimationFrame(vbAnimId);
+      const svg = document.getElementById('scz-map');
+      const start = [...currentVB];
+      const t0 = performance.now();
+      const dur = 320;
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - p, 3);
+        const cur = start.map((s, i) => s + (target[i] - s) * ease);
+        currentVB = cur;
+        svg.setAttribute('viewBox', cur.map(v => v.toFixed(1)).join(' '));
+        if (p < 1) vbAnimId = requestAnimationFrame(step);
+      }
+      vbAnimId = requestAnimationFrame(step);
+    }
+
+    function selectMuni(idx) {
+      const m = sczMunis[idx];
+      if (!m) return;
+      document.getElementById('md-dot').className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (statusDotClass[m.status] || 'bg-secondary');
+      document.getElementById('md-title').textContent = m.city === m.name ? m.city : `${m.city} (${m.name})`;
+      document.getElementById('md-agro').textContent = m.agro;
+      document.getElementById('md-note').textContent = currentLang === 'en' ? m.note_en : m.note_es;
+      document.querySelectorAll('.scz-muni').forEach(el => {
+        const i = Number(el.dataset.idx);
+        if (i === zoomedIdx) {
+          el.setAttribute('fill', '#B9DAC4');
+          el.setAttribute('stroke', '#174C35');
+          el.setAttribute('stroke-width', '1.4');
+        } else if (i === idx) {
+          el.setAttribute('fill', '#CFE3D5');
+          el.setAttribute('stroke', '#39865A');
+          el.setAttribute('stroke-width', '1.1');
+        } else {
+          el.setAttribute('fill', '#EAF3EC');
+          el.setAttribute('stroke', '#8FAE96');
+          el.setAttribute('stroke-width', '0.9');
+        }
+      });
+    }
+
+    let activeStatusFilter = 'all';
+
+    function applyZoomFocusOpacity() {
+      const zoomed = zoomedIdx !== null;
+      document.querySelectorAll('.scz-muni').forEach(el => {
+        const i = Number(el.dataset.idx);
+        const matchFilter = activeStatusFilter === 'all' || el.dataset.status === activeStatusFilter;
+        const focused = zoomed ? (i === zoomedIdx) : matchFilter;
+        el.style.opacity = focused ? '1' : '0.28';
+      });
+      document.querySelectorAll('.scz-dot').forEach(dot => {
+        const i = Number(dot.dataset.idx);
+        const matchFilter = activeStatusFilter === 'all' || dot.dataset.status === activeStatusFilter;
+        const focused = zoomed ? (i === zoomedIdx) : matchFilter;
+        dot.style.opacity = focused ? '1' : '0.12';
+      });
+      document.querySelectorAll('#scz-labels text:not(#scz-active-label)').forEach(lbl => {
+        if (zoomed) {
+          lbl.style.opacity = '0.1';
+        } else if (activeStatusFilter === 'all') {
+          lbl.style.opacity = '1';
+        } else {
+          const m = sczMunis.find(item => item.city === lbl.textContent.trim());
+          lbl.style.opacity = (m && m.status === activeStatusFilter) ? '1' : '0.12';
+        }
+      });
+    }
+
+    function zoomMuni(idx) {
+      if (zoomedIdx === idx) {
+        resetZoom();
+        return;
+      }
+      const pathEl = document.querySelector(`.scz-muni[data-idx="${idx}"]`);
+      if (!pathEl) return;
+      zoomedIdx = idx;
+      selectMuni(idx);
+      applyZoomFocusOpacity();
+      const b = pathEl.getBBox();
+      const aspect = 760 / 660;
+      const pad = Math.max(b.width, b.height) * 0.45 + 18;
+      let w = Math.max(b.width + pad * 2, 145);
+      let h = Math.max(b.height + pad * 2, 145 / aspect);
+      if (w / h > aspect) h = w / aspect;
+      else w = h * aspect;
+      let x = b.x + b.width / 2 - w / 2;
+      let y = b.y + b.height / 2 - h / 2;
+      x = Math.max(0, Math.min(760 - w, x));
+      y = Math.max(0, Math.min(660 - h, y));
+      animateViewBox([x, y, w, h]);
+      document.getElementById('reset-zoom-btn').classList.remove('hidden');
+
+      const dotGroup = document.querySelector(`.scz-dot[data-idx="${idx}"] circle[stroke="#FFFFFF"]`);
+      const activeLbl = document.getElementById('scz-active-label');
+      if (dotGroup && activeLbl && sczMunis[idx]) {
+        activeLbl.textContent = sczMunis[idx].city;
+        activeLbl.setAttribute('x', dotGroup.getAttribute('cx'));
+        activeLbl.setAttribute('y', Number(dotGroup.getAttribute('cy')) - 9);
+        activeLbl.classList.remove('hidden');
+      }
+    }
+
+    function resetZoom() {
+      zoomedIdx = null;
+      animateViewBox([0, 0, 760, 660]);
+      document.getElementById('reset-zoom-btn').classList.add('hidden');
+      const activeLbl = document.getElementById('scz-active-label');
+      if (activeLbl) activeLbl.classList.add('hidden');
+      document.querySelectorAll('.scz-muni').forEach(el => {
+        el.setAttribute('fill', '#EAF3EC');
+        el.setAttribute('stroke', '#8FAE96');
+        el.setAttribute('stroke-width', '0.9');
+      });
+      applyZoomFocusOpacity();
+    }
+    function filterMap(status) {
+      activeStatusFilter = status;
+      ['all', 'crit', 'caut', 'info', 'ok'].forEach(k => {
+        const btn = document.getElementById('mf-' + k);
+        if (!btn) return;
+        btn.className = k === status
+          ? 'px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors'
+          : 'px-2.5 py-1 rounded-full bg-surface-subtle border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors';
+      });
+      applyZoomFocusOpacity();
+    }
+
+    let currentLang = 'es';
+    function setLanguage(lang) {
+      currentLang = lang; document.documentElement.lang = lang;
+      try { localStorage.setItem('agro4life_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
+      document.getElementById('lang-btn-es').className = lang === 'es' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+      document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+    }
+    function toggleMobileMenu(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    function openReportModal() { document.getElementById('report-modal').classList.remove('hidden'); document.getElementById('report-success').classList.add('hidden'); }
+    function closeReportModal() { document.getElementById('report-modal').classList.add('hidden'); }
+    function submitReport(e) { e.preventDefault(); document.getElementById('report-success').classList.remove('hidden'); }
+    try { const s = localStorage.getItem('agro4life_lang'); if (s === 'en' || s === 'es') setLanguage(s); } catch (e) {}
+  </script>
+
+
+</body></html>

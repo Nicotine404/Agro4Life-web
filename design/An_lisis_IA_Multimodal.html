@@ -1,0 +1,520 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro4Life — Análisis IA Multimodal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72649307d25adb3e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#103D2A',
+        'primary-container': '#EAF3EC',
+        'on-primary-container': '#174C35',
+        'secondary': '#39865A',
+        'on-secondary': '#080808',
+        'secondary-container': '#EAF3EC',
+        'on-secondary-container': '#174C35',
+        'sage': '#8FAE96',
+        'mint': '#EAF3EC',
+        'surface': '#FFFFFF',
+        'on-surface': '#252D28',
+        'surface-subtle': '#F7F9F7',
+        'on-surface-subtle': '#252D28',
+        'surface-variant': '#F7F9F7',
+        'on-surface-variant': '#68736C',
+        'outline': '#68736C',
+        'outline-variant': '#E9EEEA',
+        'warning': '#D9A441',
+        'on-warning': '#252D28',
+        'warning-container': '#FDF6E7',
+        'on-warning-container': '#5C410C',
+        'danger': '#C75B50',
+        'on-danger': '#111111',
+        'danger-container': '#FBECEB',
+        'on-danger-container': '#691F19',
+        'info': '#5D8FA8',
+        'on-info': '#222222',
+        'info-container': '#EBF3F7',
+        'on-info-container': '#1E4153',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface-subtle text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <div id="mobile-backdrop" onclick="toggleMobileMenu(false)" class="fixed inset-0 bg-on-surface/40 z-40 hidden lg:hidden"></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-50 min-h-screen w-[256px] bg-surface border-r border-outline-variant flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between gap-gutter-sm px-2">
+          <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 rounded-sm">
+            <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+            </span>
+            <div class="sidebar-label">
+              <span class="font-headline text-headline-sm text-on-surface block leading-none">Agro4Life</span>
+              <span class="font-label text-label-sm text-on-surface-variant">Santa Cruz, BO</span>
+            </div>
+          </a>
+          <button type="button" onclick="toggleMobileMenu(false)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm text-on-surface-variant" aria-label="Cerrar menú">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <a href="../ai-analysis/AiAnalysis.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-lg sidebar-label" data-i18n="nav_upload">Subir documento</span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex flex-col gap-1">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="sidebar-label" data-i18n="nav_home">Inicio</span>
+          </a>
+          <a href="../ai-analysis/AiAnalysis.html" aria-current="page" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md transition-[background-color,color,transform] duration-state-change hover:translate-x-0.5">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">document_scanner</span>
+            <span class="sidebar-label" data-i18n="nav_analysis">Análisis IA</span>
+          </a>
+          <a href="../community/CommunityForum.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span class="sidebar-label" data-i18n="nav_community">Comunidad</span>
+          </a>
+          <a href="../agropocket/AgroPocket.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">offline_pin</span>
+            <span class="sidebar-label" data-i18n="nav_agropocket">AgroPocket</span>
+          </a>
+          <a href="../alerts/CommunityAlerts.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span class="sidebar-label" data-i18n="nav_alerts">Alertas</span>
+          </a>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded-sm text-on-surface-variant hover:bg-primary-container/60 hover:text-primary hover:translate-x-0.5 font-label text-label-md transition-[background-color,color,transform] duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="sidebar-label" data-i18n="nav_profile">Perfil</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Topbar -->
+      <header class="sticky top-0 z-30 h-[68px] bg-surface border-b border-outline-variant px-gutter-lg lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md flex-1 max-w-xl">
+          <button type="button" onclick="toggleMobileMenu(true)" class="lg:hidden w-[44px] h-[44px] flex items-center justify-center rounded-sm border border-outline-variant text-on-surface" aria-label="Abrir menú">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" data-i18n-placeholder="search_placeholder" placeholder="Buscar guías, análisis o publicaciones..." class="w-full min-h-[44px] pl-10 pr-4 py-2 rounded-md bg-surface-subtle border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:bg-surface focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm border border-outline-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">wifi</span>
+            <span data-i18n="status_connected">Conectado</span>
+          </span>
+          <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-0.5" role="group" aria-label="Selector de idioma">
+            <button type="button" onclick="setLanguage(&#39;es&#39;)" id="lang-btn-es" class="px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary">ES</button>
+            <button type="button" onclick="setLanguage(&#39;en&#39;)" id="lang-btn-en" class="px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface">EN</button>
+          </div>
+          <a href="../profile/ProfileSettings.html" class="flex items-center gap-2 min-h-[44px] pl-1 pr-2 rounded-sm hover:bg-surface-subtle">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDm25O_cgkpGyVgHO_QjnO1Yhq4rLmzYqTWW8Z9BtzwKOcw56R3mFHA21IZnTqr13w-w66qJAbZ6zq9-xnHlGzwETOh4ipImdl3xaSfqVyw87NIeRWwf8gxF_36ECnXyb6JuYjSGlEaLSZ2aL2LEL-X5m0z4hd5NaYPhp0WjmkbAlEmO4fMj3VKQXkIMSWola0kgc29dv0ZJUpLODNLqtcpvlhCx4fTQvYVGzIhL0TRWeSWG7giyeEb" alt="Carlos Mendoza" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="040c641c72d7f70a===../../images/avatar_carlos.jpg">
+            <span class="hidden md:block font-label text-label-md text-on-surface">Carlos Mendoza</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-lg lg:p-gutter-xl pb-24 lg:pb-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-i18n="page_title">Metaanálisis Multimodal IA</h1>
+            <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="page_sub">Sube informes técnicos (PDF), videos de parcela (MP4) o notas de audio (MP3/WAV) para extraer hallazgos estructurados.</p>
+          </div>
+          <button type="button" onclick="openActionSheet()" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-i18n="btn_action_sheet">Generar ficha de acción rápida</span>
+          </button>
+        </div>
+
+        <!-- Upload & Configuration Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Left: Upload + Config (5 cols) -->
+          <section class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+              <h2 class="font-headline text-headline-md text-on-surface" data-i18n="upload_title">Cargar material agrícola</h2>
+              <div id="dropzone" class="border-2 border-dashed border-sage rounded-md bg-surface-subtle p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+                <span class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+                </span>
+                <div>
+                  <p class="font-label text-label-lg text-on-surface" data-i18n="drop_title">Arrastra tu archivo aquí o selecciónalo</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant mt-1">PDF, MP4, MP3, WAV • <span data-i18n="max_size">Tamaño máx. configurable (ej. 50 MB)</span></p>
+                </div>
+                <label class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-sm bg-surface border border-primary text-primary hover:bg-primary-container cursor-pointer font-label text-label-md transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+                  <span data-i18n="select_file">Seleccionar archivo</span>
+                  <input type="file" accept=".pdf,.mp4,.mp3,.wav" class="sr-only" onchange="simulateUpload(this)">
+                </label>
+              </div>
+
+              <!-- Selected File Progress -->
+              <div id="file-item" class="p-gutter-md rounded-md border border-outline-variant bg-surface flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">picture_as_pdf</span>
+                    <div class="min-w-0">
+                      <p id="file-name" class="font-label text-label-md text-on-surface truncate">Informe_Roya_Soya_Montero_2026.pdf</p>
+                      <p class="font-mono text-mono-sm text-on-surface-variant">PDF • 4.2 MB • <span data-i18n="upload_done">Procesado</span></p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="resetUpload()" class="w-9 h-9 flex items-center justify-center rounded-sm text-on-surface-variant hover:bg-surface-subtle" aria-label="Quitar archivo">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
+                  </button>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-outline-variant overflow-hidden">
+                  <div id="upload-bar" class="h-full bg-secondary w-full transition-all"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Analysis Configuration -->
+            <form class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+              <h2 class="font-headline text-headline-md text-on-surface" data-i18n="config_title">Configuración del análisis</h2>
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_crop">Cultivo o actividad ganadera</span>
+                <select class="w-full min-h-[44px] px-3 py-2 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="soya" data-i18n="opt_soy">Soya</option>
+                  <option value="maiz" data-i18n="opt_corn">Maíz</option>
+                  <option value="cana" data-i18n="opt_cane">Caña de azúcar</option>
+                  <option value="arroz" data-i18n="opt_rice">Arroz</option>
+                  <option value="ganaderia" data-i18n="opt_cattle">Ganadería</option>
+                  <option value="otros" data-i18n="opt_other">Otros cultivos</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_type">Tipo de análisis</span>
+                <select class="w-full min-h-[44px] px-3 py-2 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option data-i18n="type_1">Sanidad vegetal y plagas</option>
+                  <option data-i18n="type_2">Manejo de suelos y fertilización</option>
+                  <option data-i18n="type_3">Resumen técnico de campo</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_muni">Región o municipio</span>
+                <select class="w-full min-h-[44px] px-3 py-2 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>Montero</option>
+                  <option>Cuatro Cañadas</option>
+                  <option>San Julián</option>
+                  <option>Warnes</option>
+                  <option>Okinawa</option>
+                  <option>Yapacaní</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-i18n="lbl_ctx">Contexto adicional</span>
+                <textarea rows="3" data-i18n-placeholder="ctx_placeholder" placeholder="Ej. Lote de 15 ha en estadio R3 tras 48 horas de humedad alta..." class="w-full px-3 py-2 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+              </label>
+
+              <button type="submit" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                <span data-i18n="btn_run">Ejecutar análisis</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Right: Structured Results (7 cols) -->
+          <section class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <!-- Validation Status Header -->
+            <div class="bg-surface border border-outline-variant border-t-4 border-t-info rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span data-component-id="badge-ai" data-component-type="badge" data-component-variant="info" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">auto_awesome</span>
+                    <span data-i18n="badge_ai">Generado por IA</span>
+                  </span>
+                  <span data-component-id="badge-verified" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">verified</span>
+                    <span data-i18n="badge_part_verified">Fuentes validadas por experto</span>
+                  </span>
+                </div>
+                <span class="font-mono text-mono-sm px-2 py-0.5 rounded-xs bg-surface-subtle border border-outline-variant text-on-surface-variant">ID: ANL-2026-084</span>
+              </div>
+
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-i18n="res_summary_title">1. Resumen Ejecutivo</h2>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-danger-container text-on-danger-container font-label text-label-sm" data-i18n="syn_pathogen">Patógeno: Phakopsora pachyrhizi</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm" data-i18n="syn_stage">Soya R3–R4 • Montero</span>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-info-container text-on-info-container font-label text-label-sm" data-i18n="syn_humid">Humedad foliar &gt;85% (48 h)</span>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant mt-3 text-pretty max-w-prose" data-i18n="res_summary_body">El documento reporta condiciones predisponentes para roya asiática (Phakopsora pachyrhizi) en lotes de soya en estadio R3-R4 en Montero. Se identificaron lesiones iniciales en el tercio inferior con humedad foliar superior al 85% durante dos días consecutivos.</p>
+              </div>
+            </div>
+
+            <!-- Key Findings & Assessment -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <article class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="res_findings_title">2. Hallazgos Principales</h3>
+                <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface-variant">
+                  <li class="flex items-start gap-2.5 p-2 rounded-sm bg-surface-subtle border border-outline-variant">
+                    <span class="px-2 py-0.5 rounded-xs bg-warning-container text-on-warning-container font-mono text-mono-sm shrink-0">8%</span>
+                    <span data-i18n="find_1">Incidencia foliar inicial en hojas basales (pág. 3).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 p-2 rounded-sm bg-surface-subtle border border-outline-variant">
+                    <span class="px-2 py-0.5 rounded-xs bg-info-container text-on-info-container font-mono text-mono-sm shrink-0">22 °C</span>
+                    <span data-i18n="find_2">Temperatura nocturna favorable a esporulación (pág. 4).</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 p-2 rounded-sm bg-surface-subtle border border-outline-variant">
+                    <span class="px-2 py-0.5 rounded-xs bg-primary-container text-on-primary-container font-mono text-mono-sm shrink-0">21 d</span>
+                    <span data-i18n="find_3">Última aplicación preventiva realizada (pág. 6).</span>
+                  </li>
+                </ul>
+              </article>
+
+              <article class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="res_diag_title">4. Diagnóstico Preliminar</h3>
+                  <span class="self-start px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-i18n="risk_mod_high">Riesgo moderado-alto</span>
+                  <p class="font-body text-body-md text-on-surface-variant" data-i18n="res_diag_body">Riesgo moderado-alto de diseminación si persiste el rocío matinal. Requiere verificación visual con lupa de 20x en campo antes de intervenir.</p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm self-start">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                  <span data-i18n="badge_pending">Diagnóstico pendiente de confirmación agronómica</span>
+                </span>
+              </article>
+            </div>
+
+            <!-- Technical Recommendations -->
+            <article class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="res_rec_title">3. Recomendaciones Técnicas</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded-md bg-surface-subtle border border-outline-variant border-l-4 border-l-primary">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm flex items-center justify-center shrink-0">1</span>
+                    <span class="font-mono text-mono-sm text-primary" data-i18n="rec_1_tag">Cada 48 h</span>
+                  </div>
+                  <p class="font-label text-label-lg text-on-surface mt-2" data-i18n="rec_1_t">Monitoreo dirigido en 5 puntos</p>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="rec_1_d">Evaluar envés de hojas del tercio inferior cada 48 horas en bordes y centro del lote.</p>
+                </div>
+                <div class="p-gutter-md rounded-md bg-surface-subtle border border-outline-variant border-l-4 border-l-info">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="w-6 h-6 rounded-full bg-info-container text-on-info-container font-label text-label-sm flex items-center justify-center shrink-0">2</span>
+                    <span class="font-mono text-mono-sm text-on-info-container" data-i18n="rec_2_tag">Guía CIAT</span>
+                  </div>
+                  <p class="font-label text-label-lg text-on-surface mt-2" data-i18n="rec_2_t">Rotación de ingredientes activos</p>
+                  <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="rec_2_d">Consultar con agrónomo local mezcla de triazol + estrobilurina o carboxamida según guía CIAT.</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Sources & Evidence -->
+            <article class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="res_sources_title">5. Fuentes y Evidencia</h3>
+              <div class="flex flex-col gap-2 font-body text-body-md">
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-sm bg-surface-subtle border border-outline-variant">
+                  <span class="font-label text-label-md text-on-surface">Informe_Roya_Soya_Montero_2026.pdf — Pág. 3–6</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-i18n="src_doc">Documento subido</span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-sm bg-surface-subtle border border-outline-variant">
+                  <span class="font-label text-label-md text-on-surface" data-i18n="src_ciat">Manual de Manejo Integrado de Soya — CIAT Santa Cruz (Sección 4.2)</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-i18n="src_verified">Validado por experto</span>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Action Sheet Modal -->
+  <div id="action-sheet-modal" class="hidden fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-gutter-lg">
+    <div class="bg-surface border border-outline-variant rounded-xl max-w-2xl w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-lg max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm mb-1" data-i18n="badge_ai">Generado por IA</span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-i18n="sheet_title">Ficha de Acción Rápida: Roya en Soya</h2>
+        </div>
+        <button type="button" onclick="closeActionSheet()" class="w-[44px] h-[44px] flex items-center justify-center rounded-sm border border-outline-variant hover:bg-surface-subtle" aria-label="Cerrar">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <dl class="grid grid-cols-1 gap-gutter-md font-body text-body-md">
+        <div>
+          <dt class="font-label text-label-md text-on-surface" data-i18n="sh_problem">Problema identificado</dt>
+          <dd class="text-on-surface-variant mt-0.5" data-i18n="sh_problem_v">Incidencia inicial de roya asiática (8%) en soya R3-R4 bajo alta humedad.</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-md text-on-surface" data-i18n="sh_action">Acción recomendada</dt>
+          <dd class="text-on-surface-variant mt-0.5" data-i18n="sh_action_v">Confirmar pústulas con lupa 20x y coordinar aplicación técnica con boquilla de cono hueco.</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-md text-on-surface" data-i18n="sh_materials">Materiales o recursos requeridos</dt>
+          <dd class="text-on-surface-variant mt-0.5" data-i18n="sh_materials_v">Lupa 20x, equipo de protección personal (EPP), pulverizador calibrado, agua limpia (pH 5.5–6.5).</dd>
+        </div>
+        <div>
+          <dt class="font-label text-label-md text-on-surface" data-i18n="sh_precautions">Precauciones</dt>
+          <dd class="text-on-surface-variant mt-0.5" data-i18n="sh_precautions_v">No aplicar con vientos mayores a 10 km/h ni en horas de máxima insolación. Respetar período de carencia.</dd>
+        </div>
+      </dl>
+      <div class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+        <a href="../agropocket/AgroPocket.html" class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">offline_pin</span>
+          <span data-i18n="sh_save_pocket">Guardar en AgroPocket</span>
+        </a>
+        <button type="button" onclick="closeActionSheet()" class="min-h-[44px] px-4 py-2 rounded-sm border border-outline-variant text-on-surface hover:bg-surface-subtle font-label text-label-md" data-i18n="close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      es: {
+        nav_upload: "Subir documento", nav_home: "Inicio", nav_analysis: "Análisis IA", nav_assistant: "Asistente Agrícola",
+        nav_community: "Comunidad", nav_library: "Biblioteca Técnica", nav_agropocket: "AgroPocket", nav_alerts: "Alertas", nav_profile: "Mi Perfil",
+        search_placeholder: "Buscar guías, análisis o publicaciones...", status_connected: "Conectado",
+        page_title: "Metaanálisis Multimodal IA", page_sub: "Sube informes técnicos (PDF), videos de parcela (MP4) o notas de audio (MP3/WAV) para extraer hallazgos estructurados.",
+        btn_action_sheet: "Generar ficha de acción rápida", upload_title: "Cargar material agrícola",
+        drop_title: "Arrastra tu archivo aquí o selecciónalo", max_size: "Tamaño máx. configurable (ej. 50 MB)",
+        select_file: "Seleccionar archivo", upload_done: "Procesado", config_title: "Configuración del análisis",
+        lbl_crop: "Cultivo o actividad ganadera", opt_soy: "Soya", opt_corn: "Maíz", opt_cane: "Caña de azúcar", opt_rice: "Arroz", opt_cattle: "Ganadería", opt_other: "Otros cultivos",
+        lbl_type: "Tipo de análisis", type_1: "Sanidad vegetal y plagas", type_2: "Manejo de suelos y fertilización", type_3: "Resumen técnico de campo",
+        lbl_muni: "Región o municipio", lbl_ctx: "Contexto adicional", ctx_placeholder: "Ej. Lote de 15 ha en estadio R3 tras 48 horas de humedad alta...",
+        btn_run: "Ejecutar análisis", badge_ai: "Generado por IA", badge_part_verified: "Fuentes validadas por experto",
+        res_summary_title: "1. Resumen Ejecutivo", syn_pathogen: "Patógeno: Phakopsora pachyrhizi", syn_stage: "Soya R3–R4 • Montero", syn_humid: "Humedad foliar >85% (48 h)", res_summary_body: "El documento reporta condiciones predisponentes para roya asiática (Phakopsora pachyrhizi) en lotes de soya en estadio R3-R4 en Montero. Se identificaron lesiones iniciales en el tercio inferior con humedad foliar superior al 85% durante dos días consecutivos.",
+        res_findings_title: "2. Hallazgos Principales", find_1: "Incidencia foliar inicial del 8% en hojas basales (pág. 3).", find_2: "Temperatura promedio nocturna de 22 °C favorable a esporulación (pág. 4).", find_3: "Última aplicación preventiva realizada hace 21 días (pág. 6).",
+        res_diag_title: "4. Diagnóstico Preliminar", risk_mod_high: "Riesgo moderado-alto", res_diag_body: "Riesgo moderado-alto de diseminación si persiste el rocío matinal. Requiere verificación visual con lupa de 20x en campo antes de intervenir.",
+        badge_pending: "Diagnóstico pendiente de confirmación agronómica",
+        res_rec_title: "3. Recomendaciones Técnicas", rec_1_tag: "Cada 48 h", rec_1_t: "Monitoreo dirigido en 5 puntos", rec_1_d: "Evaluar envés de hojas del tercio inferior cada 48 horas en bordes y centro del lote.",
+        rec_2_tag: "Guía CIAT", rec_2_t: "Rotación de ingredientes activos", rec_2_d: "Consultar con agrónomo local mezcla de triazol + estrobilurina o carboxamida según guía CIAT.",
+        res_sources_title: "5. Fuentes y Evidencia", src_doc: "Documento subido", src_ciat: "Manual de Manejo Integrado de Soya — CIAT Santa Cruz (Sección 4.2)", src_verified: "Validado por experto",
+        sheet_title: "Ficha de Acción Rápida: Roya en Soya", sh_problem: "Problema identificado", sh_problem_v: "Incidencia inicial de roya asiática (8%) en soya R3-R4 bajo alta humedad.",
+        sh_action: "Acción recomendada", sh_action_v: "Confirmar pústulas con lupa 20x y coordinar aplicación técnica con boquilla de cono hueco.",
+        sh_materials: "Materiales o recursos requeridos", sh_materials_v: "Lupa 20x, equipo de protección personal (EPP), pulverizador calibrado, agua limpia (pH 5.5–6.5).",
+        sh_precautions: "Precauciones", sh_precautions_v: "No aplicar con vientos mayores a 10 km/h ni en horas de máxima insolación. Respetar período de carencia.",
+        sh_save_pocket: "Guardar en AgroPocket", close: "Cerrar"
+      },
+      en: {
+        nav_upload: "Upload document", nav_home: "Home", nav_analysis: "AI Analysis", nav_assistant: "Agricultural Assistant",
+        nav_community: "Community", nav_library: "Knowledge Library", nav_agropocket: "AgroPocket", nav_alerts: "Alerts", nav_profile: "My Profile",
+        search_placeholder: "Search guides, analyses, or posts...", status_connected: "Connected",
+        page_title: "Multimodal AI Analysis", page_sub: "Upload technical reports (PDF), field videos (MP4), or audio notes (MP3/WAV) to extract structured findings.",
+        btn_action_sheet: "Generate quick action sheet", upload_title: "Upload agricultural material",
+        drop_title: "Drag your file here or browse", max_size: "Configurable max size (e.g. 50 MB)",
+        select_file: "Select file", upload_done: "Processed", config_title: "Analysis configuration",
+        lbl_crop: "Crop or livestock activity", opt_soy: "Soybean", opt_corn: "Corn", opt_cane: "Sugarcane", opt_rice: "Rice", opt_cattle: "Livestock", opt_other: "Other crops",
+        lbl_type: "Analysis type", type_1: "Plant health and pests", type_2: "Soil management and fertilization", type_3: "Field technical summary",
+        lbl_muni: "Region or municipality", lbl_ctx: "Additional context", ctx_placeholder: "E.g. 15 ha plot at R3 stage after 48 hours of high humidity...",
+        btn_run: "Run analysis", badge_ai: "AI generated", badge_part_verified: "Expert-reviewed sources",
+        res_summary_title: "1. Executive Summary", syn_pathogen: "Pathogen: Phakopsora pachyrhizi", syn_stage: "Soybean R3–R4 • Montero", syn_humid: "Leaf wetness >85% (48 h)", res_summary_body: "The report indicates predisposing conditions for Asian soybean rust (Phakopsora pachyrhizi) in R3-R4 soybean plots in Montero. Early lesions were identified in the lower canopy with leaf wetness above 85% for two consecutive days.",
+        res_findings_title: "2. Key Findings", find_1: "Initial foliar incidence of 8% on basal leaves (p. 3).", find_2: "Average night temperature of 22 °C favorable for sporulation (p. 4).", find_3: "Last preventive spray applied 21 days ago (p. 6).",
+        res_diag_title: "4. Preliminary Assessment", risk_mod_high: "Moderate-high risk", res_diag_body: "Moderate-to-high spread risk if morning dew persists. Requires visual confirmation with a 20x hand lens in the field before intervention.",
+        badge_pending: "Assessment pending agronomic confirmation",
+        res_rec_title: "3. Technical Recommendations", rec_1_tag: "Every 48 h", rec_1_t: "Targeted 5-point scouting", rec_1_d: "Inspect underside of lower-canopy leaves every 48 hours at plot edges and center.",
+        rec_2_tag: "CIAT Guide", rec_2_t: "Active ingredient rotation", rec_2_d: "Consult local agronomist on triazole + strobilurin or carboxamide mix per CIAT guide.",
+        res_sources_title: "5. Sources and Evidence", src_doc: "Uploaded document", src_ciat: "Integrated Soybean Management Manual — CIAT Santa Cruz (Section 4.2)", src_verified: "Expert reviewed",
+        sheet_title: "Quick Action Sheet: Soybean Rust", sh_problem: "Identified issue", sh_problem_v: "Early Asian soybean rust incidence (8%) in R3-R4 soybean under high humidity.",
+        sh_action: "Recommended action", sh_action_v: "Confirm pustules with 20x lens and coordinate technical spraying with hollow-cone nozzles.",
+        sh_materials: "Required materials or resources", sh_materials_v: "20x hand lens, personal protective equipment (PPE), calibrated sprayer, clean water (pH 5.5–6.5).",
+        sh_precautions: "Precautions", sh_precautions_v: "Do not spray with winds above 10 km/h or peak sun hours. Observe pre-harvest interval.",
+        sh_save_pocket: "Save to AgroPocket", close: "Close"
+      }
+    };
+    let currentLang = 'es';
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('agro4life_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (i18n[lang][k]) el.placeholder = i18n[lang][k]; });
+      document.getElementById('lang-btn-es').className = lang === 'es' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface';
+      document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant hover:text-on-surface';
+    }
+    function toggleMobileMenu(open) {
+      document.getElementById('app-sidebar').classList.toggle('-translate-x-full', !open);
+      document.getElementById('mobile-backdrop').classList.toggle('hidden', !open);
+    }
+    function simulateUpload(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('file-name').textContent = input.files[0].name;
+        document.getElementById('file-item').classList.remove('hidden');
+      }
+    }
+    function resetUpload() { document.getElementById('file-item').classList.add('hidden'); }
+    function openActionSheet() { document.getElementById('action-sheet-modal').classList.remove('hidden'); }
+    function closeActionSheet() { document.getElementById('action-sheet-modal').classList.add('hidden'); }
+    try { const s = localStorage.getItem('agro4life_lang'); if (s === 'en' || s === 'es') setLanguage(s); } catch (e) {}
+  </script>
+
+
+</body></html>

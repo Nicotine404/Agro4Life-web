@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agro4Life — Conocimiento agrícola inteligente</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="72649307d25adb3e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#174C35',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#103D2A',
+        'primary-container': '#EAF3EC',
+        'on-primary-container': '#174C35',
+        'secondary': '#39865A',
+        'on-secondary': '#080808',
+        'secondary-container': '#EAF3EC',
+        'on-secondary-container': '#174C35',
+        'sage': '#8FAE96',
+        'mint': '#EAF3EC',
+        'surface': '#FFFFFF',
+        'on-surface': '#252D28',
+        'surface-subtle': '#F7F9F7',
+        'on-surface-subtle': '#252D28',
+        'surface-variant': '#F7F9F7',
+        'on-surface-variant': '#68736C',
+        'outline': '#68736C',
+        'outline-variant': '#E9EEEA',
+        'warning': '#D9A441',
+        'on-warning': '#252D28',
+        'warning-container': '#FDF6E7',
+        'on-warning-container': '#5C410C',
+        'danger': '#C75B50',
+        'on-danger': '#111111',
+        'danger-container': '#FBECEB',
+        'on-danger-container': '#691F19',
+        'info': '#5D8FA8',
+        'on-info': '#222222',
+        'info-container': '#EBF3F7',
+        'on-info-container': '#1E4153',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <!-- Public Navigation -->
+  <header class="sticky top-0 z-30 h-[68px] bg-surface border-b border-outline-variant">
+    <div class="max-w-[1440px] mx-auto h-full px-gutter-lg lg:px-gutter-2xl flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">eco</span>
+        </span>
+        <span class="font-headline text-headline-sm text-on-surface">Agro4Life</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-gutter-xl font-label text-label-md text-on-surface-variant">
+        <a href="#top" class="hover:text-on-surface" data-i18n="nav_home">Inicio</a>
+        <a href="#features" class="hover:text-on-surface" data-i18n="nav_features">Funcionalidades</a>
+        <a href="#how-it-works" class="hover:text-on-surface" data-i18n="nav_how">Cómo funciona</a>
+        <a href="../community/CommunityForum.html" class="hover:text-on-surface" data-i18n="nav_comm">Comunidad</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm sm:gap-gutter-md">
+        <div class="inline-flex items-center rounded-sm border border-outline-variant bg-surface-subtle p-0.5">
+          <button type="button" onclick="setLanguage(&#39;es&#39;)" id="lang-btn-es" class="px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary">ES</button>
+          <button type="button" onclick="setLanguage(&#39;en&#39;)" id="lang-btn-en" class="px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant">EN</button>
+        </div>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center min-h-[44px] px-3 py-2 font-label text-label-md text-on-surface hover:text-primary" data-i18n="nav_login">Iniciar sesión</a>
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors" data-i18n="nav_cta">Comenzar ahora</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="max-w-[1440px] mx-auto px-gutter-lg lg:px-gutter-2xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-2xl items-center">
+      <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+        <span class="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">eco</span>
+          <span>Santa Cruz, Bolivia • AgriTech</span>
+        </span>
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-i18n="hero_title">Conocimiento agrícola inteligente, directamente en el campo.</h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-i18n="hero_sub">Conectamos inteligencia artificial, conocimiento técnico y experiencia comunitaria para impulsar una agricultura más informada, eficiente y sostenible en Santa Cruz.</p>
+        <div class="flex flex-wrap items-center gap-gutter-md pt-2">
+          <a href="../dashboard/Dashboard.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors">
+            <span data-i18n="hero_cta1">Explorar plataforma</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="../agropocket/AgroPocket.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-sm border border-primary text-primary hover:bg-primary-container font-label text-label-lg transition-colors" data-i18n="hero_cta2">Conocer AgroPocket</a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCzFRw4wuZd8dx305pn8MFjOFy-xyvmuY0rWQdqANXmEgoMHYvdVxx0quv8ywGuVXrtCexO2aDw-uHUPkDXW0bT-cVBXOryzOsmUulTpe3meUpECCZBs_3e4qZu3Q3nQxYDAbGTzzHk-x4QZqrdhEnZlZjEL8U_LIwDb33AQErH8e9a_EvypruWjLRpmi3BNvfbIJpf2ZrGjmUqGAOfrdQoY9qU1TfczNhkOLa_iDgf6gAgcKbuNhpbSA" alt="Paisaje agrícola de cultivos en Santa Cruz, Bolivia" class="w-full h-[360px] lg:h-[440px] object-cover rounded-xl border border-outline-variant shadow-sm" data-stitch-original-src="19ea89a33b102430===../../images/hero_santa_cruz.jpg">
+      </div>
+    </section>
+
+    <!-- Key Statistics -->
+    <section class="bg-surface-subtle border-y border-outline-variant py-gutter-2xl">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-gutter-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+        <div class="bg-surface border border-outline-variant border-l-4 border-l-primary rounded-lg p-gutter-xl">
+          <p class="font-headline text-headline-lg text-primary tabular-nums">92%</p>
+          <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="st_1">Unidades productivas de agricultura familiar en Santa Cruz (dato ilustrativo).</p>
+        </div>
+        <div class="bg-surface border border-outline-variant border-l-4 border-l-info rounded-lg p-gutter-xl">
+          <p class="font-headline text-headline-lg text-on-info-container tabular-nums">3</p>
+          <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="st_2">Pilares tecnológicos de Agro4Life.</p>
+        </div>
+        <div class="bg-surface border border-outline-variant border-l-4 border-l-secondary rounded-lg p-gutter-xl">
+          <p class="font-headline text-headline-lg text-secondary tabular-nums">24/7</p>
+          <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="st_3">Acceso a fichas técnicas descargadas.</p>
+        </div>
+        <div class="bg-surface border border-outline-variant border-l-4 border-l-warning rounded-lg p-gutter-xl">
+          <p class="font-headline text-headline-lg text-on-warning-container">Offline</p>
+          <p class="font-body text-body-md text-on-surface-variant mt-1" data-i18n="st_4">Consulta de información sin conexión.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section (Asymmetric Grid) -->
+    <section id="features" class="max-w-[1440px] mx-auto px-gutter-lg lg:px-gutter-2xl py-section flex flex-col gap-gutter-xl">
+      <div class="max-w-2xl">
+        <h2 class="font-headline text-headline-lg text-on-surface" data-i18n="feat_heading">Capacidades diseñadas para el productor</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg">
+        <a href="../ai-analysis/AiAnalysis.html" class="md:col-span-12 lg:col-span-6 bg-surface border border-outline-variant border-t-4 border-t-info hover:border-info hover:shadow-sm transition-all rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-info-container text-on-info-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">document_scanner</span>
+          </span>
+          <h3 class="font-headline text-headline-md text-on-surface" data-i18n="f1_t">Metaanálisis Multimodal IA</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-i18n="f1_d">Analiza documentos PDF, videos agrícolas y audios técnicos para extraer hallazgos y fichas rápidas.</p>
+        </a>
+        <a href="../community/CommunityForum.html" class="md:col-span-6 lg:col-span-3 bg-surface border border-outline-variant border-t-4 border-t-warning hover:border-warning hover:shadow-sm transition-all rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">forum</span>
+          </span>
+          <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="f3_t">Comunidad Rural</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-i18n="f3_d">Conecta productores y agrónomos de Santa Cruz para intercambiar experiencias de campo.</p>
+        </a>
+        <a href="../agropocket/AgroPocket.html" class="md:col-span-6 lg:col-span-3 bg-surface border border-outline-variant border-t-4 border-t-primary hover:border-primary hover:shadow-sm transition-all rounded-lg p-gutter-xl flex flex-col gap-gutter-sm">
+          <span class="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">offline_pin</span>
+          </span>
+          <h3 class="font-headline text-headline-sm text-on-surface">AgroPocket</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-i18n="f4_d">Guarda guías técnicas en tu dispositivo y consúltalas sin señal en zonas rurales.</p>
+        </a>
+        <article class="md:col-span-12 bg-danger-container/25 border border-danger/30 border-l-4 border-l-danger rounded-lg p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="w-10 h-10 rounded-md bg-danger-container text-on-danger-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">warning</span>
+            </span>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="f6_t">Alertas Comunitarias</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-i18n="f6_d">Descubre y reporta brotes de plagas, enfermedades o riesgos climáticos en municipios cercanos.</p>
+            </div>
+          </div>
+          <a href="../alerts/CommunityAlerts.html" class="min-h-[44px] px-4 py-2 rounded-sm bg-surface border border-danger/40 text-on-danger-container hover:bg-danger-container font-label text-label-md inline-flex items-center shrink-0 transition-colors" data-i18n="view_alerts">Ver alertas</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="bg-surface-subtle border-t border-outline-variant py-section">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-gutter-2xl flex flex-col gap-gutter-xl">
+        <h2 class="font-headline text-headline-lg text-on-surface" data-i18n="how_title">Cómo funciona</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-2">
+            <span class="w-8 h-8 rounded-full bg-info-container text-on-info-container font-label text-label-md flex items-center justify-center">1</span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="hw_1_t">1. Carga información</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-i18n="hw_1_d">Sube documentos agrícolas, videos de parcela o notas de audio.</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-2">
+            <span class="w-8 h-8 rounded-full bg-warning-container text-on-warning-container font-label text-label-md flex items-center justify-center">2</span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="hw_2_t">2. Análisis inteligente</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-i18n="hw_2_d">La IA extrae, estructura y cita el conocimiento técnico relevante.</p>
+          </div>
+          <div class="bg-surface border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-2">
+            <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center">3</span>
+            <h3 class="font-headline text-headline-sm text-on-surface" data-i18n="hw_3_t">3. Aplicación en campo</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-i18n="hw_3_d">Accede a recomendaciones accionables en línea o sin conexión con AgroPocket.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface border-t border-outline-variant py-gutter-xl">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-gutter-2xl flex flex-col md:flex-row items-center justify-between gap-gutter-md font-label text-label-md text-on-surface-variant">
+      <span>Agro4Life • Santa Cruz, Bolivia • <span data-i18n="mit">Licencia MIT</span></span>
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#features" class="hover:text-on-surface" data-i18n="nav_features">Funcionalidades</a>
+        <a href="https://github.com/agro4life" target="_blank" rel="noopener noreferrer" class="hover:text-on-surface">GitHub</a>
+        <a href="../auth/Authentication.html" class="hover:text-on-surface" data-i18n="contact">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const i18n = {
+      es: {
+        nav_home: "Inicio", nav_features: "Funcionalidades", nav_how: "Cómo funciona", nav_comm: "Comunidad",
+        nav_login: "Iniciar sesión", nav_cta: "Comenzar ahora",
+        hero_title: "Conocimiento agrícola inteligente, directamente en el campo.",
+        hero_sub: "Conectamos inteligencia artificial, conocimiento técnico y experiencia comunitaria para impulsar una agricultura más informada, eficiente y sostenible en Santa Cruz.",
+        hero_cta1: "Explorar plataforma", hero_cta2: "Conocer AgroPocket",
+        st_1: "Unidades productivas de agricultura familiar en Santa Cruz (dato ilustrativo).", st_2: "Pilares tecnológicos de Agro4Life.",
+        st_3: "Acceso a fichas técnicas descargadas.", st_4: "Consulta de información sin conexión.",
+        feat_heading: "Capacidades diseñadas para el productor",
+        f1_t: "Metaanálisis Multimodal IA", f1_d: "Analiza documentos PDF, videos agrícolas y audios técnicos para extraer hallazgos y fichas rápidas.",
+        f3_t: "Comunidad Rural", f3_d: "Conecta productores y agrónomos de Santa Cruz para intercambiar experiencias de campo.",
+        f4_d: "Guarda guías técnicas en tu dispositivo y consúltalas sin señal en zonas rurales.",
+        f6_t: "Alertas Comunitarias", f6_d: "Descubre y reporta brotes de plagas, enfermedades o riesgos climáticos en municipios cercanos.", view_alerts: "Ver alertas",
+        how_title: "Cómo funciona", hw_1_t: "1. Carga información", hw_1_d: "Sube documentos agrícolas, videos de parcela o notas de audio.",
+        hw_2_t: "2. Análisis inteligente", hw_2_d: "La IA extrae, estructura y cita el conocimiento técnico relevante.",
+        hw_3_t: "3. Aplicación en campo", hw_3_d: "Accede a recomendaciones accionables en línea o sin conexión con AgroPocket.",
+        mit: "Licencia MIT", contact: "Contacto"
+      },
+      en: {
+        nav_home: "Home", nav_features: "Features", nav_how: "How it works", nav_comm: "Community",
+        nav_login: "Sign in", nav_cta: "Get started",
+        hero_title: "Intelligent agricultural knowledge, right in the field.",
+        hero_sub: "We connect artificial intelligence, technical knowledge, and community experience to support more informed, efficient, and sustainable agriculture in Santa Cruz.",
+        hero_cta1: "Explore the platform", hero_cta2: "Discover AgroPocket",
+        st_1: "Family-farming production units in Santa Cruz (illustrative figure).", st_2: "Core technology pillars of Agro4Life.",
+        st_3: "Access to downloaded technical guides.", st_4: "Access information without a connection.",
+        feat_heading: "Capabilities built for producers",
+        f1_t: "Multimodal AI Analysis", f1_d: "Analyze PDF documents, agricultural videos, and technical audio to extract findings and quick sheets.",
+        f3_t: "Rural Community", f3_d: "Connect producers and agronomists across Santa Cruz to share field experiences.",
+        f4_d: "Save technical guides on your device and consult them without signal in rural areas.",
+        f6_t: "Community Alerts", f6_d: "Discover and report pest outbreaks, crop diseases, or weather risks in nearby municipalities.", view_alerts: "View alerts",
+        how_title: "How it works", hw_1_t: "1. Upload information", hw_1_d: "Upload agricultural documents, field videos, or audio notes.",
+        hw_2_t: "2. Intelligent analysis", hw_2_d: "AI extracts, structures, and cites relevant technical knowledge.",
+        hw_3_t: "3. Apply it in the field", hw_3_d: "Access actionable recommendations online or offline with AgroPocket.",
+        mit: "MIT License", contact: "Contact"
+      }
+    };
+    let currentLang = 'es';
+    function setLanguage(lang) {
+      currentLang = lang; document.documentElement.lang = lang;
+      try { localStorage.setItem('agro4life_lang', lang); } catch (e) {}
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k]) el.textContent = i18n[lang][k]; });
+      document.getElementById('lang-btn-es').className = lang === 'es' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+      document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2.5 py-1 rounded-xs font-label text-label-sm bg-primary text-on-primary' : 'px-2.5 py-1 rounded-xs font-label text-label-sm text-on-surface-variant';
+    }
+    try { const s = localStorage.getItem('agro4life_lang'); if (s === 'en' || s === 'es') setLanguage(s); } catch (e) {}
+  </script>
+
+
+</body></html>
