@@ -8,6 +8,7 @@ import { AppProvider, useApp } from './context/AppContext';
 import { LandingPage } from './pages/LandingPage';
 import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { DiagnosisPage } from './pages/DiagnosisPage';
 import { AiAnalysisPage } from './pages/AiAnalysisPage';
 import { CommunityPage } from './pages/CommunityPage';
 import { AgroPocketPage } from './pages/AgroPocketPage';
@@ -22,6 +23,8 @@ const AppRouter: React.FC = () => {
       return <AuthPage />;
     case 'dashboard':
       return <DashboardPage />;
+    case 'diagnosis':
+      return <DiagnosisPage />;
     case 'analysis':
       return <AiAnalysisPage />;
     case 'community':

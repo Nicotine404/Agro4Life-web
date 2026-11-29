@@ -43,6 +43,7 @@ export const AppShell: React.FC<AppShellProps> = ({
     setSearchQuery,
     analyses,
     setActiveAnalysisId,
+    diagnoses,
     posts,
     setFocusedPostId,
     pocketGuides,
@@ -71,6 +72,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
   const navItems: Array<{ route: AppRoute; icon: string; es: string; en: string }> = [
     { route: 'dashboard', icon: 'home', es: 'Inicio', en: 'Home' },
+    { route: 'diagnosis', icon: 'medical_services', es: 'Diagnóstico', en: 'Diagnosis' },
     { route: 'analysis', icon: 'document_scanner', es: 'Análisis IA', en: 'AI Analysis' },
     { route: 'community', icon: 'forum', es: 'Comunidad', en: 'Community' },
     { route: 'agropocket', icon: 'offline_pin', es: 'AgroPocket', en: 'AgroPocket' },
@@ -95,6 +97,20 @@ export const AppShell: React.FC<AppShellProps> = ({
     onSelect: () => void;
   }> = trimmedQ
     ? [
+        ...diagnoses
+          .filter(
+            (d) =>
+              d.diagnosisTitle.toLowerCase().includes(trimmedQ) ||
+              d.crop.toLowerCase().includes(trimmedQ) ||
+              d.municipality.toLowerCase().includes(trimmedQ)
+          )
+          .slice(0, 2)
+          .map((d) => ({
+            id: `dx-${d.id}`,
+            label: d.diagnosisTitle,
+            sub: lang === 'en' ? 'Diagnosis' : 'Diagnóstico',
+            onSelect: () => handleNav('diagnosis'),
+          })),
         ...analyses
           .filter(
             (a) =>
@@ -621,12 +637,13 @@ export const AppShell: React.FC<AppShellProps> = ({
       {showMobileBottomNav && (
         <nav
           aria-label={lang === 'en' ? 'Mobile navigation' : 'Navegación móvil'}
-          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline-variant grid grid-cols-5 h-16"
+          className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface border-t border-outline-variant grid grid-cols-6 h-16"
         >
           {[
             { route: 'dashboard' as AppRoute, icon: 'home', es: 'Inicio', en: 'Home' },
+            { route: 'diagnosis' as AppRoute, icon: 'medical_services', es: 'Diagnóst.', en: 'Diag.' },
             { route: 'analysis' as AppRoute, icon: 'document_scanner', es: 'Análisis', en: 'Analysis' },
-            { route: 'community' as AppRoute, icon: 'forum', es: 'Comunidad', en: 'Community' },
+            { route: 'community' as AppRoute, icon: 'forum', es: 'Foro', en: 'Forum' },
             { route: 'agropocket' as AppRoute, icon: 'offline_pin', es: 'Pocket', en: 'Pocket' },
             { route: 'profile' as AppRoute, icon: 'person', es: 'Perfil', en: 'Profile' },
           ].map((item) => {
@@ -637,7 +654,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 type="button"
                 onClick={() => handleNav(item.route)}
                 aria-current={active ? 'page' : undefined}
-                className={`flex flex-col items-center justify-center gap-0.5 font-label text-label-sm ${
+                className={`flex flex-col items-center justify-center gap-0.5 font-label text-[11px] ${
                   active ? 'text-primary' : 'text-on-surface-variant'
                 }`}
               >

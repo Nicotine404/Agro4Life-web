@@ -822,6 +822,255 @@ Question/Topic: ${String(topic).trim()}`,
   }
 });
 
+const ANAPO_CIPCA_REFERENCE_MANUALS = `
+=== CARTILLAS Y MANUALES TÉCNICOS DE REFERENCIA (ANAPO & CIPCA — SANTA CRUZ, BOLIVIA) ===
+
+[1] ANAPO — Manual de Identificación y Manejo de Enfermedades de la Soya (Santa Cruz, Zona Este y Norte Integrado)
+- Roya asiática (Phakopsora pachyrhizi): Inicia en las hojas del tercio inferior con pequeños puntos amarillentos en el haz y pústulas de color café claro a marrón oscuro ("polvillo") en el envés de la hoja. Favorecida por lluvias continuas, rocío prolongado (>85% humedad relativa) y temperaturas entre 18 °C y 26 °C. Verificación en campo: observar el envés con lupa de 20x. Acción recomendada: monitoreo cada 4 días desde R1, evaluación con técnico agrónomo y aplicación oportuna según umbral regional evitando subdosificación.
+- Mancha anillada (Corynespora cassiicola): Manchas circulares de color marrón rojizo con anillos concéntricos y halo amarillento alrededor; puede provocar caída prematura de hojas inferiores. Común en condiciones húmedas de San Julián, Cuatro Cañadas y Pailón.
+- Oídio o cenicilla (Erysiphe diffusa): Polvillo blanco harinoso sobre el haz de las hojas jóvenes en periodos secos o con días cálidos y noches frescas.
+- Antracnosis y tizón del tallo: Manchas oscuras alargadas en pecíolos, tallos y vainas, favorecidas por alta humedad al final del ciclo.
+
+[2] ANAPO — Cartilla Práctica de Plagas en Soya y Maíz (Norte Integrado, Montero, Warnes, San Julián)
+- Chinche verde pequeña (Piezodorus guildinii) y chinche marrón (Euschistus heros) en soya: Causan vaneamiento de vainas, granos arrugados o manchados ("soya loca" / retención foliar). Umbral orientativo: 2 chinches por metro lineal de surco con paño de golpeo desde R3 hasta R6.
+- Gusano cogollero (Spodoptera frugiperda) en maíz: En estados tempranos (V2–V6), las larvas raspan la lámina foliar dejando zonas transparentes ("ventanitas"), bordes mordidos y excremento húmedo tipo aserrín dentro del cogollo. Acción: muestrear 20 plantas en 5 puntos; si >20% presentan daño fresco en cogollo, priorizar aplicación nocturna/vespertina dirigida al cogollo (p. ej. Bacillus thuringiensis en estadios L1–L2 o control técnico autorizado).
+- Chicharrita del maíz (Dalbulus maidis): Insecto pequeño pálido que transmite el complejo de achaparramiento; hojas muestran amarillamiento o enrojecimiento desde los bordes y acortamiento de entrenudos. Control preventivo: eliminar maíz guacho 20 días antes de la siembra.
+- Orugas defoliadoras en soya (Anticarsia gemmatalis, Chrysodeixis includens): Perforan hojas dejando nervaduras. Umbral orientativo: 30% defoliación en etapa vegetativa o 15% en reproductiva (R1–R5).
+
+[3] CIPCA — Cartilla Agroecológica de Suelos, Nutrición y Síntomas Foliares en Agricultura Familiar
+- Deficiencia de Potasio (K) en soya, maíz y yuca: Se manifiesta primero en las hojas más viejas (inferiores) como amarillamiento (clorosis) que empieza en las puntas y avanza por los bordes, secándose y tomando aspecto de "hoja quemada" en las orillas ("bordes secos y amarillos"). Frecuente en suelos arenosos o lavados por lluvias fuertes en San Julián, Yapacaní y Guarayos. Acción sugerida: revisar humedad y compactación; realizar análisis de suelo y corregir con fertilización potásica (cloruro de potasio o abono orgánico rico en ceniza/compost) antes de la siguiente campaña o en cobertura según etapa.
+- Deficiencia de Nitrógeno (N) en soya y maíz: Amarillamiento parejo de toda la hoja empezando por abajo; en soya revisar raíces: si hay menos de 15 nódulos rosados por planta en V4, indica falla de inoculación (Bradyrhizobium), acidez de suelo o anegamiento.
+- Estrés por exceso de agua / anegamiento (encharcamiento en potreros y parcelas bajas): Hojas inferiores amarillas, marchitez al mediodía a pesar de haber suelo húmedo, raíces oscuras. Acción: abrir canales de desagüe superficial, evitar paso de maquinaria/ganado sobre suelo saturado y proteger estructura con cobertura de brachiaria o mucuna.
+- Manejo agroecológico y biopreparados CIPCA: Uso de caldo sulfocálcico preventivo, extracto de neem para insectos chupadores, trampas cromáticas amarillas para mosca blanca/chicharrita, y rotación con leguminosas o abonos verdes.
+
+[4] CIPCA — Guía Rápida de Arroz, Yuca y Ganadería Familiar (Yapacaní, Okinawa, San Carlos, Guarayos)
+- Piricularia o quemado del arroz (Magnaporthe oryzae): Manchas alargadas en forma de rombo u ojo con borde marrón y centro gris blanquecino en hojas y cuello de panícula. Evitar exceso de urea y lámina de agua discontinua.
+- Mosca blanca y ácaros en yuca/hortalizas: Encrespamiento de brotes nuevos, puntos amarillos y melaza pegajosa en el envés de las hojas.
+- Potreros y ganadería en época húmeda: Si hay pisoteo intenso o agua estancada en brachiaria/brizantha, rotar animales a potreros altos para evitar pudrición radicular y pérdida de pastura.
+`;
+
+const DIAGNOSIS_RESPONSE_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    crop: {
+      type: Type.STRING,
+      description: 'Detected or confirmed crop/livestock activity (e.g., Soya, Maíz, Arroz, Yuca, Ganadería)',
+    },
+    municipality: {
+      type: Type.STRING,
+      description: 'Detected or confirmed municipality in Santa Cruz (e.g., San Julián, Montero, Cuatro Cañadas, Yapacaní)',
+    },
+    voiceTranscript: {
+      type: Type.STRING,
+      description: 'Faithful transcription or summary of what the farmer expressed in the audio recording or colloquial note.',
+    },
+    dialectNotes: {
+      type: Type.STRING,
+      description: 'Plain-language translation of the farmer’s everyday/colloquial expressions into clear agronomic symptoms (e.g. "bordes secos y amarillos" -> clorosis marginal y necrosis en hojas viejas).',
+    },
+    photoSummary: {
+      type: Type.STRING,
+      description: 'Objective description of the visual symptoms observed in the photo, or explicit statement if no photo was provided.',
+    },
+    diagnosisTitle: {
+      type: Type.STRING,
+      description: 'Clear, accessible title of the most likely preliminary diagnosis (e.g., "Posible deficiencia de potasio y estrés hídrico en soya" or "Sospecha de roya asiática en soya").',
+    },
+    confidenceLevel: {
+      type: Type.STRING,
+      description: 'alta | media | preliminar',
+    },
+    urgencyLevel: {
+      type: Type.STRING,
+      description: 'critica | precaucion | monitoreo',
+    },
+    simpleExplanation: {
+      type: Type.STRING,
+      description: 'Warm, plain-language explanation without intimidating jargon, explaining why these symptoms appear and what is happening in the plant.',
+    },
+    manualMatches: {
+      type: Type.ARRAY,
+      description: 'Direct contrasts against the provided ANAPO and CIPCA technical manuals.',
+      items: {
+        type: Type.OBJECT,
+        properties: {
+          institution: { type: Type.STRING, description: 'ANAPO or CIPCA' },
+          manualTitle: { type: Type.STRING },
+          sectionRef: { type: Type.STRING },
+          excerpt: { type: Type.STRING, description: 'Key diagnostic criteria quoted/adapted faithfully from the provided ANAPO/CIPCA reference text' },
+          relevance: { type: Type.STRING, description: 'Why this manual entry matches or helps rule out the farmer symptoms' },
+        },
+        required: ['institution', 'manualTitle', 'sectionRef', 'excerpt', 'relevance'],
+      },
+    },
+    immediateActions: {
+      type: Type.ARRAY,
+      description: '3 to 5 simple, numbered practical steps the farmer can inspect or perform in the plot today.',
+      items: { type: Type.STRING },
+    },
+    materialsNeeded: {
+      type: Type.STRING,
+      description: 'Simple tools or materials needed for inspection/prevention (e.g., lupa 20x, paño de golpeo, balde). Never invent unverified chemical doses.',
+    },
+    precautions: {
+      type: Type.STRING,
+      description: 'Safety precautions and reminder that this is a preliminary field guide.',
+    },
+    whenToCallTechnician: {
+      type: Type.STRING,
+      description: 'Clear threshold or sign indicating when to call a local agronomist from ANAPO, CIPCA, or municipality.',
+    },
+  },
+  required: [
+    'crop',
+    'municipality',
+    'voiceTranscript',
+    'dialectNotes',
+    'photoSummary',
+    'diagnosisTitle',
+    'confidenceLevel',
+    'urgencyLevel',
+    'simpleExplanation',
+    'manualMatches',
+    'immediateActions',
+    'materialsNeeded',
+    'precautions',
+    'whenToCallTechnician',
+  ],
+};
+
+app.post(
+  '/api/diagnose',
+  upload.fields([
+    { name: 'photo', maxCount: 1 },
+    { name: 'audio', maxCount: 1 },
+  ]),
+  async (req, res) => {
+    const filesMap = (req.files || {}) as Record<string, Express.Multer.File[]>;
+    const photoFile = filesMap.photo?.[0];
+    const audioFile = filesMap.audio?.[0];
+    const reqLang = String(req.body?.lang || 'es');
+    let activeAi: GoogleGenAI | null = null;
+
+    try {
+      activeAi = getGeminiClient();
+
+      const spokenText =
+        typeof req.body?.spokenText === 'string' ? req.body.spokenText.trim() : '';
+      const municipality =
+        typeof req.body?.municipality === 'string' ? req.body.municipality.trim() : '';
+      const cropHint =
+        typeof req.body?.cropHint === 'string' ? req.body.cropHint.trim() : '';
+
+      if (!photoFile && !audioFile && !spokenText) {
+        return res.status(400).json({
+          error:
+            reqLang === 'en'
+              ? 'Please attach a leaf/crop photo, record a voice note, or describe what you see in your field.'
+              : 'Sube o toma una foto de la hoja, graba una nota de voz o cuéntanos con tus palabras qué ves en el cultivo.',
+        });
+      }
+
+      if (photoFile && isVideoUpload(photoFile)) {
+        return res.status(400).json({
+          error:
+            reqLang === 'en'
+              ? 'Please upload a photo (JPG, PNG, WEBP), not a video.'
+              : 'Para el diagnóstico rápido sube una fotografía (JPG, PNG, WEBP), no un video.',
+        });
+      }
+
+      const targetLanguage = reqLang === 'en' ? 'English' : 'Spanish';
+      const parts: Array<
+        | { text: string }
+        | { inlineData: { mimeType: string; data: string } }
+      > = [];
+
+      if (photoFile) {
+        const mimeType = resolveMimeType(photoFile);
+        const buf = fs.readFileSync(photoFile.path);
+        parts.push({
+          inlineData: {
+            mimeType: mimeType.startsWith('image/') ? mimeType : 'image/jpeg',
+            data: buf.toString('base64'),
+          },
+        });
+      }
+
+      if (audioFile) {
+        const rawMime = resolveMimeType(audioFile);
+        const audioMime = rawMime.startsWith('audio/') ? rawMime : 'audio/webm';
+        const buf = fs.readFileSync(audioFile.path);
+        parts.push({
+          inlineData: {
+            mimeType: audioMime,
+            data: buf.toString('base64'),
+          },
+        });
+      }
+
+      const systemInstruction = `You are Agro4Life's Multimodal Rural Field Diagnostician for Santa Cruz, Bolivia.
+MISSION: Bridge the digital literacy gap in rural communities by understanding:
+1. Photos of affected leaves, stems, pests, or paddocks.
+2. Everyday, colloquial, or dialectal rural voice notes / speech (e.g., "tengo manchas amarillas y los bordes secos en mi soya en San Julián", "un bichito se está comiendo el cogollo", "polvillo café abajo", "hoja quemada en la orilla").
+
+RULES (MANDATORY):
+- Transcribe faithfully any spoken audio provided in \`voiceTranscript\`. If no audio was sent, reflect the farmer's text note.
+- Translate everyday rural expressions into clear symptoms in \`dialectNotes\` without condescending language.
+- Describe objectively what is seen in the photo in \`photoSummary\` (or clearly state "No se adjuntó fotografía; análisis basado en descripción de voz/texto" if no photo was provided).
+- Contrast the visual + spoken symptoms strictly against the provided **ANAPO & CIPCA Reference Cartillas** below. Populate \`manualMatches\` with 1 to 3 relevant matches from ANAPO and/or CIPCA.
+- Speak warmly, clearly, and practically in \`simpleExplanation\` and \`immediateActions\` so any farmer can follow the steps in the field without needing complex academic terms.
+- NEVER invent unverified chemical brand names or unsafe pesticide dosages. Remind the farmer in \`precautions\` and \`whenToCallTechnician\` that this is a preliminary guide and when to consult a local technician.
+- Output all fields in ${targetLanguage}.`;
+
+      const promptText = `${ANAPO_CIPCA_REFERENCE_MANUALS}
+
+=== CONSULTA DEL PRODUCTOR ===
+- Municipio indicado (si aplica): ${municipality || 'Detectar desde audio/texto si se menciona, si no usar Santa Cruz'}
+- Cultivo indicado (si aplica): ${cropHint && cropHint !== 'auto' ? cropHint : 'Detectar desde foto, audio o texto'}
+- Nota de voz escrita / texto cotidiano del agricultor: ${spokenText || (audioFile ? '(Escuchar audio adjunto)' : '(Sin nota de texto; analizar fotografía adjunta)')}
+- Fotografía adjunta: ${photoFile ? `Sí (${photoFile.originalname})` : 'No'}
+- Audio adjunto: ${audioFile ? `Sí (${audioFile.originalname})` : 'No'}
+
+Genera la Ficha de Diagnóstico Rápido en JSON estructurado contrastando contra las cartillas de ANAPO y CIPCA.`;
+
+      parts.push({ text: promptText });
+
+      const response = await callWithRetry(() =>
+        activeAi!.models.generateContent({
+          model: GEMINI_MODEL,
+          contents: { parts },
+          config: {
+            systemInstruction,
+            seed: 42,
+            responseMimeType: 'application/json',
+            responseSchema: DIAGNOSIS_RESPONSE_SCHEMA,
+          },
+        })
+      );
+
+      const parsed = parseJsonSafe<Record<string, unknown>>(response.text, {});
+      return res.json({
+        id: `DX-2026-${String(Math.floor(100 + Math.random() * 899))}`,
+        createdAt: new Date().toISOString(),
+        ...parsed,
+        manualMatches: Array.isArray(parsed.manualMatches) ? parsed.manualMatches : [],
+        immediateActions: Array.isArray(parsed.immediateActions) ? parsed.immediateActions : [],
+        savedToPocket: false,
+      });
+    } catch (err: unknown) {
+      return handleGeminiError(err, res, reqLang);
+    } finally {
+      if (photoFile && fs.existsSync(photoFile.path)) {
+        fs.unlink(photoFile.path, () => {});
+      }
+      if (audioFile && fs.existsSync(audioFile.path)) {
+        fs.unlink(audioFile.path, () => {});
+      }
+    }
+  }
+);
+
 // ==================== USER AUTH, IMAGE UPLOADS (NO VIDEOS) & PUBLIC REDDIT-STYLE FORUM ====================
 
 app.get('/api/uploads/:filename', (req, res) => {

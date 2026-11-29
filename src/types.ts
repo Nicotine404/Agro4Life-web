@@ -2,6 +2,7 @@ export type AppRoute =
   | 'landing'
   | 'auth'
   | 'dashboard'
+  | 'diagnosis'
   | 'analysis'
   | 'community'
   | 'agropocket'
@@ -252,4 +253,32 @@ export interface AppNotification {
   municipality?: string;
   alertId?: string;
   createdAt?: string;
+}
+
+export interface ManualReferenceMatch {
+  institution: 'ANAPO' | 'CIPCA';
+  manualTitle: string;
+  sectionRef: string;
+  excerpt: string;
+  relevance: string;
+}
+
+export interface QuickDiagnosisResult {
+  id: string;
+  createdAt: string;
+  crop: string;
+  municipality: string;
+  voiceTranscript: string;
+  dialectNotes: string;
+  photoSummary: string;
+  diagnosisTitle: string;
+  confidenceLevel: 'alta' | 'media' | 'preliminar';
+  urgencyLevel: 'critica' | 'precaucion' | 'monitoreo';
+  simpleExplanation: string;
+  manualMatches: ManualReferenceMatch[];
+  immediateActions: string[];
+  materialsNeeded: string;
+  precautions: string;
+  whenToCallTechnician: string;
+  savedToPocket?: boolean;
 }

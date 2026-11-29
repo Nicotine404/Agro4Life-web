@@ -11,6 +11,7 @@ import {
   ConnectivityState,
   Lang,
   OfflineAnalysisArchive,
+  QuickDiagnosisResult,
   RegionalAlert,
   UserProfile,
 } from '../types';
@@ -1180,6 +1181,60 @@ const INITIAL_NOTIFICATIONS: AppNotification[] = [
   },
 ];
 
+const INITIAL_DIAGNOSES: QuickDiagnosisResult[] = [
+  {
+    id: 'DX-2026-101',
+    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    crop: 'Soya',
+    municipality: 'San Julián',
+    voiceTranscript:
+      'Tengo manchas amarillas y los bordes secos en mi soya en San Julián, sobre todo en las hojas de más abajo después de las lluvias.',
+    dialectNotes:
+      '"Manchas amarillas y bordes secos" en hojas inferiores corresponde a clorosis marginal y necrosis apical; también requiere descartar pústulas iniciales en el envés.',
+    photoSummary:
+      'Ejemplo de referencia (San Julián): hojas basales con amarillamiento desde las puntas y bordes secos de aspecto quemado, sin polvillo blanco harinoso en el haz.',
+    diagnosisTitle:
+      'Posible deficiencia de potasio (K) tras lavado de suelo (descartando roya en envés)',
+    confidenceLevel: 'alta',
+    urgencyLevel: 'precaucion',
+    simpleExplanation:
+      'Cuando llueve fuerte en suelos franco-arenosos de San Julián, el potasio se lava hacia abajo y la planta saca nutrientes de las hojas viejas para alimentar los brotes nuevos. Por eso las hojas de abajo se ponen amarillas en las orillas y parecen quemadas en los bordes.',
+    manualMatches: [
+      {
+        institution: 'CIPCA',
+        manualTitle:
+          'Cartilla Agroecológica de Suelos, Nutrición y Síntomas Foliares en Agricultura Familiar',
+        sectionRef: 'Sección 3.1 • Deficiencia de Potasio (K)',
+        excerpt:
+          'Se manifiesta primero en las hojas más viejas como amarillamiento que empieza en las puntas y avanza por los bordes, secándose y tomando aspecto de "hoja quemada" en las orillas.',
+        relevance:
+          'Coincide exactamente con la descripción hablada ("manchas amarillas y los bordes secos") en suelos lavados de San Julián.',
+      },
+      {
+        institution: 'ANAPO',
+        manualTitle:
+          'Manual de Identificación y Manejo de Enfermedades de la Soya (Santa Cruz)',
+        sectionRef: 'Cap. 1 • Diagnóstico diferencial con Roya Asiática',
+        excerpt:
+          'La roya asiática inicia con pequeños puntos amarillentos en el haz y pústulas café-marrón en el envés de las hojas del tercio inferior tras lluvias continuas.',
+        relevance:
+          'Se contrasta para descartar roya asiática: si al voltear la hoja no hay pústulas ni polvillo marrón en el envés, el problema es nutricional y no fúngico.',
+      },
+    ],
+    immediateActions: [
+      'Voltea 10 hojas amarillas de la parte baja y revísalas por debajo con lupa o buena luz para confirmar que NO haya puntitos café o polvillo (roya).',
+      'Revisa si el agua queda estancada en surcos o bajos; si hay encharcamiento, abre pequeños desagües superficiales.',
+      'Toma una muestra compuesta de suelo (0–20 cm) al finalizar la campaña para ajustar potasio antes de la próxima siembra.',
+    ],
+    materialsNeeded: 'Lupa de mano (10x–20x), pala o barreno para revisar humedad del suelo y libreta de campo.',
+    precautions:
+      'No apliques fungicidas ni urea al azar sin confirmar si hay pústulas en el envés; aplicar productos innecesarios aumenta tus costos.',
+    whenToCallTechnician:
+      'Llama de inmediato a un técnico de ANAPO, CIPCA o tu cooperativa si al voltear la hoja ves puntitos marrón oscuro que sueltan polvillo, o si el amarillamiento sube rápido al tercio medio.',
+    savedToPocket: false,
+  },
+];
+
 interface AppContextValue {
   route: AppRoute;
   navigate: (r: AppRoute) => void;
@@ -1210,6 +1265,9 @@ interface AppContextValue {
   setActiveAnalysisId: (id: string) => void;
   addAnalysis: (analysis: AnalysisResult) => void;
   updateAnalysis: (id: string, patch: Partial<AnalysisResult>) => void;
+  diagnoses: QuickDiagnosisResult[];
+  addDiagnosis: (diag: QuickDiagnosisResult) => void;
+  saveDiagnosisToPocket: (diag: QuickDiagnosisResult) => { ok: boolean; reason?: 'quota_exceeded' };
   posts: CommunityPost[];
   refreshPosts: () => Promise<void>;
   toggleUpvote: (postId: string) => Promise<{ ok: boolean; error?: string }>;
@@ -1308,6 +1366,7 @@ function routeFromHash(): AppRoute {
     'landing',
     'auth',
     'dashboard',
+    'diagnosis',
     'analysis',
     'community',
     'agropocket',
@@ -1343,6 +1402,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [user, setUser] = useState<UserProfile>(INITIAL_USER);
   const [analyses, setAnalyses] = useState<AnalysisResult[]>([]);
   const [activeAnalysisId, setActiveAnalysisId] = useState<string>('ANL-2026-084');
+  const [diagnoses, setDiagnoses] = useState<QuickDiagnosisResult[]>(INITIAL_DIAGNOSES);
   const [posts, setPosts] = useState<CommunityPost[]>(INITIAL_POSTS);
   const [focusedPostId, setFocusedPostId] = useState<string | null>(() => focusedPostFromHash());
   const [alerts, setAlerts] = useState<RegionalAlert[]>(INITIAL_ALERTS);
@@ -1381,6 +1441,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
         if (Array.isArray(parsed.customAnalyses)) setAnalyses(parsed.customAnalyses);
         if (typeof parsed.activeAnalysisId === 'string') setActiveAnalysisId(parsed.activeAnalysisId);
+        if (Array.isArray(parsed.diagnoses) && parsed.diagnoses.length > 0) {
+          setDiagnoses(parsed.diagnoses);
+        }
         if (Array.isArray(parsed.posts)) setPosts(parsed.posts);
         if (Array.isArray(parsed.alerts)) {
           setAlerts(
@@ -1482,6 +1545,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           user,
           customAnalyses: analyses,
           activeAnalysisId,
+          diagnoses,
           posts,
           alerts,
           munis,
@@ -1507,6 +1571,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     user,
     analyses,
     activeAnalysisId,
+    diagnoses,
     posts,
     alerts,
     munis,
@@ -2574,6 +2639,103 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setNotifications([]);
   };
 
+  const addDiagnosis = (diag: QuickDiagnosisResult) => {
+    setDiagnoses((prev) => [diag, ...prev.slice(0, 19)]);
+    setPocketDiags((prev) => [
+      {
+        id: `pdiag-${diag.id}`,
+        code: diag.id,
+        title_es: `${diag.crop} (${diag.municipality}): ${diag.diagnosisTitle}`,
+        title_en: `${diag.crop} (${diag.municipality}): ${diag.diagnosisTitle}`,
+        detail_es: diag.simpleExplanation,
+        detail_en: diag.simpleExplanation,
+        tone: diag.urgencyLevel === 'critica' || diag.urgencyLevel === 'precaucion' ? 'warning' : 'primary',
+      },
+      ...prev,
+    ]);
+    addNotification({
+      category: 'analysis',
+      severity:
+        diag.urgencyLevel === 'critica'
+          ? 'crit'
+          : diag.urgencyLevel === 'precaucion'
+          ? 'caut'
+          : 'ok',
+      title_es: `Ficha de Diagnóstico Rápido lista (${diag.municipality})`,
+      title_en: `Quick Diagnosis Sheet ready (${diag.municipality})`,
+      text_es: `${diag.diagnosisTitle} — Contrastado con cartillas técnicas de ANAPO y CIPCA.`,
+      text_en: `${diag.diagnosisTitle} — Cross-checked against ANAPO & CIPCA manuals.`,
+      time_es: 'Ahora mismo',
+      time_en: 'Just now',
+      targetRoute: 'diagnosis',
+      author: user.name,
+      source_es: diag.manualMatches.map((m) => `${m.institution}: ${m.manualTitle}`).join(' • ') || 'Cartillas ANAPO y CIPCA',
+      source_en: diag.manualMatches.map((m) => `${m.institution}: ${m.manualTitle}`).join(' • ') || 'ANAPO & CIPCA manuals',
+      verification_es: 'Diagnóstico multimodal (Foto + Voz campesina)',
+      verification_en: 'Multimodal diagnosis (Photo + Farmer voice)',
+      municipality: diag.municipality,
+    });
+  };
+
+  const saveDiagnosisToPocket = (
+    diag: QuickDiagnosisResult
+  ): { ok: boolean; reason?: 'quota_exceeded' } => {
+    if (storageUsedMb + 0.7 > POCKET_STORAGE_LIMIT_MB) {
+      return { ok: false, reason: 'quota_exceeded' };
+    }
+    setCacheCleared(false);
+    const guideId = `guide-dx-${diag.id}`;
+    const actionsText = diag.immediateActions.map((s, i) => `${i + 1}. ${s}`).join('\n');
+    const manualsText = diag.manualMatches
+      .map((m) => `[${m.institution}] ${m.manualTitle} (${m.sectionRef}): "${m.excerpt}"`)
+      .join('\n\n');
+
+    setPocketGuides((prev) => {
+      if (prev.some((g) => g.id === guideId)) return prev;
+      return [
+        {
+          id: guideId,
+          categoryLabel_es: 'Diagnóstico',
+          categoryLabel_en: 'Diagnosis',
+          tone: diag.urgencyLevel === 'critica' || diag.urgencyLevel === 'precaucion' ? 'warning' : 'primary',
+          title_es: `${diag.diagnosisTitle} (${diag.municipality})`,
+          title_en: `${diag.diagnosisTitle} (${diag.municipality})`,
+          updated_es: 'Guardado hoy',
+          updated_en: 'Saved today',
+          sizeMb: 0.7,
+          syncStatus: connectivity === 'offline' ? 'pending' : 'ready',
+          content_es: diag.simpleExplanation,
+          content_en: diag.simpleExplanation,
+          sections: [
+            {
+              heading_es: 'Qué hacer ahora en parcela',
+              heading_en: 'Immediate field actions',
+              body_es: actionsText,
+              body_en: actionsText,
+            },
+            {
+              heading_es: 'Cartillas ANAPO / CIPCA contrastadas',
+              heading_en: 'Matched ANAPO / CIPCA manuals',
+              body_es: manualsText || 'ANAPO / CIPCA',
+              body_en: manualsText || 'ANAPO / CIPCA',
+            },
+            {
+              heading_es: 'Precauciones y cuándo llamar al técnico',
+              heading_en: 'Precautions & technician escalation',
+              body_es: `${diag.precautions}\n\n${diag.whenToCallTechnician}`,
+              body_en: `${diag.precautions}\n\n${diag.whenToCallTechnician}`,
+            },
+          ],
+        },
+        ...prev,
+      ];
+    });
+    setDiagnoses((prev) =>
+      prev.map((d) => (d.id === diag.id ? { ...d, savedToPocket: true } : d))
+    );
+    return { ok: true };
+  };
+
   const effectiveDefaultAnalysis = lang === 'en' ? INITIAL_ANALYSIS_EN : INITIAL_ANALYSIS_ES;
   const hasCustomDefault = analyses.some((a) => a.id === effectiveDefaultAnalysis.id);
   const allAnalyses = hasCustomDefault ? analyses : [...analyses, effectiveDefaultAnalysis];
@@ -2603,6 +2765,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setActiveAnalysisId,
         addAnalysis,
         updateAnalysis,
+        diagnoses,
+        addDiagnosis,
+        saveDiagnosisToPocket,
         posts,
         refreshPosts: () => refreshPosts(),
         toggleUpvote,

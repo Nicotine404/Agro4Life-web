@@ -93,7 +93,30 @@ export const DashboardPage: React.FC = () => {
           <h2 id="quick-actions-heading" className="font-headline text-headline-sm text-on-surface">
             {lang === 'en' ? 'Quick actions' : 'Acciones rápidas'}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-lg items-stretch">
+            <button
+              type="button"
+              onClick={() => navigate('diagnosis')}
+              className="bg-surface border border-outline-variant hover:border-primary hover:shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md transition-all duration-state-change text-left"
+            >
+              <div className="flex items-center justify-between w-full">
+                <span className="w-10 h-10 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <Icon name="medical_services" className="text-[22px]" />
+                </span>
+                <Icon name="arrow_forward" className="text-on-surface-variant text-[20px]" />
+              </div>
+              <div>
+                <h3 className="font-headline text-headline-sm text-on-surface">
+                  {lang === 'en' ? 'Quick field diagnosis' : 'Diagnóstico rápido'}
+                </h3>
+                <p className="font-body text-body-md text-on-surface-variant mt-1">
+                  {lang === 'en'
+                    ? 'Leaf photo + everyday voice note vs. ANAPO & CIPCA.'
+                    : 'Foto de hoja + voz cotidiana vs. cartillas ANAPO y CIPCA.'}
+                </p>
+              </div>
+            </button>
+
             <button
               type="button"
               onClick={() => navigate('analysis')}
